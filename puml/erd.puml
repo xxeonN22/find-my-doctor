@@ -1,0 +1,125 @@
+@startuml music-streaming-service
+hide circle
+
+skinparam Linetype ortho
+
+entity Patients {
+ * id: <<uuid>>
+ ---
+ * name: String
+ * surname: String
+ * is_guest: boolean
+}
+
+entity PatientPassword {
+ * id: <<uuid>>
+ ---
+ * password: String
+ * salt: String
+ * patientId: <<FK>>
+}
+
+entity Doctors {
+ * id: <<uuid>>
+ ---
+ * name: String
+ * surname: String
+ * focus: boolean
+ * password: String
+ * salt: String
+}
+
+entity DoctorContacts {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * type: number
+ * contact: String
+ * description: String
+}
+
+entity DoctorAddress {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * state: String
+ * city: String
+ * street_address: String
+ * zip_code: String
+ * additional_info: String
+}
+
+entity DoctorServices {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * name: String
+ * duration: number
+ * description: String
+}
+
+entity DoctorRatings {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ rating: number
+}
+
+entity OpeningHours {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * day: enum
+ * from: timestamp
+ * to: timestamp
+}
+
+entity OpeningHoursExceptions {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * date: timestamp
+ * from: timestamp
+ * to: timestamp
+}
+
+entity Reservations {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * serviceId: <<FK>>
+ * date: timestamp
+ * from: timestamp
+ * to: timestamp
+ * notes: String
+}
+
+entity ReservationProposals {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * serviceId: <<FK>>
+ * date: timestamp
+ * from: timestamp
+ * to: timestamp
+ * notes: String
+}
+
+Patients ||..|| PatientPassword: has
+Patients ||..o{ Reservations: has
+Patients ||..o{ ReservationProposals: creates
+Patients ||..o{ DoctorRatings: creates
+Doctors ||..o{ DoctorRatings: has
+Doctors ||..o{ OpeningHours: has
+Doctors ||..o{ OpeningHoursExceptions: has
+Doctors ||..o{ DoctorContacts: has
+Doctors ||..o{ DoctorAddress: has
+Doctors ||..o{ DoctorServices: provides
+Doctors ||..o{ Reservations: has
+Doctors ||..o{ ReservationProposals: has
+DoctorServices ||..o{ ReservationProposals: contains
+DoctorServices ||..o{ Reservations: contains
+@enduml
