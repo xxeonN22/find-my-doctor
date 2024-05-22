@@ -24,7 +24,7 @@ entity Doctors {
  ---
  * name: String
  * surname: String
- * focus: boolean
+ * focus: String
  * password: String
  * salt: String
 }
