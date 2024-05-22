@@ -8,15 +8,17 @@ entity Patients {
  ---
  * name: String
  * surname: String
+ email: String
+ phone: String
  * is_guest: boolean
 }
 
 entity PatientPassword {
  * id: <<uuid>>
  ---
+ * patientId: <<FK>>
  * password: String
  * salt: String
- * patientId: <<FK>>
 }
 
 entity Doctors {
