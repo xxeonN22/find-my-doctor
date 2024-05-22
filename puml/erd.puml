@@ -84,33 +84,33 @@ entity OpeningHoursExceptions {
  * to: timestamp
 }
 
-entity Reservations {
+entity Appointments {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * patientId: <<FK>>
  * serviceId: <<FK>>
  * date: timestamp
- * from: timestamp
- * to: timestamp
+ * startTime: timestamp
+ * endTime: timestamp
  * notes: String
 }
 
-entity ReservationProposals {
+entity AppointmentProposals {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * patientId: <<FK>>
  * serviceId: <<FK>>
  * date: timestamp
- * from: timestamp
- * to: timestamp
+ * startTime: timestamp
+ * endTime: timestamp
  * notes: String
 }
 
 Patients ||..|| PatientPassword: has
-Patients ||..o{ Reservations: has
-Patients ||..o{ ReservationProposals: creates
+Patients ||..o{ Appointments: has
+Patients ||..o{ AppointmentProposals: creates
 Patients ||..o{ DoctorRatings: creates
 Doctors ||..o{ DoctorRatings: has
 Doctors ||..o{ OpeningHours: has
@@ -118,8 +118,8 @@ Doctors ||..o{ OpeningHoursExceptions: has
 Doctors ||..o{ DoctorContacts: has
 Doctors ||..o{ DoctorAddress: has
 Doctors ||..o{ DoctorServices: provides
-Doctors ||..o{ Reservations: has
-Doctors ||..o{ ReservationProposals: has
-DoctorServices ||..o{ ReservationProposals: contains
-DoctorServices ||..o{ Reservations: contains
+Doctors ||..o{ Appointments: has
+Doctors ||..o{ AppointmentProposals: has
+DoctorServices ||..o{ AppointmentProposals: contains
+DoctorServices ||..o{ Appointments: contains
 @enduml
