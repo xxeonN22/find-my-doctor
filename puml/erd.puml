@@ -3,7 +3,7 @@ hide circle
 
 skinparam Linetype ortho
 
-entity Patients {
+entity Patient {
  * id: <<uuid>>
  ---
  * name: String
@@ -21,7 +21,7 @@ entity PatientPassword {
  * salt: String
 }
 
-entity Doctors {
+entity Doctor {
  * id: <<uuid>>
  ---
  * name: String
@@ -31,7 +31,7 @@ entity Doctors {
  * salt: String
 }
 
-entity DoctorContacts {
+entity DoctorContact {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
@@ -48,24 +48,24 @@ entity DoctorAddress {
  * city: String
  * street_address: String
  * zip_code: String
- * additional_info: String
+ additional_info: String
 }
 
-entity DoctorServices {
+entity DoctorService {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * name: String
  * duration: number
- * description: String
+ description: String
 }
 
-entity DoctorRatings {
+entity DoctorRating {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * patientId: <<FK>>
- rating: number
+ * rating: number
 }
 
 entity OpeningHours {
@@ -77,28 +77,16 @@ entity OpeningHours {
  * to: timestamp
 }
 
-entity OpeningHoursExceptions {
+entity OpeningHoursException {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * date: timestamp
- * from: timestamp
- * to: timestamp
+ from: timestamp
+ to: timestamp
 }
 
-entity Appointments {
- * id: <<uuid>>
- ---
- * doctorId: <<FK>>
- * patientId: <<FK>>
- * serviceId: <<FK>>
- * date: timestamp
- * startTime: timestamp
- * endTime: timestamp
- * notes: String
-}
-
-entity AppointmentProposals {
+entity Appointment {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
@@ -107,21 +95,33 @@ entity AppointmentProposals {
  * date: timestamp
  * startTime: timestamp
  * endTime: timestamp
- * notes: String
+ notes: String
 }
 
-Patients ||..|| PatientPassword: has
-Patients ||..o{ Appointments: has
-Patients ||..o{ AppointmentProposals: creates
-Patients ||..o{ DoctorRatings: creates
-Doctors ||..o{ DoctorRatings: has
-Doctors ||..o{ OpeningHours: has
-Doctors ||..o{ OpeningHoursExceptions: has
-Doctors ||..o{ DoctorContacts: has
-Doctors ||..o{ DoctorAddress: has
-Doctors ||..o{ DoctorServices: provides
-Doctors ||..o{ Appointments: has
-Doctors ||..o{ AppointmentProposals: has
-DoctorServices ||..o{ AppointmentProposals: contains
-DoctorServices ||..o{ Appointments: contains
+entity AppointmentProposal {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * serviceId: <<FK>>
+ * date: timestamp
+ * startTime: timestamp
+ * endTime: timestamp
+ notes: String
+}
+
+Patient ||..|| PatientPassword: has
+Patient ||..o{ Appointment: has
+Patient ||..o{ AppointmentProposal: creates
+Patient ||..o{ DoctorRating: creates
+Doctor ||..o{ DoctorRating: has
+Doctor ||..o{ OpeningHours: has
+Doctor ||..o{ OpeningHoursException: has
+Doctor ||..o{ DoctorContact: has
+Doctor ||..o{ DoctorAddress: has
+Doctor ||..o{ DoctorService: provides
+Doctor ||..o{ Appointment: has
+Doctor ||..o{ AppointmentProposal: has
+DoctorService ||..o{ AppointmentProposal: contains
+DoctorService ||..o{ Appointment: contains
 @enduml
