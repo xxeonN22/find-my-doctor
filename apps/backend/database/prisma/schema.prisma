@@ -1,0 +1,157 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Patient {
+    id String @id @default(uuid())
+
+    name     String
+    surname  String
+    phone    String?
+    email    String?
+    is_guest Boolean
+
+    rating              DoctorRating[]
+    password            PatientPassword?
+    appointment         Appointment[]
+    appointmentProposal AppointmentProposal[]
+}
+
+model PatientPassword {
+    id String @id @default(uuid())
+
+    patientId String   @unique
+    patient   Patient? @relation(fields: [patientId], references: [id])
+
+    password String
+    salt     String
+}
+
+model Doctor {
+    id String @id @default(uuid())
+
+    name     String
+    surname  String
+    focus    String
+    password String
+    salt     String
+
+    address DoctorAddress[]
+    contact DoctorContact[]
+    service DoctorService[]
+    rating  DoctorRating[]
+
+    openingHours          OpeningHours[]
+    openingHoursException OpeningHoursException[]
+
+    appointment         Appointment[]
+    appointmentProposal AppointmentProposal[]
+}
+
+model DoctorContact {
+    id String @id @default(uuid())
+
+    doctorId String
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    type        Int
+    contact     String
+    description String
+}
+
+model DoctorAddress {
+    id String @id @default(uuid())
+
+    doctorId String
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    state           String
+    city            String
+    street_address  String
+    zip_code        String
+    additional_info String?
+}
+
+model DoctorService {
+    id String @id @default(uuid())
+
+    doctorId String
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    name        String
+    duration    Int
+    description String?
+
+    appointment         Appointment[]
+    appointmentProposal AppointmentProposal[]
+}
+
+model DoctorRating {
+    id String @id @default(uuid())
+
+    doctorId  String
+    doctor    Doctor  @relation(fields: [doctorId], references: [id])
+    patientId String
+    patient   Patient @relation(fields: [patientId], references: [id])
+
+    rating Int
+}
+
+model OpeningHours {
+    id String @id @default(uuid())
+
+    doctorId String
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    day  Int
+    from DateTime
+    to   DateTime
+}
+
+model OpeningHoursException {
+    id String @id @default(uuid())
+
+    doctorId String
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    date DateTime
+    from DateTime?
+    to   DateTime?
+}
+
+model Appointment {
+    id String @id @default(uuid())
+
+    doctorId  String
+    doctor    Doctor        @relation(fields: [doctorId], references: [id])
+    patientId String
+    patient   Patient       @relation(fields: [patientId], references: [id])
+    serviceId String
+    service   DoctorService @relation(fields: [serviceId], references: [id])
+
+    date      DateTime
+    startTime DateTime
+    endTime   DateTime
+    notes     String?
+}
+
+model AppointmentProposal {
+    id String @id @default(uuid())
+
+    doctorId  String
+    doctor    Doctor        @relation(fields: [doctorId], references: [id])
+    patientId String
+    patient   Patient       @relation(fields: [patientId], references: [id])
+    serviceId String
+    service   DoctorService @relation(fields: [serviceId], references: [id])
+
+    date      DateTime
+    startTime DateTime
+    endTime   DateTime
+    notes     String?
+}
