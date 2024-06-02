@@ -1,0 +1,127 @@
+@startuml find-my-doctor
+hide circle
+
+skinparam Linetype ortho
+
+entity Patient {
+ * id: <<uuid>>
+ ---
+ * name: String
+ * surname: String
+ email: String
+ phone: String
+ * is_guest: boolean
+}
+
+entity PatientPassword {
+ * id: <<uuid>>
+ ---
+ * patientId: <<FK>>
+ * password: String
+ * salt: String
+}
+
+entity Doctor {
+ * id: <<uuid>>
+ ---
+ * name: String
+ * surname: String
+ * focus: String
+ * password: String
+ * salt: String
+}
+
+entity DoctorContact {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * type: number
+ * contact: String
+ * description: String
+}
+
+entity DoctorAddress {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * state: String
+ * city: String
+ * street_address: String
+ * zip_code: String
+ additional_info: String
+}
+
+entity DoctorService {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * name: String
+ * duration: number
+ description: String
+}
+
+entity DoctorRating {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * rating: number
+}
+
+entity OpeningHours {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * day: enum
+ * from: timestamp
+ * to: timestamp
+}
+
+entity OpeningHoursException {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * date: timestamp
+ from: timestamp
+ to: timestamp
+}
+
+entity Appointment {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * serviceId: <<FK>>
+ * date: timestamp
+ * startTime: timestamp
+ * endTime: timestamp
+ notes: String
+}
+
+entity AppointmentProposal {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ * patientId: <<FK>>
+ * serviceId: <<FK>>
+ * date: timestamp
+ * startTime: timestamp
+ * endTime: timestamp
+ notes: String
+}
+
+Patient ||..|| PatientPassword: has
+Patient ||..o{ Appointment: has
+Patient ||..o{ AppointmentProposal: creates
+Patient ||..o{ DoctorRating: creates
+Doctor ||..o{ DoctorRating: has
+Doctor ||..o{ OpeningHours: has
+Doctor ||..o{ OpeningHoursException: has
+Doctor ||..o{ DoctorContact: has
+Doctor ||..o{ DoctorAddress: has
+Doctor ||..o{ DoctorService: provides
+Doctor ||..o{ Appointment: has
+Doctor ||..o{ AppointmentProposal: has
+DoctorService ||..o{ AppointmentProposal: contains
+DoctorService ||..o{ Appointment: contains
+@enduml
