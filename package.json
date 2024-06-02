@@ -25,6 +25,7 @@
     "turbo": "latest",
     "typescript-eslint": "^7.11.0"
   },
+  "packageManager": "npm@10.8.0",
   "workspaces": [
     "apps/*"
   ]

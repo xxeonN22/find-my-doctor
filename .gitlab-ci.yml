@@ -1,0 +1,59 @@
+services:
+  - postgres:latest
+
+# This folder is cached between builds
+# https://docs.gitlab.com/ee/ci/yaml/index.html#cache
+cache:
+  paths:
+    - node_modules/
+    - apps/*/node_modules
+
+stages:
+  - format
+  - lint
+  - build
+
+default:
+  image: node
+
+format_job:
+  stage: format
+  script:
+   - npm i
+   - echo "Formatting..."
+   - npm run format:check
+  only:
+   - branches
+   - merge_requests
+  tags:
+   - shared-fi
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 20 min
+
+lint_job:
+  stage: lint
+  script:
+   - echo "Linting.."
+   - npm run lint
+  only:
+   - branches
+   - merge_requests
+  dependencies:
+    - format_job
+  tags:
+   - shared-fi
+
+build_job:
+  stage: build
+  script:
+   - echo "Building..."
+   - npm run build
+  only:
+   - merge_requests
+  dependencies:
+   - format_job
+   - lint_job
+  tags:
+   - shared-fi
