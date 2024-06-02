@@ -1,0 +1,26 @@
+{
+  "name": "find-my-doctor",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "turbo run start",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "format:write": "turbo run format:write",
+    "format:check": "turbo run format:check",
+    "lint": "turbo run lint"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@vercel/style-guide": "^6.0.0",
+    "eslint": "^8.57.0",
+    "husky": "^9.0.11",
+    "prettier": "^3.3.0",
+    "turbo": "latest"
+  },
+  "workspaces": [
+    "apps/*"
+  ]
+}
