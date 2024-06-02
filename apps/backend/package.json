@@ -1,0 +1,31 @@
+{
+    "name": "backend",
+    "scripts": {
+        "migrate": "prisma migrate dev",
+        "start": "tsup --watch --onSuccess \"node dist/index.js\"",
+        "dev": "tsx ./src/index.ts",
+        "format:write": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "@prisma/client": "^5.14.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "swagger-ui-express": "^5.0.1",
+        "tsx": "^4.11.0",
+        "typescript": "^5.4.5",
+        "yaml": "^2.4.3",
+        "zod": "^3.23.8",
+        "zod-validation-error": "^3.3.0"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.17",
+        "@types/express": "^4.17.21",
+        "@types/node": "^20.13.0",
+        "@types/swagger-ui-express": "^4.1.6",
+        "prisma": "^5.14.0",
+        "tsup": "^8.0.2"
+    }
+}
