@@ -1,9 +1,13 @@
 {
     "name": "backend",
+    "main": "src/index.ts",
     "scripts": {
-        "migrate": "prisma migrate dev",
-        "start": "tsup --watch --onSuccess \"node dist/index.js\"",
-        "dev": "tsx ./src/index.ts",
+        "migrate:up": "prisma migrate dev",
+        "migrate:reset": "prisma migrate reset",
+        "db:seed": "tsx database/seed/seed.ts",
+        "seed": "!!!!TODO",
+        "dev": "tsup --watch --onSuccess \"node dist/index.js\"",
+        "build": "tsup",
         "format:write": "prettier --write .",
         "format:check": "prettier --check .",
         "lint": "eslint ."
