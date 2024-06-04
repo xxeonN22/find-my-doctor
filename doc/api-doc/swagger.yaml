@@ -7,12 +7,20 @@ servers:
   - url: http://localhost:30001/
 
 tags:
-  - name: doctors
-    description: Endpoints for working with doctors
+  - name: auth
+    description: Endpoints for logins, registers, etc.
+  - name: patient
+    description: Endpoints for patient data
+  - name: doctor
+    description: Endpoints for doctor data
+  - name: search
+    description: Endpoints for searching through doctors
+  - name: appointment
+    description: Endpoints for appointment data
 
 components:
   schemas:
-    ##### GENERAL SCHEMAS
+    ##### GENERAL
     BaseId:
       type: object
       properties:
@@ -20,107 +28,418 @@ components:
           type: string
       required:
         - id
-    BaseAuth:
-      type: object
-      properties:
-        token:
-          type: string
-      required:
-        - token
 
     Pagination:
       type: object
       properties:
         page:
           type: number
-        
-    req:
+        total:
+          type: number
+    
+    Sort:
+      type: string
+      enum: [asc, desc]
+    
+    Divide:
+      type: string
+      enum: [before, after]
 
-      ##### DOCTOR
-      BaseDoctor:
-        type: object
-        properties:
-          name:
-            type: string
-          surname:
-            type: string
-          focus:
-            type: string
-      CreateDoctor:
-        type: object
-        properties:
-          name:
-            type: string
-          surname:
-            type: string
-          focus:
-            type: string
-          password:
-            type: string
-        required:
-          - name
-          - surname
-          - focus
-          - password
-      ReadDoctor:
-      # from user POV
-      # from doctor POV
-        - allOf:
-          - $ref: '#/components/schemas/req/BaseId'
-      ReadManyDoctor:
-        - allOf:
-          - $ref: '#/components/schemas/req/BaseAddress'
+    PersonalDetails:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+      required:
+        - name
+        - surname
+        - email
+        - phone
+
+    Appointment:
+      type: object
+      properties:
+        date: timestamp
+        creationTime: timestamp
+        startTime: timestamp
+        endTime: timestamp
+        notes: string
+      required:
+        - date
+        - creationTime
+        - startTime
+        - endTime
+
+    StringArray:
+      type: array
+      items:
+        type: string
+
+    Doctor:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        focus:
+          type: string
+      required:
+        - name
+        - surname
+        - focus
+
+    ##### REQUESTS #####
+    ##### AUTH
+    Login:
+      allOf:
+        - $ref: '#/components/schemas/Password'
+        - type: object
+          properties:
+            email:
+              type: string
+          required:
+            - email
+    
+    Password:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+    
+    PasswordOpt:
+      type: object
+      properties:
+        password:
+          type: string
+
+    BaseRegister:
+      allOf:
+        - $ref: '#/components/schemas/BasePersonalDetails'
+        - $ref: '#/components/schemas/Password'
+    ##### PATIENT
+    PersonalDetailsUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        password:
+          type: string
+
+    PatientUpdate:
+      allOf:
+        - $ref: '#/components/schemas/PersonalDetailsUpdate'
+
+    PatientDelete:
+      $ref: '#/components/schemas/Password'
+
+    ##### APPOINTMENT
+    AppointmentCreate:
+      allOf:
+        - $ref: '#/components/schemas/Appointment'
+        - type: object
+          properties:
+            doctorId:
+              type: string
+          required:
+            - doctorId
+
+
+    ##### DOCTOR
+    CreateDoctor:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        focus:
+          type: string
+        password:
+          type: string
+      required:
+        - name
+        - surname
+        - focus
+        - password
+    ReadDoctor:
+    # from user POV
+    # from doctor POV
+      - allOf:
+        - $ref: '#/components/schemas/req/BaseId'
+    ReadManyDoctor:
+      - allOf:
+        - $ref: '#/components/schemas/req/BaseAddress'
 
       # name/surname/address/focus paginated
 
-      UpdateDoctor:
-        - allOf:
-          - $ref: '#/components/schemas/req/BaseId'
-          - $ref: '#/components/schemas/req/BaseAuth'
-            newPassword:
-              type: string
-            required:
-              - password
-          - $ref: '#/components/schemas/req/BaseDoctor'
-      DeleteDoctor:
-        - allOf:
-          - $ref: '#/components/schemas/req/BaseId'
+    UpdateDoctor:
+      - allOf:
+        - $ref: '#/components/schemas/req/BaseId'
+          newPassword:
+            type: string
+          required:
+            - password
+        - $ref: '#/components/schemas/req/BaseDoctor'
+    DeleteDoctor:
+      - allOf:
+        - $ref: '#/components/schemas/req/BaseId'
 
-      BaseAddress:
-        type: object
-        properties:
-          state:
-            type: string
-          city:
-            type: string
-          street:
-            type: string
-          zip:
-            type: string
-          additionalInfo:
-            type: string
-    res:
+    BaseAddress:
+      type: object
+      properties:
+        state:
+          type: string
+        city:
+          type: string
+        street:
+          type: string
+        zip:
+          type: string
+        additionalInfo:
+          type: string
+
+    ##### RESPONSES #####
+    ##### AUTH
+    Cookie:
+      type: object
+      properties:
+        cookie:
+          type: object
+          properties:
+            maxAge:
+              type: number
+            # TODO some other data
+
+    ##### PATIENTS
+    PatientGetResponse:
+      allOf:
+        - $ref: '#/components/schemas/BasePersonalDetails'
+    PatientUpdateResponse:
+      allOf:
+        - $ref: '#/components/schemas/BasePersonalDetails'
+    
+    ##### APPOINTMENT
+    AppointmentResponse:
+      allOf:
+        - $ref: '#/components/schemas/Appointment'
+        - $ref: '#/components/schemas/Doctor'
+        - type: object
+          properties:
+            id:
+              type: string
+            doctorId:
+              type: string
+          required:
+            - id
+            - doctorId
 
 paths:
+  ##### AUTH
   /{user}/login:
     post:
       summary: Login as user, for example to log in as patient /patient/login
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+      responses:
+        "201":
+          description: User successfuly logged in and sessionID was created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cookie"
+        "400":
+          description: Bad request
+        "401":
+          description: Provided login credentials did not match any registered user
   /{user}/register:
     post:
-      summary: Register user
+      summary: Register user, for example to register doctor /doctor/register
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BaseRegister"
+              # TODO ADD MORE TYPES DEPENDS ON FE
+      responses:
+        "201":
+          description: User successfuly registered and sessionID was created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cookie"
+        "400":
+          description: Bad request
+        "409":
+          description: Email or phone number already registered for different user
+  ##### PATIENT
   /patient:
     get:
-      summary: Get basic info of currently logged in patient
+      summary: Get personal details of currently logged in patient
+      tags:
+        - patient
+      responses:
+        "200":
+          description: Returns personal details of the patient
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientGetResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
+    put:
+      summary: Update personal details of currently logged in patient
+      tags:
+        - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonalDetailsUpdate'
+      responses:
+        "200":
+          description: Data were successfuly updated, returns updated data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientUpdateResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /patient/appointments:
     get:
+      parameters:
+        - in: query
+          name: sort
+          description: Sort order
+          schema:
+            $ref: '#/components/schemas/Sort'
+        - in: query
+          name: name
+          description: Name of the doctor
+          schema:
+            type: string
+        - in: query
+          name: surname
+          description: Surname of the doctor
+          schema:
+            type: string
+        - in: query
+          name: date
+          description: Date of an appointment, can be paired with `before` or `after`
+          schema:
+            type: string
+        - in: query
+          name: divide
+          description: Returns only appointments `before` or `after` set date, usage without date does nothing
+          schema:
+            $ref: '#/components/schemas/Divide'
       summary: Fetches patients appointments
+      tags:
+        - patient
+        - appointment
+      responses:
+        "200":
+          description: Returns patients appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppointmentResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
+    post:
+      summary: Creates appointment with doctor
+      tags:
+        - patient
+        - appointment
+      responses:
+        "201":
+          description: Appointment successfuly created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
     delete:
-      summary: Delete appointments
+      summary: Deletes multiple appointments by id
+      tags:
+        - patient
+        - appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StringArray'
+      responses:
+        "200":
+          description: Appointments successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /patient/appointments/{id}:
     get:
-    post:
-    put:
+      summary: Fetches appointment by id
+      tags:
+        - patient
+        - appointment
+      responses:
+        "200":
+          description: Returns appointment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
     delete:
+      summary: Deletes appointment by id
+      tags:
+        - patient
+      responses:
+        "200":
+          description: Appointment successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /patient/ratings:
     get:
     delete:
