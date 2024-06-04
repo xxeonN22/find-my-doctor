@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: Find my doctor API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:30001/
+
+tags:
+  - name: doctors
+    description: Endpoints for working with doctors
+
+components:
+  schemas:
+    ##### GENERAL SCHEMAS
+    BaseId:
+      type: object
+      properties:
+        id:
+          type: string
+      required:
+        - id
+    BaseAuth:
+      type: object
+      properties:
+        token:
+          type: string
+      required:
+        - token
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: number
+        
+    req:
+
+      ##### DOCTOR
+      BaseDoctor:
+        type: object
+        properties:
+          name:
+            type: string
+          surname:
+            type: string
+          focus:
+            type: string
+      CreateDoctor:
+        type: object
+        properties:
+          name:
+            type: string
+          surname:
+            type: string
+          focus:
+            type: string
+          password:
+            type: string
+        required:
+          - name
+          - surname
+          - focus
+          - password
+      ReadDoctor:
+      # from user POV
+      # from doctor POV
+        - allOf:
+          - $ref: '#/components/schemas/req/BaseId'
+      ReadManyDoctor:
+        - allOf:
+          - $ref: '#/components/schemas/req/BaseAddress'
+
+      # name/surname/address/focus paginated
+
+      UpdateDoctor:
+        - allOf:
+          - $ref: '#/components/schemas/req/BaseId'
+          - $ref: '#/components/schemas/req/BaseAuth'
+            newPassword:
+              type: string
+            required:
+              - password
+          - $ref: '#/components/schemas/req/BaseDoctor'
+      DeleteDoctor:
+        - allOf:
+          - $ref: '#/components/schemas/req/BaseId'
+
+      BaseAddress:
+        type: object
+        properties:
+          state:
+            type: string
+          city:
+            type: string
+          street:
+            type: string
+          zip:
+            type: string
+          additionalInfo:
+            type: string
+    res:
+
+paths:
+  /{user}/login:
+    post:
+      summary: Login as user, for example to log in as patient /patient/login
+  /{user}/register:
+    post:
+      summary: Register user
+  /patient:
+    get:
+      summary: Get basic info of currently logged in patient
+  /patient/appointments:
+    get:
+      summary: Fetches patients appointments
+    delete:
+      summary: Delete appointments
+  /patient/appointments/{id}:
+    get:
+    post:
+    put:
+    delete:
+  /patient/ratings:
+    get:
+    delete:
+  /patient/ratings/{id}:
+    get:
+    post:
+    put:
+    delete:
+  /doctor/auth:
+    get:
+    post:
+    put:
+    delete:
+  /doctor/auth/hours:
+  /doctor/auth/slots: # TODO RENAME
+  /doctor/auth/services:
+  /doctor/auth/addresses:
+  /doctor/auth/contacts:
+
+  /doctor/{id}:
+  /doctor/{id}/hours:
+  /doctor/{id}/slots: # TODO RENAME
+  /doctor/{id}/services:
+  /doctor/{id}/addresses:
+  /doctor/{id}/contacts:
