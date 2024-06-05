@@ -4,6 +4,28 @@ tags:
 
 components:
   schemas:
+    Day:
+      type: object
+      properties:  
+        day:
+          type: string
+          enum: [
+            Monday,
+            Tuesday,
+            Wednesday,
+            Thursday,
+            Friday,
+            Saturday,
+            Sunday
+          ]
+
+    DayRequired:
+      allOf:
+        - $ref: '#/components/schemas/Day'
+        - type: object
+          required:
+            - day
+
     Doctor:
       type: object
       properties:
@@ -21,5 +43,52 @@ components:
         - surname
         - focus
 
+    OpeningHoursDay:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/DayRequired'
+        - type: object
+          properties:
+            from:
+              type: timestamp
+            to:
+              type: timestamp
+    
+    DoctorAddress:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/Address'
+        - type: object
+          properties:
+            info:
+              type: string
+
+    DoctorAddressRequired:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/AddressRequired'
+        - type: object
+          properties:
+            info:
+              type: string
+          required:
+            - info
+
+    ContactKind:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum: [
+            phone,
+            email
+          ]
+
+    Contact:
+      allOf:
+        - $ref: '#/components/schemas/ContactCategory'
+        - type: object
+          properties:
+            
 
 

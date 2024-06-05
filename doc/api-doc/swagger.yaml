@@ -338,14 +338,14 @@ paths:
   ##### DOCTOR PERSONAL PAGE
   /doctor/auth:
   /doctor/auth/hours:
-  /doctor/auth/slots: # TODO RENAME
+  /doctor/auth/slots:
   /doctor/auth/services:
   /doctor/auth/addresses:
   /doctor/auth/contacts:
   ##### DOCTOR PUBLIC PAGE
   /doctor/{id}:
   /doctor/{id}/hours:
-  /doctor/{id}/slots: # TODO RENAME
+  /doctor/{id}/slots:
   /doctor/{id}/services:
   /doctor/{id}/addresses:
   /doctor/{id}/contacts:
