@@ -17,6 +17,8 @@ tags:
     description: Endpoints for searching through doctors
   - name: appointment
     description: Endpoints for appointment data
+  - name: rating
+    description: Endpoints for rating data
 
 components:
   schemas:
@@ -37,6 +39,17 @@ components:
         total:
           type: number
     
+    PaginationRequired:
+      type: object
+      required:
+        - page
+        - total
+    
+    AAAAAAAAA:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - $ref: '#/components/schemas/PaginationRequired'
+
     Sort:
       type: string
       enum: [asc, desc]
@@ -75,11 +88,23 @@ components:
         - creationTime
         - startTime
         - endTime
+    
+    Rating:
+      type: object
+      properties:
+        rating: number
+      required:
+        - rating
 
-    StringArray:
-      type: array
-      items:
-        type: string
+    IdArray:
+      type: object
+      properties:
+        id:  
+          type: array
+          items:
+            type: string
+      required:
+        - id
 
     Doctor:
       type: object
@@ -94,6 +119,35 @@ components:
         - name
         - surname
         - focus
+    
+    DoctorAddressMin:
+      type: object
+      properties:
+        state:
+          type: string
+        city:
+          type: string
+        street:
+          type: string
+        zip:
+          type: string
+      required:
+        - state
+        - city
+        - street
+        - zip
+    
+    DoctorAddressMinOpt:
+      type: object
+      properties:
+        state:
+          type: string
+        city:
+          type: string
+        street:
+          type: string
+        zip:
+          type: string
 
     ##### REQUESTS #####
     ##### AUTH
@@ -123,8 +177,9 @@ components:
 
     BaseRegister:
       allOf:
-        - $ref: '#/components/schemas/BasePersonalDetails'
+        - $ref: '#/components/schemas/PersonalDetails'
         - $ref: '#/components/schemas/Password'
+
     ##### PATIENT
     PersonalDetailsUpdate:
       type: object
@@ -150,14 +205,24 @@ components:
     ##### APPOINTMENT
     AppointmentCreate:
       allOf:
-        - $ref: '#/components/schemas/Appointment'
         - type: object
           properties:
             doctorId:
               type: string
           required:
             - doctorId
+        - $ref: '#/components/schemas/Appointment'
 
+    ##### RATING
+    RatingCreate:
+      allOf:
+        - type: object
+          properties:
+            doctorId:
+              type: string
+          required:
+            - doctorId
+        - $ref: '#/components/schemas/Rating'        
 
     ##### DOCTOR
     CreateDoctor:
@@ -176,6 +241,7 @@ components:
         - surname
         - focus
         - password
+    
     ReadDoctor:
     # from user POV
     # from doctor POV
@@ -224,29 +290,41 @@ components:
             maxAge:
               type: number
             # TODO some other data
+    
+    ##### MISC
+    IdDoctorId: # TODO rename
+      type: object
+      properties:
+        id:
+          type: string
+        doctorId:
+          type: string
+      required:
+        - id
+        - doctorId
 
     ##### PATIENTS
     PatientGetResponse:
       allOf:
-        - $ref: '#/components/schemas/BasePersonalDetails'
+        - $ref: '#/components/schemas/PersonalDetails'
     PatientUpdateResponse:
       allOf:
-        - $ref: '#/components/schemas/BasePersonalDetails'
+        - $ref: '#/components/schemas/PersonalDetails'
     
     ##### APPOINTMENT
     AppointmentResponse:
       allOf:
+        - $ref: '#/components/schemas/IdDoctorId'
         - $ref: '#/components/schemas/Appointment'
         - $ref: '#/components/schemas/Doctor'
-        - type: object
-          properties:
-            id:
-              type: string
-            doctorId:
-              type: string
-          required:
-            - id
-            - doctorId
+
+    ##### RATING
+    RatingResponse:
+      allOf:
+        - $ref: '#/components/schemas/IdDoctorId'
+        - $ref: '#/components/schemas/Rating'
+        - $ref: '#/components/schemas/Doctor'
+
 
 paths:
   ##### AUTH
@@ -335,6 +413,10 @@ paths:
           description: Did not receive sessionId, could not authenticate user
   /patient/appointments:
     get:
+      summary: Fetches patient's appointments with optional filters and ordering
+      tags:
+        - patient
+        - appointment
       parameters:
         - in: query
           name: sort
@@ -361,13 +443,9 @@ paths:
           description: Returns only appointments `before` or `after` set date, usage without date does nothing
           schema:
             $ref: '#/components/schemas/Divide'
-      summary: Fetches patients appointments
-      tags:
-        - patient
-        - appointment
       responses:
         "200":
-          description: Returns patients appointments
+          description: Returns requested appointments
           content:
             application/json:
               schema:
@@ -404,7 +482,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StringArray'
+              $ref: '#/components/schemas/IdArray'
       responses:
         "200":
           description: Appointments successfuly deleted
@@ -433,6 +511,7 @@ paths:
       summary: Deletes appointment by id
       tags:
         - patient
+        - appointment
       responses:
         "200":
           description: Appointment successfuly deleted
@@ -442,12 +521,140 @@ paths:
           description: Did not receive sessionId, could not authenticate user
   /patient/ratings:
     get:
+      summary: Fetches patient's ratings with optional filters and ordering
+      tags:
+        - patient
+        - rating
+      parameters:
+        - in: query
+          name: sort
+          description: Sort order
+          schema:
+            $ref: '#/components/schemas/Sort'
+        - in: query
+          name: name
+          description: Name of the doctor
+          schema:
+            type: string
+        - in: query
+          name: surname
+          description: Surname of the doctor
+          schema:
+            type: string
+        # ? Possible FEATURE
+        # - in: query
+        #   name: date
+        #   description: Date of a rating, can be paired with `before` or `after`
+        #   schema:
+        #     type: string
+        # - in: query
+        #   name: divide
+        #   description: Returns only ratings `before` or `after` set date, usage without date does nothing
+      responses:
+        "200":
+          description: Returns requested ratings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RatingResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
+    post:
+      summary: Creates rating with doctor
+      tags:
+        - patient
+        - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RatingCreate'
+      responses:
+        "201":
+          description: Rating successfuly created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RatingResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
     delete:
+      summary: Deletes multiple ratings by id
+      tags:
+        - patient
+        - rating
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdArray'
+      responses:
+        "200":
+          description: Ratings successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /patient/ratings/{id}:
     get:
-    post:
+      summary: Fetches rating by id
+      tags:
+        - patient
+        - rating
+      responses:
+        "200":
+          description: Returns rating
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RatingResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
     put:
+      summary: Updates rating by id
+      tags:
+        - patient
+        - rating
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rating'
+      responses:
+        "200":
+          description: Updates rating by id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RatingResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
     delete:
+      summary: Deletes rating by id
+      tags:
+        - patient
+        - rating
+      responses:
+        "200":
+          description: Rating successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
+  ##### DOCTOR PERSONAL PAGE
   /doctor/auth:
     get:
     post:
@@ -458,10 +665,58 @@ paths:
   /doctor/auth/services:
   /doctor/auth/addresses:
   /doctor/auth/contacts:
-
+  ##### DOCTOR PUBLIC PAGE
   /doctor/{id}:
   /doctor/{id}/hours:
   /doctor/{id}/slots: # TODO RENAME
   /doctor/{id}/services:
   /doctor/{id}/addresses:
   /doctor/{id}/contacts:
+  ##### SEARCH
+  /search:
+    get:
+      summary: Fetches doctors with optional filters and ordering
+      tags:
+        - doctor
+        - search
+      parameters:
+        - in: query
+          name: sort
+          description: Sort order
+          schema:
+            $ref: '#/components/schemas/Sort'
+        - in: query
+          name: name
+          description: Name of the doctor
+          schema:
+            type: string
+        - in: query
+          name: surname
+          description: Surname of the doctor
+          schema:
+            type: string
+        - in: query
+          name: service
+          description: Service of the doctor
+          schema:
+            type: string
+        - in: query
+          name: state
+          description: State in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: city
+          description: City in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: street
+          description: Street name in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: zip
+          description: Zip code in doctor's address info
+          schema:
+            type: string
