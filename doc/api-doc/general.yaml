@@ -1,0 +1,232 @@
+openapi: 3.1.0
+info:
+  title: Find my doctor API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:30001/\
+
+tags:
+  - name: auth
+    description: Endpoints for logins, registers, etc.
+  - name: appointment
+    description: Endpoints for appointment data
+  - name: rating
+    description: Endpoints for rating data
+
+components:
+  schemas:
+    BaseId:
+      type: object
+      properties:
+        id:
+          type: string
+      required:
+        - id
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: number
+        total:
+          type: number
+    
+    PaginationRequired:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - page
+            - total
+
+    Sort:
+      type: string
+      enum: [asc, desc]
+    
+    Divide:
+      type: string
+      enum: [before, after]
+
+    PersonalDetails:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+    
+    PersonalDetailsRequired:
+      allOf:
+        - $ref: '#/components/schemas/PersonalDetails'
+        - type: object
+          required:
+            - name
+            - surname
+            - email
+            - phone
+
+    Appointment:
+      type: object
+      properties:
+        date: timestamp
+        creationTime: timestamp
+        startTime: timestamp
+        endTime: timestamp
+        notes: string
+    
+    AppointmentRequired:
+      allOf:
+        - $ref: '#/components/schemas/Appointment'
+        - type: object
+          required:
+            - date
+            - creationTime
+            - startTime
+            - endTime
+    
+    Rating:
+      type: object
+      properties:
+        rating: number
+      required:
+        - rating
+
+    IdArray:
+      type: object
+      properties:
+        id:  
+          type: array
+          items:
+            type: string
+      required:
+        - id
+
+    Address:
+      type: object
+      properties:
+        state:
+          type: string
+        city:
+          type: string
+        street:
+          type: string
+        zip:
+          type: string
+    
+    AddressRequired:
+      allOf:
+        - $ref: '#/components/schemas/Address'
+        - type: object
+          required:
+            - state
+            - city
+            - street
+            - zips
+
+    ##### REQUESTS #####
+    ##### AUTH
+    Password:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+
+    PasswordRequired:
+      allOf:
+        - $ref: '#/components/schemas/Password'
+        - type: object
+          required:
+            - password
+
+    Login:
+      allOf:
+        - $ref: '#/components/schemas/PasswordRequired'
+        - type: object
+          properties:
+            email:
+              type: string
+          required:
+            - email
+
+    Register:
+      allOf:
+        - $ref: '#/components/schemas/PersonalDetails'
+        - $ref: '#/components/schemas/Password'
+
+    AppointmentCreate:
+      allOf:
+        - type: object
+          properties:
+            doctorId:
+              type: string
+          required:
+            - doctorId
+        - $ref: '#/components/schemas/Appointment'
+
+    ##### RESPONSES #####
+    ##### AUTH
+    Cookie:
+      type: object
+      properties:
+        cookie:
+          type: object
+          properties:
+            maxAge:
+              type: number
+            # TODO some other data
+
+paths:
+  ##### AUTH
+  /{user}/login:
+    post:
+      summary: Login as user, for example to log in as patient /patient/login
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+      responses:
+        "201":
+          description: User successfuly logged in and sessionID was created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cookie"
+        "400":
+          description: Bad request
+        "401":
+          description: Provided login credentials did not match any registered user
+  /{user}/register:
+    post:
+      summary: Register user, for example to register doctor /doctor/register
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BaseRegister"
+              # TODO ADD MORE TYPES DEPENDS ON FE
+      responses:
+        "201":
+          description: User successfuly registered and sessionID was created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cookie"
+        "400":
+          description: Bad request
+        "409":
+          description: Email or phone number already registered for different user
+  

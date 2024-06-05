@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Find my doctor API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:30001/
+
+tags:
+  - name: doctor
+    description: Endpoints for doctor data
+
+components:
+  schemas:
+    ##### GENERAL
+    Doctor:
+      type: object
+      properties:
+        name:
+          type: string
+        surname:
+          type: string
+        focus:
+          type: string
+    
+    DoctorRequired:
+      type: object
+      required:
+        - name
+        - surname
+        - focus
+
+paths:
+  ##### DOCTOR PERSONAL PAGEs
+  /doctor/auth:
+    get:
+    post:
+    put:
+    delete:
+  /doctor/auth/hours:
+  /doctor/auth/slots: # TODO RENAME
+  /doctor/auth/services:
+  /doctor/auth/addresses:
+  /doctor/auth/contacts:
+  ##### DOCTOR PUBLIC PAGE
+  /doctor/{id}:
+  /doctor/{id}/hours:
+  /doctor/{id}/slots: # TODO RENAME
+  /doctor/{id}/services:
+  /doctor/{id}/addresses:
+  /doctor/{id}/contacts:
