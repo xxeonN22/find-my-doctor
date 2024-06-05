@@ -1,11 +1,3 @@
-openapi: 3.1.0
-info:
-  title: Find my doctor API
-  version: 1.0.0
-
-servers:
-  - url: http://localhost:30001/\
-
 tags:
   - name: auth
     description: Endpoints for logins, registers, etc.
@@ -16,7 +8,7 @@ tags:
 
 components:
   schemas:
-    BaseId:
+    Id:
       type: object
       properties:
         id:
@@ -117,7 +109,7 @@ components:
           type: string
         zip:
           type: string
-    
+
     AddressRequired:
       allOf:
         - $ref: '#/components/schemas/Address'
@@ -181,52 +173,3 @@ components:
             maxAge:
               type: number
             # TODO some other data
-
-paths:
-  ##### AUTH
-  /{user}/login:
-    post:
-      summary: Login as user, for example to log in as patient /patient/login
-      tags:
-        - auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Login"
-      responses:
-        "201":
-          description: User successfuly logged in and sessionID was created
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Cookie"
-        "400":
-          description: Bad request
-        "401":
-          description: Provided login credentials did not match any registered user
-  /{user}/register:
-    post:
-      summary: Register user, for example to register doctor /doctor/register
-      tags:
-        - auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/BaseRegister"
-              # TODO ADD MORE TYPES DEPENDS ON FE
-      responses:
-        "201":
-          description: User successfuly registered and sessionID was created
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Cookie"
-        "400":
-          description: Bad request
-        "409":
-          description: Email or phone number already registered for different user
-  

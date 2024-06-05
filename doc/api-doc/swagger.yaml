@@ -6,326 +6,6 @@ info:
 servers:
   - url: http://localhost:30001/
 
-tags:
-  - name: auth
-    description: Endpoints for logins, registers, etc.
-  - name: patient
-    description: Endpoints for patient data
-  - name: doctor
-    description: Endpoints for doctor data
-  - name: search
-    description: Endpoints for searching through doctors
-  - name: appointment
-    description: Endpoints for appointment data
-  - name: rating
-    description: Endpoints for rating data
-
-components:
-  schemas:
-    ##### GENERAL
-    BaseId:
-      type: object
-      properties:
-        id:
-          type: string
-      required:
-        - id
-
-    Pagination:
-      type: object
-      properties:
-        page:
-          type: number
-        total:
-          type: number
-    
-    PaginationRequired:
-      type: object
-      required:
-        - page
-        - total
-    
-    AAAAAAAAA:
-      allOf:
-        - $ref: '#/components/schemas/Pagination'
-        - $ref: '#/components/schemas/PaginationRequired'
-
-    Sort:
-      type: string
-      enum: [asc, desc]
-    
-    Divide:
-      type: string
-      enum: [before, after]
-
-    PersonalDetails:
-      type: object
-      properties:
-        name:
-          type: string
-        surname:
-          type: string
-        email:
-          type: string
-        phone:
-          type: string
-      required:
-        - name
-        - surname
-        - email
-        - phone
-
-    Appointment:
-      type: object
-      properties:
-        date: timestamp
-        creationTime: timestamp
-        startTime: timestamp
-        endTime: timestamp
-        notes: string
-      required:
-        - date
-        - creationTime
-        - startTime
-        - endTime
-    
-    Rating:
-      type: object
-      properties:
-        rating: number
-      required:
-        - rating
-
-    IdArray:
-      type: object
-      properties:
-        id:  
-          type: array
-          items:
-            type: string
-      required:
-        - id
-
-    Doctor:
-      type: object
-      properties:
-        name:
-          type: string
-        surname:
-          type: string
-        focus:
-          type: string
-      required:
-        - name
-        - surname
-        - focus
-    
-    DoctorAddressMin:
-      type: object
-      properties:
-        state:
-          type: string
-        city:
-          type: string
-        street:
-          type: string
-        zip:
-          type: string
-      required:
-        - state
-        - city
-        - street
-        - zip
-    
-    DoctorAddressMinOpt:
-      type: object
-      properties:
-        state:
-          type: string
-        city:
-          type: string
-        street:
-          type: string
-        zip:
-          type: string
-
-    ##### REQUESTS #####
-    ##### AUTH
-    Login:
-      allOf:
-        - $ref: '#/components/schemas/Password'
-        - type: object
-          properties:
-            email:
-              type: string
-          required:
-            - email
-    
-    Password:
-      type: object
-      properties:
-        password:
-          type: string
-      required:
-        - password
-    
-    PasswordOpt:
-      type: object
-      properties:
-        password:
-          type: string
-
-    BaseRegister:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
-        - $ref: '#/components/schemas/Password'
-
-    ##### PATIENT
-    PersonalDetailsUpdate:
-      type: object
-      properties:
-        name:
-          type: string
-        surname:
-          type: string
-        email:
-          type: string
-        phone:
-          type: string
-        password:
-          type: string
-
-    PatientUpdate:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetailsUpdate'
-
-    PatientDelete:
-      $ref: '#/components/schemas/Password'
-
-    ##### APPOINTMENT
-    AppointmentCreate:
-      allOf:
-        - type: object
-          properties:
-            doctorId:
-              type: string
-          required:
-            - doctorId
-        - $ref: '#/components/schemas/Appointment'
-
-    ##### RATING
-    RatingCreate:
-      allOf:
-        - type: object
-          properties:
-            doctorId:
-              type: string
-          required:
-            - doctorId
-        - $ref: '#/components/schemas/Rating'        
-
-    ##### DOCTOR
-    CreateDoctor:
-      type: object
-      properties:
-        name:
-          type: string
-        surname:
-          type: string
-        focus:
-          type: string
-        password:
-          type: string
-      required:
-        - name
-        - surname
-        - focus
-        - password
-    
-    ReadDoctor:
-    # from user POV
-    # from doctor POV
-      - allOf:
-        - $ref: '#/components/schemas/req/BaseId'
-    ReadManyDoctor:
-      - allOf:
-        - $ref: '#/components/schemas/req/BaseAddress'
-
-      # name/surname/address/focus paginated
-
-    UpdateDoctor:
-      - allOf:
-        - $ref: '#/components/schemas/req/BaseId'
-          newPassword:
-            type: string
-          required:
-            - password
-        - $ref: '#/components/schemas/req/BaseDoctor'
-    DeleteDoctor:
-      - allOf:
-        - $ref: '#/components/schemas/req/BaseId'
-
-    BaseAddress:
-      type: object
-      properties:
-        state:
-          type: string
-        city:
-          type: string
-        street:
-          type: string
-        zip:
-          type: string
-        additionalInfo:
-          type: string
-
-    ##### RESPONSES #####
-    ##### AUTH
-    Cookie:
-      type: object
-      properties:
-        cookie:
-          type: object
-          properties:
-            maxAge:
-              type: number
-            # TODO some other data
-    
-    ##### MISC
-    IdDoctorId: # TODO rename
-      type: object
-      properties:
-        id:
-          type: string
-        doctorId:
-          type: string
-      required:
-        - id
-        - doctorId
-
-    ##### PATIENTS
-    PatientGetResponse:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
-    PatientUpdateResponse:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
-    
-    ##### APPOINTMENT
-    AppointmentResponse:
-      allOf:
-        - $ref: '#/components/schemas/IdDoctorId'
-        - $ref: '#/components/schemas/Appointment'
-        - $ref: '#/components/schemas/Doctor'
-
-    ##### RATING
-    RatingResponse:
-      allOf:
-        - $ref: '#/components/schemas/IdDoctorId'
-        - $ref: '#/components/schemas/Rating'
-        - $ref: '#/components/schemas/Doctor'
-
-
 paths:
   ##### AUTH
   /{user}/login:
@@ -373,6 +53,7 @@ paths:
           description: Bad request
         "409":
           description: Email or phone number already registered for different user
+
   ##### PATIENT
   /patient:
     get:
@@ -399,7 +80,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PersonalDetailsUpdate'
+              $ref: 'general.yaml#/components/schemas/PersonalDetails'
       responses:
         "200":
           description: Data were successfuly updated, returns updated data
@@ -422,7 +103,7 @@ paths:
           name: sort
           description: Sort order
           schema:
-            $ref: '#/components/schemas/Sort'
+            $ref: 'general.yaml#/components/schemas/Sort'
         - in: query
           name: name
           description: Name of the doctor
@@ -656,10 +337,6 @@ paths:
           description: Did not receive sessionId, could not authenticate user
   ##### DOCTOR PERSONAL PAGE
   /doctor/auth:
-    get:
-    post:
-    put:
-    delete:
   /doctor/auth/hours:
   /doctor/auth/slots: # TODO RENAME
   /doctor/auth/services:
@@ -684,7 +361,7 @@ paths:
           name: sort
           description: Sort order
           schema:
-            $ref: '#/components/schemas/Sort'
+            $ref: 'general.yaml#/components/schemas/Sort'
         - in: query
           name: name
           description: Name of the doctor
@@ -720,3 +397,15 @@ paths:
           description: Zip code in doctor's address info
           schema:
             type: string
+      responses:
+        "200":
+          description: Returns requested doctors with their main address
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: 'general.yaml#/components/schemas/Id'
+                  - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
+                  - $ref: 'general.yaml#/components/schemas/AddressRequired'
+        "400":
+          description: Bad request
