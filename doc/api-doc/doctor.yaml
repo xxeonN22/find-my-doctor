@@ -1,6 +1,8 @@
 tags:
   - name: doctor
     description: Endpoints for doctor data
+  - name: public
+    description: Endpoints for doctors' public data
 
 components:
   schemas:
@@ -26,34 +28,75 @@ components:
           required:
             - day
 
-    Doctor:
+    Degrees:
       type: object
       properties:
-        name:
+        degreeBefore:
           type: string
-        surname:
+        degreeAfter:
           type: string
-        focus:
-          type: string
-    
-    DoctorRequired:
-      type: object
-      required:
-        - name
-        - surname
-        - focus
 
-    OpeningHoursDay:
+    DegreesRequired:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: 'general.yaml#/components/schemas/DayRequired'
+        - $ref: '#/components/schemas/Degrees'
+          type: object
+          required:
+            - degreeBefore
+            - degreeAfter
+
+    Doctor:
+      allOf:
+        - $ref: '#/components/schemas/Degrees'
         - type: object
           properties:
-            from:
-              type: timestamp
-            to:
-              type: timestamp
+            name:
+              type: string
+            surname:
+              type: string
+            focus:
+              type: string
     
+    DoctorRequired:
+      allOf:
+        - $ref: '#/components/schemas/Doctor'
+        - type: object
+          required:
+            - name
+            - surname
+            - focus
+        - $ref: '#/components/schemas/DegreesRequired'
+
+    TimeSlot:
+      type: object
+      properties:
+        from:
+          type: timestamp
+        to:
+          type: timestamp
+    
+    TimeSlotRequired:
+      allOf:
+        - $ref: '#/components/schemas/TimeSlot'
+        - type: object
+          required:
+            - from
+            - to
+
+    OpeningHours:
+      allOf:
+        - $ref: '#/components/schemas/DayRequired'
+        - $ref: '#/components/schemas/TimeSlotRequired'
+
+    OpeningHoursException:
+      allOf:
+        - $ref: '#/components/schemas/TimeSlot'
+        - type: object
+          properties:
+            date:
+              type: timestamp
+          required:
+            - date
+
     DoctorAddress:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
@@ -86,11 +129,32 @@ components:
 
     Contact:
       allOf:
-        - $ref: '#/components/schemas/ContactCategory'
+        - $ref: '#/components/schemas/ContactKind'
         - type: object
           properties:
+            description:
+              type: string
 
     DoctorPublicProfile:
-      
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/DoctorRequired'
+        - type: object
+          properties:
+            rating:
+              type: number
+          required:
+            - rating
 
-
+    DoctorServicePublic:
+      type: object
+      properties:
+        name:
+          type: string
+        duration:
+          type: number
+        description:
+          type: string
+      required:
+        - name
+        - duration

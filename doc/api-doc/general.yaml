@@ -5,6 +5,8 @@ tags:
     description: Endpoints for appointment data
   - name: rating
     description: Endpoints for rating data
+  - name: data
+    description: Endpoints for fetching available data types (e.g. enums)
 
 components:
   schemas:
@@ -163,7 +165,6 @@ components:
         - $ref: '#/components/schemas/Appointment'
 
     ##### RESPONSES #####
-    ##### AUTH
     Cookie:
       type: object
       properties:
@@ -173,3 +174,16 @@ components:
             maxAge:
               type: number
             # TODO some other data
+
+    EnumResponse:
+      type: array
+      items:
+        type: object
+        properties:
+          value:
+            type: string
+          locale:
+            type: string
+        required:
+          - value
+          - locale

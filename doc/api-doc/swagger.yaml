@@ -12,6 +12,8 @@ servers:
 
 ######## TODO SKONTROLUJE REQUESTY A AK MôŽU MAŤ DUPLIKOVANÉ DÁTA VRÁŤ TAKÝ RESPONSE CODE
 
+####### TODO SKONTROLUJ ČI SA VŠADE VRACIA 404 KDE SA DÁ, resp. kde to dáva zmysel
+
 paths:
   ##### AUTH
   /{user}/login:
@@ -351,7 +353,7 @@ paths:
     post:
     put:
     delete:
-  /doctor/auth/slots:
+  /doctor/auth/appointments:
     get:
     post:
     put:
@@ -377,25 +379,126 @@ paths:
       summary: Get public data of doctor by id
       tags:
         - doctor
+        - public
       responses:
         "200":
           description: Returns public data of the doctor
           content:
             application/json:
               schema:
-                
+                $ref: 'doctor.yaml#/components/schemas/DoctorPublicProfile'
         "400":
           description: Bad request
+        "404":
+          description: Doctor with this id does not exist
   /doctor/{id}/hours:
     get:
-  /doctor/{id}/slots:
+      summary: Fetches current working hours of doctor with id `id` with exceptions (during this day onward)
+      tags:
+        - doctor
+        - public
+      responses:
+        "200":
+          description: Returns current working hours with exceptions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hours:
+                    type: array
+                    items:
+                      $ref: 'doctor.yaml#/components/schemas/OpeningHours'
+                  exceptions:
+                    type: array
+                    items:
+                      $ref: 'doctor.yaml#/components/schemas/OpeningHoursException'
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
+  /doctor/{id}/timeslots:
     get:
+      summary: Fetches currently occupied timeslots of doctor with id `id` on given date
+      tags:
+        - doctor
+        - public
+      parameters:
+        - in: query
+          name: date
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Returns requested timeslots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeSlotRequired'
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
   /doctor/{id}/services:
     get:
+      summary: Fetches available services of doctor with id `id`
+      tags:
+       - doctor
+       - public
+      responses:
+        "200":
+          description: Returns requested services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'doctor.yaml#/components/schemas/DoctorServicePublic'
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
   /doctor/{id}/addresses:
     get:
+      summary: Fetches addresses of doctor with id `id`
+      tags:
+        - doctor
+        - public
+      responses:
+        "200":
+          description: Returns requested addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'doctor.yaml#/components/schemas/DoctorAddressRequired'
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
   /doctor/{id}/contacts:
     get:
+      summary: Fetches contacts of doctor with id `id`
+      tags:
+       - doctor
+       - public
+      responses:
+        "200":
+          description: Returns requested contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'doctor.yaml#/components/schemas/Contact'
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
   ##### SEARCH
   /search:
     get:
@@ -456,3 +559,25 @@ paths:
                   - $ref: 'general.yaml#/components/schemas/AddressRequired'
         "400":
           description: Bad request
+  /data/enum/{name}/{locale}:
+    get:
+      summary: Fetches available valid values of an enum `name` and it's translation in `locale`
+      description: |
+        **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
+      tags:
+        - data
+      responses:
+        "200":
+          description: Returns enum values with translation
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/EnumResponse'
+        "400":
+          description: Bad request
+        "404":
+          description: Empty array if the enum was not found or some encountered some other error. Returns Slovak translation if the specified `locale` was not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/EnumResponse'
