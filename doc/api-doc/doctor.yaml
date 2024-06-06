@@ -89,6 +89,8 @@ components:
         - $ref: '#/components/schemas/ContactCategory'
         - type: object
           properties:
-            
+
+    DoctorPublicProfile:
+      
 
 

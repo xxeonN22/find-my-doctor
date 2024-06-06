@@ -1,10 +1,16 @@
 openapi: 3.1.0
 info:
   title: Find my doctor API
-  version: 1.0.0
+  version: 0.9.0
+  description: |
+    **NOTE**: This version does not support images yet!
+
+    **NOTE**: The authentication uses browser cookies, for now the Cookie object is empty but there should be no need to work with it in FE and browser should handle it by default
 
 servers:
   - url: http://localhost:30001/
+
+######## TODO SKONTROLUJE REQUESTY A AK MôŽU MAŤ DUPLIKOVANÉ DÁTA VRÁŤ TAKÝ RESPONSE CODE
 
 paths:
   ##### AUTH
@@ -337,18 +343,59 @@ paths:
           description: Did not receive sessionId, could not authenticate user
   ##### DOCTOR PERSONAL PAGE
   /doctor/auth:
+    get:
+    put:
+    delete:
   /doctor/auth/hours:
+    get:
+    post:
+    put:
+    delete:
   /doctor/auth/slots:
+    get:
+    post:
+    put:
+    delete:
   /doctor/auth/services:
+    get:
+    post:
+    put:
+    delete:
   /doctor/auth/addresses:
+    get:
+    post:
+    put:
+    delete:
   /doctor/auth/contacts:
+    get:
+    post:
+    put:
+    delete:
   ##### DOCTOR PUBLIC PAGE
   /doctor/{id}:
+    get:
+      summary: Get public data of doctor by id
+      tags:
+        - doctor
+      responses:
+        "200":
+          description: Returns public data of the doctor
+          content:
+            application/json:
+              schema:
+                
+        "400":
+          description: Bad request
   /doctor/{id}/hours:
+    get:
   /doctor/{id}/slots:
+    get:
   /doctor/{id}/services:
+    get:
   /doctor/{id}/addresses:
+    get:
   /doctor/{id}/contacts:
+    get:
   ##### SEARCH
   /search:
     get:
