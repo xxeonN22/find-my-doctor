@@ -1,0 +1,47 @@
+default:
+  image: node:20-alpine
+
+stages:
+  - lint_format
+  - build
+
+cache:
+  paths:
+    - node_modules/
+    - apps/*/node_modules
+
+lint_job:
+  stage: lint_format
+  script:
+    - echo "Running lint checks"
+    - npm ci
+    - npm run lint
+  only:
+    - pushes
+  tags:
+    - shared-fi
+
+format_job:
+  stage: lint_format
+  script:
+    - echo "Checking code formatting"
+    - npm ci
+    - npm run format:check
+  only:
+    - pushes
+  tags:
+    - shared-fi
+
+build_job:
+  stage: build
+  script:
+    - echo "Building the project"
+    - npm ci
+    - npm run build
+  only:
+    - merge_requests
+  dependencies:
+    - lint_job
+    - format_job
+  tags:
+    - shared-fi

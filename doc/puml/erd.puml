@@ -1,4 +1,4 @@
-@startuml music-streaming-service
+@startuml find-my-doctor
 hide circle
 
 skinparam Linetype ortho
@@ -125,3 +125,4 @@ Doctor ||..o{ AppointmentProposal: has
 DoctorService ||..o{ AppointmentProposal: contains
 DoctorService ||..o{ Appointment: contains
 @enduml
+
