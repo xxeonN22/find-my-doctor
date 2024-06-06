@@ -1,0 +1,59 @@
+version: '3'
+
+name: pb138-find-my-doctor
+
+services:
+  frontend:
+    container_name: frontend-container
+    build:
+      context: ./
+      dockerfile: apps/frontend/Dockerfile 
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - pb138-find-my-doctor-network
+    volumes:
+      - frontend-logs:/var/log/nginx
+
+  backend:
+    container_name: backend-container
+    build:
+      context: ./
+      dockerfile: apps/backend/Dockerfile
+    restart: always
+    env_file: .env
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - postgres
+    networks:
+      - pb138-find-my-doctor-network
+
+  postgres:
+    container_name: pb138-find-my-doctor-database
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+      PGDATA: /var/lib/postgresql/data/pg
+    volumes:
+      - pb138-db-data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    networks:
+      - pb138-find-my-doctor-network
+
+networks:
+  pb138-find-my-doctor-network:
+    name: pb138-find-my-doctor-network
+
+volumes:
+  pb138-db-data:
+    driver: local
+  frontend-logs:
+    driver: local
