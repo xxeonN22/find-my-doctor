@@ -1,18 +1,14 @@
 import express, { Express } from "express";
 import swaggerUi from "swagger-ui-express";
-import fs from "fs";
-import yaml from "yaml";
 import dotenv from "dotenv";
+import refParser from "@apidevtools/json-schema-ref-parser";
 
 dotenv.config();
 
 const app: Express = express();
 
-process.chdir("../../doc/api-doc/");
-
 if (process.env.NODE_ENV !== "production") {
-  const docFile = fs.readFileSync("swagger.yaml", "utf8");
-  const swaggerDoc = yaml.parse(docFile);
+  const swaggerDoc = await refParser.dereference("../../doc/api-doc/swagger.yaml");
   app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 }
 
