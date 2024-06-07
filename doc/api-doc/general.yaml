@@ -31,8 +31,8 @@ components:
         - $ref: '#/components/schemas/Pagination'
         - type: object
           required:
-            - page
-            - total
+          - page
+          - total
 
     Sort:
       type: string
@@ -59,30 +59,37 @@ components:
         - $ref: '#/components/schemas/PersonalDetails'
         - type: object
           required:
-            - name
-            - surname
-            - email
-            - phone
+          - name
+          - surname
+          - email
+          - phone
 
     Appointment:
       type: object
       properties:
-        date: timestamp
-        creationTime: timestamp
-        startTime: timestamp
-        endTime: timestamp
-        notes: string
+        creationTime: 
+          type: timestamp
+        startTime:
+          type: timestamp
+        endTime: 
+          type: timestamp
+        notes:
+          type: string
     
     AppointmentRequired:
       allOf:
         - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
-            - date
-            - creationTime
-            - startTime
-            - endTime
-    
+          - creationTime
+          - startTime
+          - endTime
+
+    AppointmentPaginated:
+      allOf:
+        - $ref: '#/components/schemas/AppointmentRequired'
+        - $ref: '#/components/schemas/PaginationRequired'
+
     Rating:
       type: object
       properties:
@@ -114,13 +121,13 @@ components:
 
     AddressRequired:
       allOf:
-        - $ref: '#/components/schemas/Address'
-        - type: object
-          required:
-            - state
-            - city
-            - street
-            - zips
+      - $ref: '#/components/schemas/Address'
+      - type: object
+        required:
+        - state
+        - city
+        - street
+        - zips
 
     ##### REQUESTS #####
     ##### AUTH

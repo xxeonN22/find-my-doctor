@@ -14,6 +14,8 @@ servers:
 
 ####### TODO SKONTROLUJ ČI SA VŠADE VRACIA 404 KDE SA DÁ, resp. kde to dáva zmysel
 
+###### TODO pridaj pagination k arrayom
+
 paths:
   ##### AUTH
   /{user}/login:
@@ -100,47 +102,72 @@ paths:
           description: Bad request
         "401":
           description: Did not receive sessionId, could not authenticate user
+    delete:
+      summary: Deletes logged in patient
+      tags:
+        - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/PasswordRequired'
+      responses:
+        "200":
+          description: Patient successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /patient/appointments:
     get:
       summary: Fetches patient's appointments with optional filters and ordering
       tags:
-        - patient
-        - appointment
+      - patient
+      - appointment
       parameters:
-        - in: query
-          name: sort
-          description: Sort order
-          schema:
-            $ref: 'general.yaml#/components/schemas/Sort'
-        - in: query
-          name: name
-          description: Name of the doctor
-          schema:
-            type: string
-        - in: query
-          name: surname
-          description: Surname of the doctor
-          schema:
-            type: string
-        - in: query
-          name: date
-          description: Date of an appointment, can be paired with `before` or `after`
-          schema:
-            type: string
-        - in: query
-          name: divide
-          description: Returns only appointments `before` or `after` set date, usage without date does nothing
-          schema:
-            $ref: '#/components/schemas/Divide'
+      - in: query
+        name: sort
+        description: Sort order
+        schema:
+          $ref: 'general.yaml#/components/schemas/Sort'
+      - in: query
+        name: name
+        description: Name of the doctor
+        schema:
+          type: string
+      - in: query
+        name: surname
+        description: Surname of the doctor
+        schema:
+          type: string
+      - in: query
+        name: date
+        description: Date of an appointment, can be paired with `before` or `after`
+        schema:
+          type: string
+      - in: query
+        name: divide
+        description: Returns only appointments `before` or `after` set date, usage without date does nothing
+        schema:
+          $ref: '#/components/schemas/Divide'
+      - in: query
+        name: page
+        description: Which page should be fetched, first page is used if out of range or not supplied
+        schema:
+          type: number
+      - in: query
+        name: limit
+        description: Limit of max amount of appointments on page, can be anywhere between 1 and 25. Default value is `10`
+        schema:
+          type: number
       responses:
         "200":
           description: Returns requested appointments
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AppointmentResponse'
+                $ref: 'general.yaml#/components/schemas/AppointmentPaginated'
         "400":
           description: Bad request
         "401":
@@ -345,9 +372,23 @@ paths:
           description: Did not receive sessionId, could not authenticate user
   ##### DOCTOR PERSONAL PAGE
   /doctor/auth:
-    get:
-    put:
     delete:
+      summary: Deletes logged in doctor
+      tags:
+        - doctor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Password'
+      responses:
+        "200":
+          description: Doctor successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive sessionId, could not authenticate user
   /doctor/auth/hours:
     get:
     post:
@@ -355,6 +396,7 @@ paths:
     delete:
   /doctor/auth/appointments:
     get:
+
     post:
     put:
     delete:
@@ -499,7 +541,7 @@ paths:
           description: Bad request
         "404":
           description: Doctor with id `id` does not exist
-  ##### SEARCH
+
   /search:
     get:
       summary: Fetches doctors with optional filters and ordering
@@ -559,6 +601,7 @@ paths:
                   - $ref: 'general.yaml#/components/schemas/AddressRequired'
         "400":
           description: Bad request
+
   /data/enum/{name}/{locale}:
     get:
       summary: Fetches available valid values of an enum `name` and it's translation in `locale`
