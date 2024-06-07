@@ -2,28 +2,20 @@ const { resolve } = require("node:path");
 
 const project = resolve(process.cwd(), "tsconfig.json");
 
-/*
- * This is a custom ESLint configuration for use server side
- * typescript packages.
- *
- * This config extends the Vercel Engineering Style Guide.
- * For more information, see https://github.com/vercel/style-guide
- *
- */
-
 module.exports = {
   extends: [
-    "@vercel/style-guide/eslint/node",
-    "@vercel/style-guide/eslint/typescript",
-  ].map(require.resolve),
+    "plugin:prettier/recommended", 
+    "airbnb-base",
+    "airbnb-typescript/base", 
+  ],
+  parser: "@typescript-eslint/parser",
   parserOptions: {
     project,
   },
-  env: {
-    node: true,
-    es6: true,
+  globals: {
+    JSX: true,
   },
-  plugins: ["only-warn"],
+  plugins: ["only-warn", "@typescript-eslint"],
   settings: {
     "import/resolver": {
       typescript: {
@@ -31,17 +23,12 @@ module.exports = {
       },
     },
   },
-  overrides: [
-    {
-      files: ["**/__tests__/**/*"],
-      env: {
-        jest: true,
-      },
-    },
-  ],
-  ignorePatterns: [".*.js", "node_modules/", "dist/"],
-  // add rules configurations here
+  ignorePatterns: ["node_modules/", "dist/", ".eslintrc.js", "**/*.css"],
   rules: {
     "import/no-default-export": "off",
+    'import/no-extraneous-dependencies': 'off',
+    'max-classes-per-file': 'off',
+    'import/prefer-default-export': 'off',
+    "@typescript-eslint/quotes": ["warn", "double"]
   },
 };

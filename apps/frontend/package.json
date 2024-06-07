@@ -7,23 +7,20 @@
     "build": "vite build",
     "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
     "format:write": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "lint": "eslint  --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+    "lint": "eslint  ."
   },
   "dependencies": {
     "@tanstack/react-query": "^5.28.4",
-    "antd": "^5.15.3",
     "axios": "^1.6.8",
-    "clsx": "^2.1.0",
-    "normalize.css": "^8.0.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
     "@types/react": "^18.2.62",
     "@types/react-dom": "^18.2.19",
     "@vitejs/plugin-react": "^4.2.1",
-    "@repo/eslint-config": "*",
-    "@repo/typescript-config": "*",
     "typescript": "^5.3.3",
     "vite": "^5.1.4"
   }

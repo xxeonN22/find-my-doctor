@@ -49,4 +49,4 @@ COPY --from=installer /app .
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma migrate dev && node apps/backend/dist/index.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node apps/backend/dist/index.js"]
