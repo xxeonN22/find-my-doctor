@@ -26,11 +26,7 @@ export const handleRepositoryErrors = (e: Error, res: Response): void => {
   }
 };
 
-export const parseRequest = async <
-  Output,
-  Def extends ZodTypeDef = ZodTypeDef,
-  Input = Output,
->(
+export const parseRequest = async <Output, Def extends ZodTypeDef = ZodTypeDef, Input = Output>(
   schema: ZodSchema<Output, Def, Input>,
   req: Request,
   res: Response,
