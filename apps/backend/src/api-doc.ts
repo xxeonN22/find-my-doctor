@@ -8,12 +8,12 @@ dotenv.config();
 
 const app: Express = express();
 
+process.chdir("../../doc/api-doc/");
+
 if (process.env.NODE_ENV !== "production") {
-  const docFile = fs.readFileSync("../../doc/api-doc/swagger.yaml", "utf8");
+  const docFile = fs.readFileSync("swagger.yaml", "utf8");
   const swaggerDoc = yaml.parse(docFile);
   app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 }
 
-app.listen(process.env.API_PORT, () =>
-  console.log(`Find my doctor API on port ${process.env.API_PORT}`),
-);
+app.listen(process.env.API_PORT);
