@@ -8,8 +8,9 @@ dotenv.config();
 const app: Express = express();
 
 if (process.env.NODE_ENV !== "production") {
-  const swaggerDoc = await refParser.dereference("../../doc/api-doc/swagger.yaml");
-  app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
+  refParser.dereference("../../doc/api-doc/swagger.yaml").then((doc) => {
+    app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(doc));
+  });
 }
 
 app.listen(process.env.API_PORT, () => {
