@@ -16,4 +16,7 @@ if (process.env.NODE_ENV !== "production") {
   app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 }
 
-app.listen(process.env.API_PORT);
+app.listen(process.env.API_PORT, () => {
+  // eslint-disable-next-line no-console
+  console.log(`Find my doctor API on port ${process.env.API_PORT}`);
+});
