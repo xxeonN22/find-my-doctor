@@ -21,12 +21,12 @@ components:
     IdArray:
       type: object
       properties:
-        id:  
+        ids:  
           type: array
           items:
             type: string
       required:
-        - id
+        - ids
 
 
     Pagination:
@@ -86,16 +86,6 @@ components:
               type: string
             newUsername:
               type: string
-
-    Cookie:
-      type: object
-      properties:
-        cookie:
-          type: object
-          properties:
-            maxAge:
-              type: number
-            # TODO some other data
 
 
     FullName:
@@ -230,11 +220,9 @@ components:
           type: timestamp
         endTime: 
           type: timestamp
-        serviceId:
-          type: string
         notes:
           type: string
-    
+
     AppointmentRequired:
       allOf:
         - $ref: '#/components/schemas/Appointment'
@@ -244,26 +232,14 @@ components:
           - startTime
           - endTime
 
-    AppointmentPaginated:
-      allOf:
-        - $ref: '#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/PaginationRequired'
-
-    AppointmentCreate:
-      allOf:
-        - type: object
-          properties:
-            doctorId:
-              type: string
-          required:
-            - doctorId
-        - $ref: '#/components/schemas/Appointment'
-
 
     Rating:
       type: object
       properties:
-        rating: number
+        rating: 
+          type: number
+        text:
+          type: string
       required:
         - rating
 
@@ -321,23 +297,6 @@ components:
 paths:
   ##### AUTH
   login:
-    get:
-      summary: Fetches login username of the currently logged in user
-      tags:
-      - auth
-      - patient
-      - doctor
-      responses:
-        "200":
-          description: Returns username
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Username'
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
     post:
       summary: Login as `user` type, for example to log in as patient `/patient/login`
       tags:
@@ -351,10 +310,6 @@ paths:
       responses:
         "201":
           description: User successfuly logged in and session Id was created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Cookie'
         "400":
           description: Bad request
         "401":
@@ -371,12 +326,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/LoginUpdate'
-      "200":
-        description: Successfuly updated login credentials
-      "400":
-        description: Bad request
-      "401":
-        description: Wrong password
+      responses:
+        "200":
+          description: Successfuly updated login credentials
+        "400":
+          description: Bad request
+        "401":
+          description: Wrong password
   register:
     post:
       summary: Register user, for example to register doctor /doctor/register
@@ -392,10 +348,6 @@ paths:
       responses:
         "201":
           description: User successfuly registered and session Id was created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Cookie'
         "400":
           description: Bad request
         "409":
@@ -409,9 +361,9 @@ paths:
       - doctor-private
       - patient
       parameters:
-        - $ref: 'general.yaml#/components/parameters/Sort'
-        - $ref: 'general.yaml#/components/parameters/Page'
-        - $ref: 'general.yaml#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
       responses:
         "200":
           description: Returns contacts
@@ -420,14 +372,14 @@ paths:
               schema:
                 type: object
                 properties:
-                  addresses:
+                  contacts:
                     type: array
                     items:
-                      $ref: '#/components/schemas/IdContact'
+                      $ref: '#/components/schemas/IdContactRequired'
                   pagination:
-                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                    $ref: '#/components/schemas/PaginationRequired'
                 required:
-                  - addresses
+                  - contacts
                   - pagination
         "400":
           description: Bad request
@@ -492,7 +444,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+                $ref: '#/components/schemas/IdArray'
     delete:
       summary: Deletes contacts for logged in `user`
       tags:
@@ -504,7 +456,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/IdArray'
+              $ref: '#/components/schemas/IdArray'
         "200":
           description: Contacts successfuly deleted
         "400":
@@ -516,7 +468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+                $ref: '#/components/schemas/IdArray'
 
   addresses:
     summary: Endpoint for addresses of currently logged in `user`
@@ -535,9 +487,9 @@ paths:
           description: Only fetch main address
           schema:
             type: boolean
-        - $ref: 'general.yaml#/components/parameters/Sort'
-        - $ref: 'general.yaml#/components/parameters/Page'
-        - $ref: 'general.yaml#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
       responses:
         "200":
           description: Returns addresses
@@ -551,7 +503,7 @@ paths:
                     items:
                       $ref: '#/components/schemas/IdAddressRequired'
                   pagination:
-                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                    $ref: '#/components/schemas/PaginationRequired'
                 required:
                   - addresses
                   - pagination
@@ -618,7 +570,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+                $ref: '#/components/schemas/IdArray'
     delete:
       summary: Deletes addresses for logged in `user`
       tags:
@@ -630,7 +582,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/IdArray'
+              $ref: '#/components/schemas/IdArray'
         "200":
           description: Addresses successfuly deleted
         "400":
@@ -642,7 +594,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+                $ref: '#/components/schemas/IdArray'
 
   search:
     get:
@@ -651,11 +603,7 @@ paths:
         - doctor
         - search
       parameters:
-        - in: query
-          name: sort
-          description: Sort order
-          schema:
-            $ref: '#/components/schemas/Sort'
+        - $ref: '#/components/parameters/Sort'
         - in: query
           name: name
           description: Name of the doctor
@@ -697,10 +645,7 @@ paths:
           content:
             application/json:
               schema:
-                allOf:
-                  - $ref: '#/components/schemas/Id'
-                  - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
-                  - $ref: '#/components/schemas/AddressRequired'
+                - $ref: 'doctor.yaml#/components/schemas/DoctorPublic'
         "400":
           description: Bad request
 

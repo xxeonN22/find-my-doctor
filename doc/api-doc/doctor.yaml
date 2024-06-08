@@ -30,6 +30,7 @@ components:
           required:
             - day
 
+
     Degrees:
       type: object
       properties:
@@ -46,6 +47,7 @@ components:
             - degreeBefore
             - degreeAfter
 
+
     TimeSlot:
       type: object
       properties:
@@ -61,6 +63,7 @@ components:
           required:
             - from
             - to
+
 
     OpeningHours:
       allOf:
@@ -91,24 +94,27 @@ components:
     Doctor:
       allOf:
         - $ref: '#/components/schemas/Degrees'
+        - $ref: 'general.yaml#/components/schemas/PersonalDetails'
         - type: object
           properties:
-            name:
-              type: string
-            surname:
-              type: string
             focus:
               type: string
     
     DoctorRequired:
       allOf:
         - $ref: '#/components/schemas/Doctor'
+        - $ref: '#/components/schemas/DegreesRequired'
+        - $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
         - type: object
           required:
-            - name
-            - surname
             - focus
+
+    DoctorPublic:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: '#/components/schemas/DegreesRequired'
+        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - $ref: 'general.yaml#/components/schemas/AddressRequired'
 
     DoctorAddress:
       allOf:
@@ -134,20 +140,40 @@ components:
     DoctorServicePub:
       type: object
       properties:
-        name:
+        serviceName:
           type: string
         duration:
           type: number
         description:
           type: string
-      required:
-        - name
-        - duration
+
+    DoctorServicePubRequired:
+      allOf:
+        - $ref: '#/components/schemas/DoctorServicePub'
+        - type: object
+          required:
+            - name
+            - duration
 
     DoctorServicePriv:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
+        - type: object
+          properties:
+            serviceId:
+              type: string
+          required:
+            - serviceId
         - $ref: '#/components/schemas/DoctorServicePub'
+
+    DoctorServicePrivRequired:
+      allOf:
+        - type: object
+          properties:
+            serviceId:
+              type: string
+          required:
+            - serviceId
+        - $ref: '#/components/schemas/DoctorServicePubRequired'
 
     DoctorAppointment:
       allOf:
@@ -155,14 +181,65 @@ components:
         - $ref: 'general.yaml#/components/schemas/Appointment'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
 
+    DoctorAppointmentFull:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/Appointment'
+        - $ref: '#/components/schemas/DoctorServicePriv'
+        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+
+    DoctorAppointmentFullRequired:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
+        - $ref: '#/components/schemas/DoctorServicePrivRequired'
+        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
 
 paths:
   auth:
+    get:
+      summary: Fetches personal details of logged in doctor
+      tags:
+      - doctor
+      - doctor-private
+      responses:
+        "200":
+          description: Returns personal details
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/DoctorRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    put:
+      summary: Updates personal details of logged in doctor
+      tags:
+      - doctor
+      - doctor-private
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Doctor'
+      responses:
+        "200":
+          description: Successfuly updated personal details, returns updated personal details
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/DoctorRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
     delete:
       summary: Deletes logged in doctor
       tags:
-        - doctor
-        - doctor-private
+      - doctor
+      - doctor-private
       requestBody:
         required: true
         content:
@@ -392,9 +469,17 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/DoctorAppointment'
+                type: object
+                properties:
+                  appointments:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DoctorAppointmentFullRequired'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - appointments
+                  - pagination
         "400":
           description: Bad request
         "401":
@@ -412,7 +497,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/DoctorAppointment'
+                $ref: '#/components/schemas/DoctorAppointmentFull'
                 # TODO tu by si mal mať povinné serviceId
       responses:
         "200":
@@ -464,14 +549,14 @@ paths:
               schema:
                 type: object
                 properties:
-                  exceptions:
+                  services:
                     type: array
                     items:
                       $ref: '#/components/schemas/DoctorServicePriv'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
-                  - exceptions
+                  - services
                   - pagination
         "400":
           description: Bad request
@@ -483,6 +568,7 @@ paths:
         - doctor
         - doctor-private
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -508,6 +594,7 @@ paths:
         - doctor
         - doctor-private
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -539,6 +626,7 @@ paths:
         - doctor
         - doctor-private
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -610,9 +698,17 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/OpeningHoursException'
+                type: object
+                properties:
+                  exceptions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OpeningHoursException'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - exceptions
+                  - pagination
         "400":
           description: Bad request
         "404":
@@ -673,9 +769,17 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: 'general.yaml#/components/schemas/AddressRequired'
+                type: object
+                properties:
+                  addresses:
+                    type: array
+                    items:
+                      $ref: 'general.yaml#/components/schemas/AddressRequired'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - addresses
+                  - pagination
         "400":
           description: Bad request
         "404":
@@ -692,9 +796,17 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: 'general.yaml#/components/schemas/ContactRequired'
+                type: object
+                properties:
+                  contacts:
+                    type: array
+                    items:
+                      $ref: 'general.yaml#/components/schemas/ContactRequired'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - contacts
+                  - pagination
         "400":
           description: Bad request
         "404":

@@ -15,13 +15,7 @@ servers:
 
 ######## TODO SKONTROLUJE REQUESTY A AK MôŽU MAŤ DUPLIKOVANÉ DÁTA VRÁŤ TAKÝ RESPONSE CODE
 
-####### TODO SKONTROLUJ ČI SA VŠADE VRACIA 404 KDE SA DÁ, resp. kde to dáva zmysel
-
-###### TODO pridaj pagination k arrayom
-
 ###### TODO AppointmentRequired nemá required serviceId ale v niektorých prípadoch ho bude treba tak to radšej skontroluj
-
-###### TODO skontroluj required true v requestBodies
 
 paths:
   /{user}/login:
