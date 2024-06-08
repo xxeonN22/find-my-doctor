@@ -3,22 +3,56 @@ hide circle
 
 skinparam Linetype ortho
 
+entity User {
+ * id: <<uuid>>
+ ---
+ * userId: <<FK>>
+ * contactId: <<FK>>
+ * userType: enum
+}
+
+entity Contact {
+ * id: <<uuid>>
+ ---
+ * kind: enum
+ * contact: String
+ description: String
+}
+
+entity Login {
+ * id: <<uuid>>
+ ---
+ * userId: <<FK>>
+ * username: String
+ * password: String
+ * salt: String	
+}
+
+entity Address {
+ * id: <<uuid>>
+ ---
+ * userId: <<FK>>
+ * state: String
+ * city: String
+ * street: String
+ * zip: String
+ * isMain: boolean
+ info: String
+}
+
 entity Patient {
  * id: <<uuid>>
  ---
  * name: String
  * surname: String
- email: String
- phone: String
- * is_guest: boolean
+ * isGuest: boolean
 }
 
-entity PatientPassword {
+entity LikedDoctor {
  * id: <<uuid>>
  ---
+ * doctorId: <<FK>>
  * patientId: <<FK>>
- * password: String
- * salt: String
 }
 
 entity Doctor {
@@ -26,29 +60,9 @@ entity Doctor {
  ---
  * name: String
  * surname: String
+ * degreeBefore: String
+ * degreeAfter: String
  * focus: String
- * password: String
- * salt: String
-}
-
-entity DoctorContact {
- * id: <<uuid>>
- ---
- * doctorId: <<FK>>
- * type: number
- * contact: String
- * description: String
-}
-
-entity DoctorAddress {
- * id: <<uuid>>
- ---
- * doctorId: <<FK>>
- * state: String
- * city: String
- * street_address: String
- * zip_code: String
- additional_info: String
 }
 
 entity DoctorService {
@@ -60,12 +74,20 @@ entity DoctorService {
  description: String
 }
 
-entity DoctorRating {
+entity DoctorStats {
+ * id: <<uuid>>
+ ---
+ * doctorId: <<FK>>
+ rating: number 
+}
+
+entity Rating {
  * id: <<uuid>>
  ---
  * doctorId: <<FK>>
  * patientId: <<FK>>
  * rating: number
+ text: String
 }
 
 entity OpeningHours {
@@ -92,37 +114,29 @@ entity Appointment {
  * doctorId: <<FK>>
  * patientId: <<FK>>
  * serviceId: <<FK>>
- * date: timestamp
+ * creationTime: timestamp
  * startTime: timestamp
  * endTime: timestamp
+ * met: boolean
  notes: String
 }
 
-entity AppointmentProposal {
- * id: <<uuid>>
- ---
- * doctorId: <<FK>>
- * patientId: <<FK>>
- * serviceId: <<FK>>
- * date: timestamp
- * startTime: timestamp
- * endTime: timestamp
- notes: String
-}
 
-Patient ||..|| PatientPassword: has
 Patient ||..o{ Appointment: has
-Patient ||..o{ AppointmentProposal: creates
-Patient ||..o{ DoctorRating: creates
-Doctor ||..o{ DoctorRating: has
+Patient ||..o{ LikedDoctor: has
+Patient ||..o{ Rating: creates
 Doctor ||..o{ OpeningHours: has
 Doctor ||..o{ OpeningHoursException: has
-Doctor ||..o{ DoctorContact: has
-Doctor ||..o{ DoctorAddress: has
 Doctor ||..o{ DoctorService: provides
 Doctor ||..o{ Appointment: has
-Doctor ||..o{ AppointmentProposal: has
-DoctorService ||..o{ AppointmentProposal: contains
+Doctor ||..o{ LikedDoctor: is
+Doctor ||..|| DoctorStats: has
+Login ||..|| User: has
+Doctor ||..o{ Rating: has
+Address ||..o{ User: has
+User ||..|| Doctor: is
+User ||..|| Patient: is
+User ||..|{ Contact: has
 DoctorService ||..o{ Appointment: contains
 @enduml
 
