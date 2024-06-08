@@ -13,9 +13,7 @@ info:
 servers:
   - url: http://localhost:30001/
 
-######## TODO SKONTROLUJE REQUESTY A AK MôŽU MAŤ DUPLIKOVANÉ DÁTA VRÁŤ TAKÝ RESPONSE CODE
 
-###### TODO AppointmentRequired nemá required serviceId ale v niektorých prípadoch ho bude treba tak to radšej skontroluj
 
 paths:
   /{user}/login:
