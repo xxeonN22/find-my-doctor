@@ -1,9 +1,9 @@
 tags:
   - name: doctor
     description: Endpoints for doctor data
-  - name: public
+  - name: doctor-public
     description: Endpoints for doctors' public data
-  - name: private
+  - name: doctor-private
     description: Endpoints for doctors' private
 
 components:
@@ -46,6 +46,48 @@ components:
             - degreeBefore
             - degreeAfter
 
+    TimeSlot:
+      type: object
+      properties:
+        from:
+          type: timestamp
+        to:
+          type: timestamp
+    
+    TimeSlotRequired:
+      allOf:
+        - $ref: '#/components/schemas/TimeSlot'
+        - type: object
+          required:
+            - from
+            - to
+
+    OpeningHours:
+      allOf:
+        - $ref: '#/components/schemas/DayRequired'
+        - $ref: '#/components/schemas/TimeSlotRequired'
+
+    OpeningHoursPriv:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: '#/components/schemas/OpeningHours'
+
+    OpeningHoursException:
+      allOf:
+        - $ref: '#/components/schemas/TimeSlot'
+        - type: object
+          properties:
+            date:
+              type: timestamp
+          required:
+            - date
+
+    OpeningHoursExceptionPriv:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: '#/components/schemas/OpeningHoursException'
+
+
     Doctor:
       allOf:
         - $ref: '#/components/schemas/Degrees'
@@ -68,81 +110,17 @@ components:
             - focus
         - $ref: '#/components/schemas/DegreesRequired'
 
-    TimeSlot:
-      type: object
-      properties:
-        from:
-          type: timestamp
-        to:
-          type: timestamp
-    
-    TimeSlotRequired:
-      allOf:
-        - $ref: '#/components/schemas/TimeSlot'
-        - type: object
-          required:
-            - from
-            - to
-
-    OpeningHours:
-      allOf:
-        - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/TimeSlotRequired'
-
-    OpeningHoursException:
-      allOf:
-        - $ref: '#/components/schemas/TimeSlot'
-        - type: object
-          properties:
-            date:
-              type: timestamp
-          required:
-            - date
-
-    OpeningHoursExceptionPriv:
-      allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: '#/components/schemas/OpeningHoursException'
-
     DoctorAddress:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Address'
-        - type: object
-          properties:
-            info:
-              type: string
 
     DoctorAddressRequired:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/AddressRequired'
-        - type: object
-          properties:
-            info:
-              type: string
-          required:
-            - info
 
-    ContactKind:
-      type: object
-      properties:
-        kind:
-          type: string
-          enum: [
-            phone,
-            email
-          ]
-
-    Contact:
-      allOf:
-        - $ref: '#/components/schemas/ContactKind'
-        - type: object
-          properties:
-            description:
-              type: string
-
-    DoctorPublicProfile:
+    DoctorProfilePub:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: '#/components/schemas/DoctorRequired'
@@ -153,7 +131,7 @@ components:
           required:
             - rating
 
-    DoctorServicePublic:
+    DoctorServicePub:
       type: object
       properties:
         name:
@@ -166,10 +144,10 @@ components:
         - name
         - duration
 
-    OpeningHoursPriv:
+    DoctorServicePriv:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: '#/components/schemas/OpeningHours'
+        - $ref: '#/components/schemas/DoctorServicePub'
 
     DoctorAppointment:
       allOf:
@@ -178,14 +156,13 @@ components:
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
 
 
-
 paths:
   auth:
     delete:
       summary: Deletes logged in doctor
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -198,13 +175,13 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
   auth/hours:
     get:
       summary: Fetches opening hours of logged in doctor
       tags:
         - doctor
-        - private
+        - doctor-private
       responses:
         "200":
           description: Returns opening hours
@@ -217,14 +194,14 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     post:
       summary: Creates opening hours for doctor
       description: |
         **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -245,12 +222,12 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     put:
       summary: Updates opening hours
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -271,12 +248,12 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     delete:
       summary: Deletes opening hours
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -291,13 +268,13 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
   auth/hours/exceptions:
     get:
       summary: Fetches opening hours exceptions of logged in doctor
       tags:
         - doctor
-        - private
+        - doctor-private
       parameters:
         - in: query
           name: history
@@ -313,20 +290,28 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                type: object
+                properties:
+                  exceptions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - exceptions
+                  - pagination
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     post:
       summary: Creates opening hours exceptions for doctor
       description: |
         **NOTE** If there is a collision on given dates, the exceptions for those days will be overwritten instead
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -347,12 +332,12 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     put:
       summary: Updates opening hours exceptions
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -367,12 +352,12 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     delete:
       summary: Deletes opening hours
       tags:
         - doctor
-        - private
+        - doctor-private
       requestBody:
         required: true
         content:
@@ -387,13 +372,14 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
   auth/appointments:
     get:
       summary: Fetches appointments of currently logged in doctor
       tags:
-        - doctor
-        - private
+      - appointment
+      - doctor
+      - doctor-private
       parameters:
       - $ref: 'general.yaml#/components/parameters/Sort'
       - $ref: 'general.yaml#/components/parameters/Date'
@@ -412,12 +398,13 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     put:
       summary: Updates appointments
       tags:
-        - doctor
-        - private
+      - appointment
+      - doctor
+      - doctor-private
       requestBody:
         required: true
         content:
@@ -439,12 +426,13 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
     delete:
       summary: Deletes appointments
       tags:
-        - doctor
-        - private
+      - appointment
+      - doctor
+      - doctor-private
       requestBody:
         required: true
         content:
@@ -457,36 +445,132 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive sessionId, could not authenticate user
+          description: Did not receive session Id, could not authenticate user
   auth/services:
     get:
+      summary: Fetches services of logged in doctor
+      tags:
+        - doctor
+        - doctor-private
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
+      responses:
+        "200":
+          description: Returns services
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exceptions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DoctorServicePriv'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - exceptions
+                  - pagination
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
     post:
+      summary: Creates services for logged in doctor
+      tags:
+        - doctor
+        - doctor-private
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DoctorServicePub'
+      responses:
+        "200":
+          description: Returns created services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DoctorServicePriv'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
     put:
+      summary: Updates services for logged in doctor
+      tags:
+        - doctor
+        - doctor-private
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DoctorServicePriv'
+      responses:
+        "200":
+          description: Returns updated services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DoctorServicePriv'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Services with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
     delete:
-  auth/addresses:
-    get:
-    post:
-    put:
-    delete:
-  auth/contacts:
-    get:
-    post:
-    put:
-    delete:
+      summary: Deletes services of logged in doctor
+      tags:
+        - doctor
+        - doctor-private
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/IdArray'
+      responses:
+        "200":
+          description: Services successfuly updated
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Services with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
+
   ##### DOCTOR PUBLIC PAGE
-  id:
+  doctor:
     get:
       summary: Get public data of doctor by id
       tags:
         - doctor
-        - public
+        - doctor-public
       responses:
         "200":
           description: Returns public data of the doctor
           content:
             application/json:
               schema:
-                $ref: 'doctor.yaml#/components/schemas/DoctorPublicProfile'
+                $ref: '#/components/schemas/DoctorProfilePub'
         "400":
           description: Bad request
         "404":
@@ -496,7 +580,7 @@ paths:
       summary: Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
       tags:
         - doctor
-        - public
+        - doctor-public
       responses:
         "200":
           description: Returns current opening hours with exceptions
@@ -505,7 +589,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/OpeningHours'
+                  $ref: '#/components/schemas/OpeningHours'
         "400":
           description: Bad request
         "404":
@@ -515,7 +599,7 @@ paths:
       summary: Fetches current opening hours exceptions of doctor with id `id`
       tags:
         - doctor
-        - public
+        - doctor-public
       parameters:
       - $ref: 'general.yaml#/components/parameters/Sort'
       - $ref: 'general.yaml#/components/parameters/Page'
@@ -528,7 +612,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/OpeningHoursException'
+                  $ref: '#/components/schemas/OpeningHoursException'
         "400":
           description: Bad request
         "404":
@@ -538,7 +622,7 @@ paths:
       summary: Fetches currently occupied timeslots of doctor with id `id` on given date
       tags:
         - doctor
-        - public
+        - doctor-public
       parameters:
         - in: query
           name: date
@@ -553,7 +637,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/TimeSlotRequired'
+                  $ref: '#/components/schemas/TimeSlotRequired'
         "400":
           description: Bad request
         "404":
@@ -563,7 +647,7 @@ paths:
       summary: Fetches available services of doctor with id `id`
       tags:
        - doctor
-       - public
+       - doctor-public
       responses:
         "200":
           description: Returns requested services
@@ -572,7 +656,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/DoctorServicePublic'
+                  $ref: '#/components/schemas/DoctorServicePub'
         "400":
           description: Bad request
         "404":
@@ -582,7 +666,7 @@ paths:
       summary: Fetches addresses of doctor with id `id`
       tags:
         - doctor
-        - public
+        - doctor-public
       responses:
         "200":
           description: Returns requested addresses
@@ -591,7 +675,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/DoctorAddressRequired'
+                  $ref: 'general.yaml#/components/schemas/AddressRequired'
         "400":
           description: Bad request
         "404":
@@ -601,7 +685,7 @@ paths:
       summary: Fetches contacts of doctor with id `id`
       tags:
        - doctor
-       - public
+       - doctor-public
       responses:
         "200":
           description: Returns requested contacts
@@ -610,7 +694,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'doctor.yaml#/components/schemas/Contact'
+                  $ref: 'general.yaml#/components/schemas/ContactRequired'
         "400":
           description: Bad request
         "404":

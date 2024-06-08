@@ -18,6 +18,17 @@ components:
       required:
         - id
 
+    IdArray:
+      type: object
+      properties:
+        id:  
+          type: array
+          items:
+            type: string
+      required:
+        - id
+
+
     Pagination:
       type: object
       properties:
@@ -42,6 +53,51 @@ components:
       type: string
       enum: [before, after]
 
+
+    Register:
+      allOf:
+        - $ref: '#/components/schemas/PersonalDetails'
+        - $ref: '#/components/schemas/Password'
+
+    Password:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+
+    Login:
+      allOf:
+        - $ref: '#/components/schemas/Password'
+        - type: object
+          properties:
+            username:
+              type: string
+          required:
+            - username
+
+    LoginUpdate:
+      allOf:
+        - $ref: '#/components/schemas/Password'
+        - type: object
+          properties:
+            newPassword:
+              type: string
+            newUsername:
+              type: string
+
+    Cookie:
+      type: object
+      properties:
+        cookie:
+          type: object
+          properties:
+            maxAge:
+              type: number
+            # TODO some other data
+
+
     FullName:
       type: object
       properties:
@@ -58,24 +114,112 @@ components:
             - name
             - surname
 
+    Username:
+      type: object
+      properties:
+        username:
+          type: string
+    
+    UsernameRequired:
+      allOf:
+        - $ref: '#/components/schemas/Username'
+        - type: object
+          required:
+            - username
+
     PersonalDetails:
       allOf:
         - $ref: '#/components/schemas/FullName'
-        - type: object
-          properties:
-            email:
-              type: string
-            phone:
-              type: string
+        - $ref: '#/components/schemas/Username'
 
     PersonalDetailsRequired:
       allOf:
         - $ref: '#/components/schemas/FullNameRequired'
-        - $ref: '#/components/schemas/PersonalDetails'
+        - $ref: '#/components/schemas/UsernameRequired'
+
+    ContactKind:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum: [
+            phone,
+            email
+          ]
+    
+    ContactKindRequired:
+      allOf:
+        - $ref: '#/components/schemas/ContactKind'
         - type: object
           required:
-          - email
-          - phone
+            - kind
+
+    Contact:
+      allOf:
+        - $ref: '#/components/schemas/ContactKind'
+        - type: object
+          properties:
+            contact:
+              type: string
+            description:
+              type: string
+
+    ContactRequired:
+      allOf:
+        - $ref: '#/components/schemas/ContactKindRequired'
+        - $ref: '#/components/schemas/Contact'
+        - type: object
+          required:
+            - contact
+
+    IdContact:
+      allOf:
+        - $ref: '#/components/schemas/Id'
+        - $ref: '#/components/schemas/Contact'
+
+    IdContactRequired:
+      allOf:
+        - $ref: '#/components/schemas/Id'
+        - $ref: '#/components/schemas/ContactRequired'
+
+
+    Address:
+      type: object
+      properties:
+        state:
+          type: string
+        city:
+          type: string
+        street:
+          type: string
+        zip:
+          type: string
+        isMain:
+          type: string
+        info:
+          type: string
+
+    AddressRequired:
+      allOf:
+      - $ref: '#/components/schemas/Address'
+      - type: object
+        required:
+        - state
+        - city
+        - street
+        - zip
+        - isMain
+    
+    IdAddress:
+      allOf:
+      - $ref: '#/components/schemas/Id'
+      - $ref: '#/components/schemas/Address'
+
+    IdAddressRequired:
+      allOf:
+      - $ref: '#/components/schemas/Id'
+      - $ref: '#/components/schemas/AddressRequired'
+
 
     Appointment:
       type: object
@@ -105,77 +249,6 @@ components:
         - $ref: '#/components/schemas/AppointmentRequired'
         - $ref: '#/components/schemas/PaginationRequired'
 
-    Rating:
-      type: object
-      properties:
-        rating: number
-      required:
-        - rating
-
-    IdArray:
-      type: object
-      properties:
-        id:  
-          type: array
-          items:
-            type: string
-      required:
-        - id
-
-    Address:
-      type: object
-      properties:
-        state:
-          type: string
-        city:
-          type: string
-        street:
-          type: string
-        zip:
-          type: string
-
-    AddressRequired:
-      allOf:
-      - $ref: '#/components/schemas/Address'
-      - type: object
-        required:
-        - state
-        - city
-        - street
-        - zips
-
-    ##### REQUESTS #####
-    ##### AUTH
-    Password:
-      type: object
-      properties:
-        password:
-          type: string
-      required:
-        - password
-
-    PasswordRequired:
-      allOf:
-        - $ref: '#/components/schemas/Password'
-        - type: object
-          required:
-            - password
-
-    Login:
-      allOf:
-        - $ref: '#/components/schemas/PasswordRequired'
-        - type: object
-          properties:
-            email:
-              type: string
-          required:
-            - email
-
-    Register:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
-        - $ref: '#/components/schemas/Password'
-
     AppointmentCreate:
       allOf:
         - type: object
@@ -186,16 +259,14 @@ components:
             - doctorId
         - $ref: '#/components/schemas/Appointment'
 
-    ##### RESPONSES #####
-    Cookie:
+
+    Rating:
       type: object
       properties:
-        cookie:
-          type: object
-          properties:
-            maxAge:
-              type: number
-            # TODO some other data
+        rating: number
+      required:
+        - rating
+
 
     EnumResponse:
       type: array
@@ -230,7 +301,7 @@ components:
       name: sort
       description: Sort order, default is ascending
       schema:
-        $ref: 'general.yaml#/components/schemas/Sort'
+        $ref: '#/components/schemas/Sort'
 
     Date:
       in: query
@@ -250,51 +321,328 @@ components:
 paths:
   ##### AUTH
   login:
-    post:
-      summary: Login as user, for example to log in as patient /patient/login
+    get:
+      summary: Fetches login username of the currently logged in user
       tags:
-        - auth
+      - auth
+      - patient
+      - doctor
+      responses:
+        "200":
+          description: Returns username
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Username'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    post:
+      summary: Login as `user` type, for example to log in as patient `/patient/login`
+      tags:
+      - auth
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "general.yaml#/components/schemas/Login"
+              $ref: '#/components/schemas/Login'
       responses:
         "201":
-          description: User successfuly logged in and sessionID was created
+          description: User successfuly logged in and session Id was created
           content:
             application/json:
               schema:
-                $ref: "general.yaml#/components/schemas/Cookie"
+                $ref: '#/components/schemas/Cookie'
         "400":
           description: Bad request
         "401":
           description: Provided login credentials did not match any registered user
-  register:
-    post:
-      summary: Register user, for example to register doctor /doctor/register
+    put:
+      summary: Update login credentials for user of type `user`
       tags:
-        - auth
+      - auth
+      - patient
+      - doctor
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "general.yaml#/components/schemas/Register"
-              # TODO ADD MORE TYPES DEPENDS ON FE
+              $ref: '#/components/schemas/LoginUpdate'
+      "200":
+        description: Successfuly updated login credentials
+      "400":
+        description: Bad request
+      "401":
+        description: Wrong password
+  register:
+    post:
+      summary: Register user, for example to register doctor /doctor/register
+      tags:
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+              # ? MAYBE ADD MORE TYPES? DEPENDS ON FE
       responses:
         "201":
-          description: User successfuly registered and sessionID was created
+          description: User successfuly registered and session Id was created
           content:
             application/json:
               schema:
-                $ref: "general.yaml#/components/schemas/Cookie"
+                $ref: '#/components/schemas/Cookie'
         "400":
           description: Bad request
         "409":
           description: Email or phone number already registered for different user
 
+  contacts:
+    get:
+      summary: Fetches contacts of logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
+      responses:
+        "200":
+          description: Returns contacts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  addresses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IdContact'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - addresses
+                  - pagination
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    post:
+      summary: Creates contacts for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ContactRequired'
+      responses:
+        "200":
+          description: Contacts successfuly created, returns created contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdContactRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    put:
+      summary: Updates contacts for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Address'
+      responses:
+        "200":
+          description: Contacts successfuly updated, returns updated contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdAddressRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Contacts with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
+    delete:
+      summary: Deletes contacts for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/IdArray'
+        "200":
+          description: Contacts successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Contacts with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
+
+  addresses:
+    summary: Endpoint for addresses of currently logged in `user`
+    description: |
+      **NOTE**: Since all of the users have their addresses this path servers as an abstraction and is not directly bound to explicit user type.
+      The `user` argument here is redundant and could be anything. But it is there to unify the API for `patient` and `doctor` (so there is not an outlaw with different path)
+    get:
+      summary: Fetches addresses of logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      parameters:
+        - in: query
+          name: main
+          description: Only fetch main address
+          schema:
+            type: boolean
+        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
+      responses:
+        "200":
+          description: Returns addresses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  addresses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IdAddressRequired'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - addresses
+                  - pagination
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    post:
+      summary: Creates addresses for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+               $ref: '#/components/schemas/AddressRequired'
+      responses:
+        "200":
+          description: Addresses successfuly created, returns created addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdAddressRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    put:
+      summary: Updates addresses for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Address'
+      responses:
+        "200":
+          description: Addresses successfuly updated, returns updated addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdAddressRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Addresses with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
+    delete:
+      summary: Deletes addresses for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/IdArray'
+        "200":
+          description: Addresses successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Addresses with these Ids not found
+          content:
+            application/json:
+              schema:
+                $ref: 'general.yaml#/components/schemas/IdArray'
 
   search:
     get:
@@ -307,7 +655,7 @@ paths:
           name: sort
           description: Sort order
           schema:
-            $ref: 'general.yaml#/components/schemas/Sort'
+            $ref: '#/components/schemas/Sort'
         - in: query
           name: name
           description: Name of the doctor
@@ -350,9 +698,9 @@ paths:
             application/json:
               schema:
                 allOf:
-                  - $ref: 'general.yaml#/components/schemas/Id'
+                  - $ref: '#/components/schemas/Id'
                   - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
-                  - $ref: 'general.yaml#/components/schemas/AddressRequired'
+                  - $ref: '#/components/schemas/AddressRequired'
         "400":
           description: Bad request
 
@@ -369,7 +717,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/EnumResponse'
+                $ref: '#/components/schemas/EnumResponse'
         "400":
           description: Bad request
         "404":
@@ -377,4 +725,4 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'general.yaml#/components/schemas/EnumResponse'
+                $ref: '#/components/schemas/EnumResponse'

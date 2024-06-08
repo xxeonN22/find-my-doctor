@@ -7,6 +7,9 @@ info:
 
     **NOTE**: The authentication uses browser cookies, for now the Cookie object is empty but there should be no need to work with it in FE and browser should handle it by default
 
+    **NOTE**: Since all of the users have their contacts and addresses, paths `/{user}/(addresses|contacts)` serve as an abstraction and is not directly bound to explicit user type.
+    The `user` argument here is redundant and could be anything. But it is there to unify the API for `patient` and `doctor`, so there is not an outlaw with different path
+
 servers:
   - url: http://localhost:30001/
 
@@ -18,11 +21,18 @@ servers:
 
 ###### TODO AppointmentRequired nemá required serviceId ale v niektorých prípadoch ho bude treba tak to radšej skontroluj
 
+###### TODO skontroluj required true v requestBodies
+
 paths:
   /{user}/login:
     $ref: 'general.yaml#/paths/login'
   /{user}/register:
     $ref: 'general.yaml#/paths/register'
+
+  /{user}/contacts:
+    $ref: 'general.yaml#/paths/contacts'
+  /{user}/addresses:
+    $ref: 'general.yaml#/paths/addresses'
 
   ##### PATIENT
   /patient:
@@ -37,24 +47,20 @@ paths:
     $ref: 'patient.yaml#/paths/ratings_id'
 
   ##### DOCTOR PERSONAL PAGE
-  /doctor/auth:
+  /doctor:
     $ref: 'doctor.yaml#/paths/auth'
-  /doctor/auth/hours:
+  /doctor/hours:
     $ref: 'doctor.yaml#/paths/auth~1hours'
-  /doctor/auth/hours/exceptions:
+  /doctor/hours/exceptions:
     $ref: 'doctor.yaml#/paths/auth~1hours~1exceptions'
-  /doctor/auth/appointments:
+  /doctor/appointments:
     $ref: 'doctor.yaml#/paths/auth~1appointments'
-  /doctor/auth/services:
+  /doctor/services:
     $ref: 'doctor.yaml#/paths/auth~1services'
-  /doctor/auth/addresses:
-    $ref: 'doctor.yaml#/paths/auth~1addresses'
-  /doctor/auth/contacts:
-    $ref: 'doctor.yaml#/paths/auth~1contacts'
 
   ##### DOCTOR PUBLIC PAGE
   /doctor/{id}:
-    $ref: 'doctor.yaml#/paths/id'
+    $ref: 'doctor.yaml#/paths/doctor'
   /doctor/{id}/hours:
     $ref: 'doctor.yaml#/paths/hours'
   /doctor/{id}/hours/exceptions:
