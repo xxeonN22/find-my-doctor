@@ -15,13 +15,6 @@
     "lint-staged": "lint-staged",
     "test": "echo \"No tests specified\""
   },
-  "lint-staged": {
-    "**/*.{js,jsx,ts,tsx}": [
-      "eslint --ext .js,.jsx,.ts,.tsx --fix",
-      "eslint --ext .js,.jsx,.ts,.tsx --max-warnings=0",
-      "prettier --write"
-    ]
-  },
   "husky": {
     "hooks": {
       "pre-commit": "npm run test && npx lint-staged",
@@ -32,6 +25,7 @@
     "@commitlint/cli": "^19.3.0",
     "@commitlint/config-conventional": "^19.2.2",
     "husky": "^9.0.11",
+    "eslint": "^8.57.0",
     "lint-staged": "^15.2.5",
     "prettier": "^3.2.5",
     "turbo": "^2.0.1"

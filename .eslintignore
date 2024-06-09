@@ -1,0 +1,4 @@
+apps/frontend/src/components/ui/
+apps/frontend/tailwind.config.js
+apps/frontend/postcss.config.js
+apps/frontend/vite.config.ts
