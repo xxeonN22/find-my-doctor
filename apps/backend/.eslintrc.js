@@ -6,8 +6,10 @@ module.exports = {
     project: true,
   },
   rules: {
-    '@typescript-eslint/no-unsafe-call': 'off',
-    '@typescript-eslint/no-unsafe-member-access': 'off',
-    '@typescript-eslint/no-unsafe-assignment': 'off'
-  }
+    "import/no-default-export": "off",
+    "import/prefer-default-export": "off",
+    "import/no-extraneous-dependencies": "off",
+    "max-classes-per-file": "off",
+    "@typescript-eslint/quotes": ["warn", "double"],
+  },
 };
