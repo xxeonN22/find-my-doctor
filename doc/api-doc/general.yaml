@@ -440,11 +440,13 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Contacts with these Ids not found
+          description: Contacts with some of the Ids not found, the rest were updated
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/IdArray'
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdAddressRequired'
     delete:
       summary: Deletes contacts for logged in `user`
       tags:
@@ -464,11 +466,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Contacts with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdArray'
+          description: Contacts with some of the Ids not found, the rest were deleted
 
   addresses:
     summary: Endpoint for addresses of currently logged in `user`
@@ -566,11 +564,13 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Addresses with these Ids not found
+          description: Addresses with some of the Ids not found, the rest were updated, returns updated addresses
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/IdArray'
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdAddressRequired'
     delete:
       summary: Deletes addresses for logged in `user`
       tags:
@@ -590,11 +590,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Addresses with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdArray'
+          description: Addresses with some of the Ids not found, the rest were deleted
 
   search:
     get:

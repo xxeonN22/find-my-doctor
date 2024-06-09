@@ -13,8 +13,6 @@ info:
 servers:
   - url: http://localhost:30001/
 
-
-
 paths:
   /{user}/login:
     $ref: 'general.yaml#/paths/login'

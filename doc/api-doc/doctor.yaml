@@ -84,11 +84,21 @@ components:
               type: timestamp
           required:
             - date
+  
+    OpeningHoursExceptionRequired:
+      allOf:
+        - $ref: '#/components/schemas/OpeningHoursException'
+        - $ref: '#/components/schemas/TimeSlotRequired'
 
     OpeningHoursExceptionPriv:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: '#/components/schemas/OpeningHoursException'
+    
+    OpeningHoursExceptionPrivRequired:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: '#/components/schemas/OpeningHoursExceptionRequired'
 
 
     Doctor:
@@ -336,9 +346,7 @@ paths:
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/OpeningHoursPriv'
+              $ref: 'general.yaml#/components/schemas/IdArray'
       responses:
         "200":
           description: Successfuly deleted opening hours
@@ -372,7 +380,7 @@ paths:
                   exceptions:
                     type: array
                     items:
-                      $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                      $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -422,7 +430,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/OpeningHoursException'
+                $ref: '#/components/schemas/OpeningHoursExceptionPriv'
       responses:
         "200":
           description: Successfuly updated opening hours
@@ -430,6 +438,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Exceptions with some of the Ids not found, the rest were updated
     delete:
       summary: Deletes opening hours
       tags:
@@ -440,9 +450,7 @@ paths:
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/OpeningHoursPriv'
+              $ref: 'general.yaml#/components/schemas/IdArray'
       responses:
         "200":
           description: Successfuly deleted opening hours
@@ -450,6 +458,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Exceptions with some of the Ids not found, the rest were deleted
   auth/appointments:
     get:
       summary: Fetches appointments of currently logged in doctor
@@ -498,7 +508,6 @@ paths:
               type: array
               items:
                 $ref: '#/components/schemas/DoctorAppointmentFull'
-                # TODO tu by si mal mať povinné serviceId
       responses:
         "200":
           description: Successfuly updated appointments
@@ -615,11 +624,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+          description: Services with some of the Ids found, the rest were updated
     delete:
       summary: Deletes services of logged in doctor
       tags:
@@ -639,11 +644,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+          description: Services with some of the Ids not found, the rest were deleted
 
   ##### DOCTOR PUBLIC PAGE
   doctor:
@@ -662,7 +663,7 @@ paths:
         "400":
           description: Bad request
         "404":
-          description: Doctor with this id does not exist
+          description: Doctor with id `id` does not exist
   hours:
     get:
       summary: Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)

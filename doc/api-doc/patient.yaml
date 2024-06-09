@@ -85,7 +85,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'patient.yaml#/components/schemas/PatientGetResponse'
+                $ref: '#/components/schemas/PatientGetResponse'
         "400":
           description: Bad request
         "401":
@@ -106,7 +106,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'patient.yaml#/components/schemas/PatientUpdateResponse'
+                $ref: '#/components/schemas/PatientUpdateResponse'
         "400":
           description: Bad request
         "401":
@@ -219,11 +219,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Appointments with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+          description: Appointments with some of the Ids not found, the rest were deleted
   appointments_id:
     get:
       summary: Fetches appointment by id
@@ -291,7 +287,7 @@ paths:
                   ratings:
                     type: array
                     items:
-                      $ref: 'patient.yaml#/components/schemas/RatingFull'
+                      $ref: '#/components/schemas/RatingFull'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -302,23 +298,23 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
     post:
-      summary: Creates rating with doctor
+      summary: Creates single rating with doctor
       tags:
-        - patient
-        - patient
+      - patient
+      - rating
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: 'patient.yaml#/components/schemas/RatingCreate'
+              $ref: '#/components/schemas/RatingCreate'
       responses:
         "201":
           description: Rating successfuly created
           content:
             application/json:
               schema:
-                $ref: 'patient.yaml#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingFull'
         "400":
           description: Bad request
         "401":
@@ -342,11 +338,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Ratings with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+          description: Ratings with some of the Ids not found, the rest were deleted
   ratings_id:
     get:
       summary: Fetches rating by id
@@ -359,7 +351,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'patient.yaml#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingFull'
         "400":
           description: Bad request
         "401":
@@ -383,7 +375,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: 'patient.yaml#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingFull'
         "400":
           description: Bad request
         "401":
@@ -488,8 +480,4 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Doctors with these Ids not found
-          content:
-            application/json:
-              schema:
-                $ref: 'general.yaml#/components/schemas/IdArray'
+          description: Doctors with some Ids not found, the rest were deleted
