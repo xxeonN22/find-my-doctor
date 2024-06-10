@@ -1,4 +1,4 @@
-import { React, useState } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,7 +33,7 @@ function Login(): React.JSX.Element {
   // console.log(values);
 
   return (
-    <Card className="max-w-xl min-w-min p-10 flex flex-col items-center gap-5 ml-auto mr-auto mt-40 border-gray-500">
+    <Card className="max-w-xl min-w-min p-10 flex flex-col items-center gap-5 ml-auto mr-auto mt-40 border-gray-300">
       <h1 className="text-xl font-semibold mb-10">Prihlásenie používateľa</h1>
       <Form {...form}>
         <FormField
@@ -42,7 +42,7 @@ function Login(): React.JSX.Element {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input className="w-80 border-gray-500" placeholder="something@gmail.com" {...field} />
+                <Input className="w-80 border-gray-300" placeholder="something@gmail.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -56,7 +56,7 @@ function Login(): React.JSX.Element {
               <FormLabel>Heslo</FormLabel>
               <FormControl>
                 <div className="flex items-center">
-                  <Input className="w-80 border-gray-500" type={showPassword ? "text" : "password"} {...field} />
+                  <Input className="w-80 border-gray-300" type={showPassword ? "text" : "password"} {...field} />
                   {showPassword ? (
                     <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
                   ) : (

@@ -1,9 +1,9 @@
 import React from "react";
 // import { ThemeToggle } from "@/components/Theme/ThemeToggle";
-import Login from "./components/login/Login";
+import Role from "./components/registration/Role";
 
 function App(): React.JSX.Element {
-  return <Login />;
+  return <Role />;
 }
 
 export default App;
