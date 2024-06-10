@@ -27,7 +27,7 @@ function PatientForm(): React.JSX.Element {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "Ferko",
-      surname: "Mrkvička",
+      surename: "Mrkvička",
       email: "ferinko.mrkva@gmail.com",
       contact: "feriho mamka",
       idNumber: "998112/1234",
