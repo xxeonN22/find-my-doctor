@@ -12,7 +12,7 @@ import { Button } from "../ui/button";
 
 const formSchema = z.object({
   name: z.string().min(2).max(50),
-  surname: z.string().min(5).max(256),
+  surename: z.string().min(5).max(256),
   email: z.string().min(5).max(256),
   contact: z.string().min(5).max(256),
   idNumber: z.string().min(5).max(256),
