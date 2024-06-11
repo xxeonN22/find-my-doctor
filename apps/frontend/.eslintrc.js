@@ -5,4 +5,13 @@ module.exports = {
   parserOptions: {
     project: true,
   },
+  rules: {
+    "import/extensions": "off",
+    "import/no-default-export": "off",
+    "import/prefer-default-export": "off",
+    "import/no-extraneous-dependencies": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/require-default-props": "off",
+    "@typescript-eslint/quotes": ["warn", "double"],
+  },
 };

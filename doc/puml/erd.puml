@@ -8,7 +8,15 @@ entity User {
  ---
  * userId: <<FK>>
  * contactId: <<FK>>
+ * addressId: <<FK>>
  * userType: enum
+}
+
+entity UserContact {
+ * id: <<uuid>>
+ ---
+ * userId: <<FK>>
+ * contactId <<FK>>
 }
 
 entity Contact {
@@ -31,13 +39,19 @@ entity Login {
 entity Address {
  * id: <<uuid>>
  ---
- * userId: <<FK>>
  * state: String
  * city: String
  * street: String
  * zip: String
  * isMain: boolean
  info: String
+}
+
+entity UserAddress {
+ * id: <<uuid>>
+ ---
+ * addressId: <<FK>>
+ * contactId: <<FK>>
 }
 
 entity Patient {
@@ -133,10 +147,12 @@ Doctor ||..o{ LikedDoctor: is
 Doctor ||..|| DoctorStats: has
 Login ||..|| User: has
 Doctor ||..o{ Rating: has
-Address ||..o{ User: has
+User ||..o{ UserAddress: has
+Address ||..o{ UserAddress: has
 User ||..|| Doctor: is
 User ||..|| Patient: is
-User ||..|{ Contact: has
+User ||..o{ UserContact: has
+Contact ||..o{ UserContact: has
 DoctorService ||..o{ Appointment: contains
 @enduml
 

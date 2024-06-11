@@ -3,13 +3,7 @@ const { resolve } = require("node:path");
 const project = resolve(process.cwd(), "tsconfig.json");
 
 module.exports = {
-  extends: [
-    "plugin:react/recommended",
-    "plugin:@typescript-eslint/recommended",
-    "airbnb",
-    "airbnb/hooks",
-    "airbnb-typescript",
-  ],
+  extends: ["airbnb", "airbnb/hooks", "airbnb-typescript", "prettier"],
   parser: "@typescript-eslint/parser",
   parserOptions: {
     project,
@@ -27,11 +21,5 @@ module.exports = {
     react: {
       version: "detect",
     },
-  },
-  ignorePatterns: ["node_modules/", "dist/", ".eslintrc.js", "**/*.css"],
-  rules: {
-    "import/no-default-export": "off",
-    'import/no-extraneous-dependencies': 'off',
-    "@typescript-eslint/quotes": ["warn", "double"]
   },
 };

@@ -1,21 +1,185 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client-js"
+    provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
 }
 
-model Todo {
-  id          Int     @id @default(autoincrement())
-  title       String
-  description String
-  important   Boolean
+enum UserType {
+    PATIENT
+    DOCTOR
+}
+
+model User {
+    id Int @id @default(autoincrement())
+
+    userType UserType
+    name     String
+    surname  String
+    isGuest  Boolean
+    contact  Contact[]
+    address  Address[]
+    login    Login?
+    patient  Patient?
+    doctor   Doctor?
+
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    deletedAt DateTime?
+}
+
+enum ContactKind {
+    EMAIL
+    PHONE
+}
+
+model Contact {
+    id Int @id @default(autoincrement())
+
+    kind        ContactKind
+    description String?
+    userId      Int
+    user        User        @relation(fields: [userId], references: [id])
+}
+
+model Login {
+    id Int @id @default(autoincrement())
+
+    username String @unique
+    password String
+    salt     String
+    userId   Int    @unique
+    user     User   @relation(fields: [userId], references: [id])
+}
+
+model Address {
+    id Int @id @default(autoincrement())
+
+    state  String
+    city   String
+    street String
+    zip    String
+    isMain Boolean
+    info   String?
+    userId Int
+    user   User    @relation(fields: [userId], references: [id])
+}
+
+model Patient {
+    id Int @id @default(autoincrement())
+
+    liked       LikedDoctor[]
+    rating      Rating[]
+    appointment Appointment[]
+    userId      Int           @unique
+    user        User          @relation(fields: [userId], references: [id])
+}
+
+model LikedDoctor {
+    id Int @id @default(autoincrement())
+
+    doctorId  Int
+    doctor    Doctor  @relation(fields: [doctorId], references: [id])
+    patientId Int
+    patient   Patient @relation(fields: [patientId], references: [id])
+}
+
+model Doctor {
+    id Int @id @default(autoincrement())
+
+    degreeBefore          String
+    degreeAfter           String?
+    focus                 String
+    liked                 LikedDoctor[]
+    stats                 DoctorStats?
+    service               DoctorService[]
+    rating                Rating[]
+    openingHours          OpeningHours[]
+    openingHoursException OpeningHoursException[]
+    appointment           Appointment[]
+    userId                Int                     @unique
+    user                  User                    @relation(fields: [userId], references: [id])
+}
+
+model DoctorService {
+    id Int @id @default(autoincrement())
+
+    name        String
+    duration    Int
+    description String?
+    appointment Appointment[]
+    doctorId    Int
+    doctor      Doctor        @relation(fields: [doctorId], references: [id])
+}
+
+model DoctorStats {
+    id Int @id @default(autoincrement())
+
+    rating   Int
+    doctorId Int    @unique
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
+}
+
+model Rating {
+    id Int @id @default(autoincrement())
+
+    rating    Int
+    text      String?
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    deletedAt DateTime?
+    doctorId  Int
+    doctor    Doctor    @relation(fields: [doctorId], references: [id])
+    patientId Int
+    patient   Patient   @relation(fields: [patientId], references: [id])
+}
+
+enum Day {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+    SATURDAY
+    SUNDAY
+}
+
+model OpeningHours {
+    id Int @id @default(autoincrement())
+
+    day      Day
+    from     DateTime
+    to       DateTime
+    doctorId Int
+    doctor   Doctor   @relation(fields: [doctorId], references: [id])
+}
+
+model OpeningHoursException {
+    id Int @id @default(autoincrement())
+
+    date     DateTime
+    from     DateTime?
+    to       DateTime?
+    doctorId Int
+    doctor   Doctor    @relation(fields: [doctorId], references: [id])
+}
+
+model Appointment {
+    id Int @id @default(autoincrement())
+
+    startTime DateTime
+    endTime   DateTime
+    met       Boolean
+    notes     String?
+    createdAt DateTime      @default(now())
+    updatedAt DateTime      @updatedAt
+    deletedAt DateTime?
+    doctorId  Int
+    doctor    Doctor        @relation(fields: [doctorId], references: [id])
+    patientId Int
+    patient   Patient       @relation(fields: [patientId], references: [id])
+    serviceId Int
+    service   DoctorService @relation(fields: [serviceId], references: [id])
 }

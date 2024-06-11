@@ -1,11 +1,8 @@
 import React from "react";
+import { ThemeToggle } from "@/components/Theme/ThemeToggle";
 
 function App(): React.JSX.Element {
-  const a = "aaabbbccc";
-  const b = "cccc";
-  const d = "cccc";
-  const c = "cccc";
-  return <button type="button">{a + b + d + c}</button>;
+  return <ThemeToggle />;
 }
 
 export default App;
