@@ -55,7 +55,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Meno</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -68,7 +68,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Priezvisko</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -81,7 +81,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -94,7 +94,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Kontakt</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -107,7 +107,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Rodné číslo</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -120,7 +120,7 @@ function PatientForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Poisťovňa</FormLabel>
                 <FormControl>
-                  <Input className="w-60 border-gray-300" {...field} />
+                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -134,7 +134,11 @@ function PatientForm(): React.JSX.Element {
                 <FormLabel>Heslo</FormLabel>
                 <FormControl>
                   <div className="flex items-center">
-                    <Input className="w-60 border-gray-300" type={showPassword ? "text" : "password"} {...field} />
+                    <Input
+                      className="w-[365px] sm:w-60 border-gray-300"
+                      type={showPassword ? "text" : "password"}
+                      {...field}
+                    />
                     {showPassword ? (
                       <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
                     ) : (
@@ -154,7 +158,11 @@ function PatientForm(): React.JSX.Element {
                 <FormLabel>Heslo znova</FormLabel>
                 <FormControl>
                   <div className="flex items-center">
-                    <Input className="w-60 border-gray-300" type={showPassword ? "text" : "password"} {...field} />
+                    <Input
+                      className="w-[365px] sm:w-60 border-gray-300"
+                      type={showPassword ? "text" : "password"}
+                      {...field}
+                    />
                     {showPassword ? (
                       <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
                     ) : (
@@ -167,8 +175,10 @@ function PatientForm(): React.JSX.Element {
             )}
           />
         </div>
-        <h3>Vytvorenim uctu davate zaroven suhlas so vseobecnymi obchodnymi podmienkami.</h3>
-        <div className="flex w-2xl gap-10 sm:gap-60">
+        <h3 className="w-[390px] sm:w-[500px] text-center">
+          Vytvorenim uctu davate zaroven suhlas so vseobecnymi obchodnymi podmienkami.
+        </h3>
+        <div className="flex w-2xl gap-10 sm:gap-48">
           <Button className="w-40" type="submit" onClick={() => null}>
             Späť na výber
           </Button>
