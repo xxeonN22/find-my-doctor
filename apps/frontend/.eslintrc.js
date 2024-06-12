@@ -13,5 +13,12 @@ module.exports = {
     "react/jsx-props-no-spreading": "off",
     "react/require-default-props": "off",
     "@typescript-eslint/quotes": ["warn", "double"],
+    "react/function-component-definition": [
+      "error",
+      {
+        namedComponents: ["function-declaration", "arrow-function"],
+        unnamedComponents: ["function-expression", "arrow-function"],
+      },
+    ],
   },
 };
