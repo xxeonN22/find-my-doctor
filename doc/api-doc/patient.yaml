@@ -61,7 +61,7 @@ components:
         - type: object
           properties:
             doctorId:
-              type: string
+              type: number
           required:
             - doctorId
         - $ref: 'general.yaml#/components/schemas/Rating'

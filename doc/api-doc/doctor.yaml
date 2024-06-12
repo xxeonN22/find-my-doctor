@@ -14,13 +14,13 @@ components:
         day:
           type: string
           enum: [
-            Monday,
-            Tuesday,
-            Wednesday,
-            Thursday,
-            Friday,
-            Saturday,
-            Sunday
+            MONDAY,
+            TUESDAY,
+            WEDNESDAY,
+            THURSDAY,
+            FRIDAY,
+            SATURDAY,
+            SUNDAY
           ]
 
     DayRequired:
@@ -52,9 +52,11 @@ components:
       type: object
       properties:
         from:
-          type: number
+          type: string
+          format: date-time
         to:
-          type: number
+          type: string
+          format: date-time
     
     TimeSlotRequired:
       allOf:
