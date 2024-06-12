@@ -5,15 +5,14 @@ tags:
 components:
   schemas:
     IdDoctorId:
-      type: object
-      properties:
-        id:
-          type: string
-        doctorId:
-          type: string
-      required:
-        - id
-        - doctorId
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - type: object
+          properties:
+            doctorId:
+              type: number
+          required:
+            - doctorId
 
 
     PatientUpdate:
@@ -37,24 +36,24 @@ components:
         - type: object
           properties:
             doctorId:
-              type: string
+              type: number
             serviceId:
-              type: string
+              type: number
           required:
-            - doctorId
-            - serviceId
-        - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-    
-    AppointmentFullRequired:
-      allOf:
-        - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-        - $ref: 'doctor.yaml#/components/schemas/DoctorServicePubRequired'
+          - doctorId
+          - serviceId
+        - $ref: 'general.yaml#/components/schemas/Appointment'
+        - type: object
+          required:
+          - startTime
+          - endTime
 
-    PatientAppointment:
+    AppointmentResponse:
       allOf:
         - $ref: '#/components/schemas/IdDoctorId'
-        - $ref: '#/components/schemas/AppointmentFullRequired'
+        - $ref: 'general.yaml#/components/schemas/AppointmentResponse'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - $ref: 'doctor.yaml#/components/schemas/DoctorServicePubRequired'
 
 
     RatingCreate:
@@ -67,11 +66,12 @@ components:
             - doctorId
         - $ref: 'general.yaml#/components/schemas/Rating'
 
-    RatingFull:
+    RatingResponse:
       allOf:
         - $ref: '#/components/schemas/IdDoctorId'
         - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
         - $ref: 'general.yaml#/components/schemas/Rating'
+        - $ref: 'general.yaml#/components/schemas/Dates'
 
 paths:
   patient:
@@ -166,7 +166,7 @@ paths:
                   appointments:
                     type: array
                     items:
-                      $ref: '#/components/schemas/PatientAppointment'
+                      $ref: '#/components/schemas/AppointmentResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -195,7 +195,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PatientAppointment'
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppointmentResponse'
         "400":
           description: Bad request
         "401":
@@ -232,7 +234,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PatientAppointment'
+                $ref: '#/components/schemas/AppointmentResponse'
         "400":
           description: Bad request
         "401":
@@ -287,7 +289,7 @@ paths:
                   ratings:
                     type: array
                     items:
-                      $ref: '#/components/schemas/RatingFull'
+                      $ref: '#/components/schemas/RatingResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -314,7 +316,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingResponse'
         "400":
           description: Bad request
         "401":
@@ -351,7 +353,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingResponse'
         "400":
           description: Bad request
         "401":
@@ -375,7 +377,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RatingFull'
+                $ref: '#/components/schemas/RatingResponse'
         "400":
           description: Bad request
         "401":

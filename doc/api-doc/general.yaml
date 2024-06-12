@@ -14,7 +14,7 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: number
       required:
         - id
 
@@ -24,7 +24,7 @@ components:
         ids:  
           type: array
           items:
-            type: string
+            type: number
       required:
         - ids
 
@@ -52,6 +52,20 @@ components:
     Divide:
       type: string
       enum: [before, after]
+
+
+    Dates:
+      type: object
+      properties:
+        createdAt:
+          type: number
+        updatedAt:
+          type: number
+        deletedAt:
+          type: number
+      required:
+        - createdAt
+        - updatedAt
 
 
     Register:
@@ -214,12 +228,12 @@ components:
     Appointment:
       type: object
       properties:
-        creationTime: 
-          type: timestamp
         startTime:
-          type: timestamp
+          type: number
         endTime: 
-          type: timestamp
+          type: number
+        met:
+          type: booleans
         notes:
           type: string
 
@@ -228,9 +242,14 @@ components:
         - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
-          - creationTime
           - startTime
           - endTime
+          - met
+
+    AppointmentResponse:
+      allOf:
+        - $ref: '#/components/schemas/AppointmentRequired'
+        - $ref: '#/components/schemas/Dates'
 
 
     Rating:
@@ -285,6 +304,14 @@ components:
       description: Either returns only elements on this date or can be paired with `before` or `after`
       schema:
         type: string
+
+    DateRequired:
+      in: query
+      name: date
+      description: Either returns only elements on this date or can be paired with `before` or `after`
+      schema:
+        type: string
+      required: true
 
     DivideByDate:
       in: query
@@ -425,7 +452,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/Address'
+                $ref: '#/components/schemas/Contact'
       responses:
         "200":
           description: Contacts successfuly updated, returns updated contacts
@@ -434,19 +461,19 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/IdAddressRequired'
+                  $ref: '#/components/schemas/IdContactRequired'
         "400":
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Contacts with some of the Ids not found, the rest were updated
+          description: Contacts with some of the Ids not found, the rest were updated. Returns updated contacts
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/IdAddressRequired'
+                  $ref: '#/components/schemas/IdContactRequired'
     delete:
       summary: Deletes contacts for logged in `user`
       tags:
