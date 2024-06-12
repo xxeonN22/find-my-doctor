@@ -24,7 +24,7 @@ const doctorIcons = [
   {
     id: 2,
     icon: <PersonIcon className={`h-${ICON_SIZE} w-${ICON_SIZE}`} />,
-    path: "/my-profile",
+    path: "/account",
   },
 ];
 
@@ -42,12 +42,12 @@ const patientIcons = [
   {
     id: 3,
     icon: <HeartIcon className={`h-${ICON_SIZE} w-${ICON_SIZE}`} />,
-    path: "/favoriteDoctors",
+    path: "/favorite-doctors",
   },
   {
     id: 4,
     icon: <PersonIcon className={`h-${ICON_SIZE} w-${ICON_SIZE}`} />,
-    path: "/my-profile",
+    path: "/account",
   },
 ];
 
