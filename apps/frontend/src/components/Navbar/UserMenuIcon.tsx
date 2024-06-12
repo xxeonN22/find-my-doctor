@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { EnterIcon, ExitIcon } from "@radix-ui/react-icons";
 import DropDown from "@/components/DropDown/DropDown";
 import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -11,11 +12,17 @@ const UserMenuIcon = () => {
       <DropdownMenuContent>
         {!isLoggedIn ? (
           <>
-            <DropdownMenuItem>Log in</DropdownMenuItem>
-            <DropdownMenuItem>Register</DropdownMenuItem>
+            <Link to="/login">
+              <DropdownMenuItem>Log in</DropdownMenuItem>
+            </Link>
+            <Link to="/register">
+              <DropdownMenuItem>Register</DropdownMenuItem>
+            </Link>
           </>
         ) : (
-          <DropdownMenuItem>Log out</DropdownMenuItem>
+          <Link to="/login">
+            <DropdownMenuItem>Log out</DropdownMenuItem>
+          </Link>
         )}
       </DropdownMenuContent>
     </DropDown>
