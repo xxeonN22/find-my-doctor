@@ -47,6 +47,8 @@ paths:
     $ref: 'doctor.yaml#/paths/auth~1appointments'
   /doctor/services:
     $ref: 'doctor.yaml#/paths/auth~1services'
+  /doctor/ratings:
+    $ref: 'doctor.yaml#/paths/auth~1ratings'
 
   ##### DOCTOR PUBLIC PAGE
   /doctor/{id}:
@@ -63,6 +65,8 @@ paths:
     $ref: 'doctor.yaml#/paths/addresses'
   /doctor/{id}/contacts:
     $ref: 'doctor.yaml#/paths/contacts'
+  /doctor/{id}/ratings:
+    $ref: 'doctor.yaml#/paths/ratings'
 
   /search:
     $ref: 'general.yaml#/paths/search'
