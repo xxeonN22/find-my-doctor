@@ -1,9 +1,9 @@
 import React from "react";
 // import { ThemeToggle } from "@/components/Theme/ThemeToggle";
-import DoctorForm from "./components/registration/DoctorForm";
+import Login from "./components/login/Login";
 
 function App(): React.JSX.Element {
-  return <DoctorForm />;
+  return <Login />;
 }
 
 export default App;

@@ -44,6 +44,8 @@ function DoctorForm(): React.JSX.Element {
     setShowPassword((prev) => !prev);
   };
 
+  const inputStyleClass = "w-[365px] sm:w-60  border-gray-300";
+
   // const onSubmit = (values: z.infer<typeof formSchema>) => values;
   // console.log(values);
 
@@ -59,7 +61,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Titul</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60  border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -72,7 +74,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Meno</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -85,7 +87,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Priezvisko</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -98,7 +100,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -111,7 +113,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Kontakt</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -124,7 +126,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Mesto</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -137,7 +139,7 @@ function DoctorForm(): React.JSX.Element {
               <FormItem>
                 <FormLabel>Adresa</FormLabel>
                 <FormControl>
-                  <Input className="w-[365px] sm:w-60 border-gray-300" {...field} />
+                  <Input className={inputStyleClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -151,7 +153,7 @@ function DoctorForm(): React.JSX.Element {
                 <FormLabel>Špecializácia</FormLabel>
                 <FormControl>
                   <Select>
-                    <SelectTrigger className="w-[365px] sm:w-60">
+                    <SelectTrigger className={inputStyleClass}>
                       <SelectValue placeholder="Vyberte špecializáciu" />
                     </SelectTrigger>
                     <SelectContent>
@@ -173,11 +175,7 @@ function DoctorForm(): React.JSX.Element {
                 <FormLabel>Heslo</FormLabel>
                 <FormControl>
                   <div className="flex items-center">
-                    <Input
-                      className="w-[365px] sm:w-60 border-gray-300"
-                      type={showPassword ? "text" : "password"}
-                      {...field}
-                    />
+                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
                     {showPassword ? (
                       <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
                     ) : (
@@ -197,11 +195,7 @@ function DoctorForm(): React.JSX.Element {
                 <FormLabel>Heslo znova</FormLabel>
                 <FormControl>
                   <div className="flex items-center">
-                    <Input
-                      className="w-[365px] sm:w-60 border-gray-300"
-                      type={showPassword ? "text" : "password"}
-                      {...field}
-                    />
+                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
                     {showPassword ? (
                       <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
                     ) : (
