@@ -14,13 +14,13 @@ components:
         day:
           type: string
           enum: [
-            Monday,
-            Tuesday,
-            Wednesday,
-            Thursday,
-            Friday,
-            Saturday,
-            Sunday
+            MONDAY,
+            TUESDAY,
+            WEDNESDAY,
+            THURSDAY,
+            FRIDAY,
+            SATURDAY,
+            SUNDAY
           ]
 
     DayRequired:
@@ -52,9 +52,11 @@ components:
       type: object
       properties:
         from:
-          type: timestamp
+          type: string
+          format: date-time
         to:
-          type: timestamp
+          type: string
+          format: date-time
     
     TimeSlotRequired:
       allOf:
@@ -81,7 +83,7 @@ components:
         - type: object
           properties:
             date:
-              type: timestamp
+              type: number
           required:
             - date
   
@@ -185,25 +187,32 @@ components:
             - serviceId
         - $ref: '#/components/schemas/DoctorServicePubRequired'
 
-    DoctorAppointment:
+
+    DoctorAppointmentUpdate:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Appointment'
-        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - type: object
+          properties:
+            serviceId:
+              type: number
 
-    DoctorAppointmentFull:
-      allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: 'general.yaml#/components/schemas/Appointment'
-        - $ref: '#/components/schemas/DoctorServicePriv'
-        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-
-    DoctorAppointmentFullRequired:
+    DoctorAppointmentResponse:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
         - $ref: '#/components/schemas/DoctorServicePrivRequired'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - $ref: 'general.yaml#/components/schemas/Dates'
+
+
+    RatingResponse:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/Rating'
+        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - $ref: 'general.yaml#/components/schemas/Dates'
+
 
 paths:
   auth:
@@ -484,7 +493,7 @@ paths:
                   appointments:
                     type: array
                     items:
-                      $ref: '#/components/schemas/DoctorAppointmentFullRequired'
+                      $ref: '#/components/schemas/DoctorAppointmentResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -507,7 +516,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/DoctorAppointmentFull'
+                $ref: '#/components/schemas/DoctorAppointmentUpdate'
       responses:
         "200":
           description: Successfuly updated appointments
@@ -516,7 +525,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorAppointment'
+                  $ref: '#/components/schemas/DoctorAppointmentResponse'
         "400":
           description: Bad request
         "401":
@@ -645,6 +654,38 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Services with some of the Ids not found, the rest were deleted
+  auth/ratings:
+    get:
+      summary: Fetches ratings of logged in doctor
+      tags:
+        - doctor
+        - doctor-private
+        - rating
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
+      responses:
+        "200":
+          description: Returns ratings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  services:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RatingResponse'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - services
+                  - pagination
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
 
   ##### DOCTOR PUBLIC PAGE
   doctor:
@@ -721,11 +762,7 @@ paths:
         - doctor
         - doctor-public
       parameters:
-        - in: query
-          name: date
-          schema:
-            type: string
-          required: true
+        - $ref: 'general.yaml#/components/parameters/DateRequired'
       responses:
         "200":
           description: Returns requested timeslots
@@ -808,6 +845,31 @@ paths:
                 required:
                   - contacts
                   - pagination
+        "400":
+          description: Bad request
+        "404":
+          description: Doctor with id `id` does not exist
+  ratings:
+    get:
+      summary: Fetches available ratings of doctor with id `id`
+      tags:
+       - doctor
+       - doctor-public
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/Date'
+        - $ref: 'general.yaml#/components/parameters/DivideByDate'
+        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
+      responses:
+        "200":
+          description: Returns requested ratings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RatingResponse'
         "400":
           description: Bad request
         "404":
