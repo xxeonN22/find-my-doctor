@@ -19,11 +19,12 @@ model User {
     name     String
     surname  String
     isGuest  Boolean
-    contact  Contact[]
-    address  Address[]
-    login    Login?
-    patient  Patient?
-    doctor   Doctor?
+
+    contact Contact[]
+    address Address[]
+    login   Login?
+    patient Patient?
+    doctor  Doctor?
 
     createdAt DateTime  @default(now())
     updatedAt DateTime  @updatedAt
@@ -40,8 +41,9 @@ model Contact {
 
     kind        ContactKind
     description String?
-    userId      Int
-    user        User        @relation(fields: [userId], references: [id])
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
 }
 
 model Login {
@@ -50,8 +52,9 @@ model Login {
     username String @unique
     password String
     salt     String
-    userId   Int    @unique
-    user     User   @relation(fields: [userId], references: [id])
+
+    userId Int  @unique
+    user   User @relation(fields: [userId], references: [id])
 }
 
 model Address {
@@ -63,8 +66,9 @@ model Address {
     zip    String
     isMain Boolean
     info   String?
+
     userId Int
-    user   User    @relation(fields: [userId], references: [id])
+    user   User @relation(fields: [userId], references: [id])
 }
 
 model Patient {
@@ -73,8 +77,9 @@ model Patient {
     liked       LikedDoctor[]
     rating      Rating[]
     appointment Appointment[]
-    userId      Int           @unique
-    user        User          @relation(fields: [userId], references: [id])
+
+    userId Int  @unique
+    user   User @relation(fields: [userId], references: [id])
 }
 
 model LikedDoctor {
@@ -89,9 +94,11 @@ model LikedDoctor {
 model Doctor {
     id Int @id @default(autoincrement())
 
-    degreeBefore          String
-    degreeAfter           String?
-    focus                 String
+    degreeBefore String
+    degreeAfter  String?
+
+    focus String
+
     liked                 LikedDoctor[]
     stats                 DoctorStats?
     service               DoctorService[]
@@ -99,25 +106,32 @@ model Doctor {
     openingHours          OpeningHours[]
     openingHoursException OpeningHoursException[]
     appointment           Appointment[]
-    userId                Int                     @unique
-    user                  User                    @relation(fields: [userId], references: [id])
+
+    userId Int  @unique
+    user   User @relation(fields: [userId], references: [id])
 }
 
 model DoctorService {
     id Int @id @default(autoincrement())
 
-    name        String
+    serviceName String
     duration    Int
     description String?
     appointment Appointment[]
-    doctorId    Int
-    doctor      Doctor        @relation(fields: [doctorId], references: [id])
+
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    deletedAt DateTime?
+
+    doctorId Int
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
 }
 
 model DoctorStats {
     id Int @id @default(autoincrement())
 
-    rating   Int
+    rating Int
+
     doctorId Int    @unique
     doctor   Doctor @relation(fields: [doctorId], references: [id])
 }
@@ -125,15 +139,16 @@ model DoctorStats {
 model Rating {
     id Int @id @default(autoincrement())
 
-    rating    Int
-    text      String?
-    createdAt DateTime  @default(now())
-    updatedAt DateTime  @updatedAt
-    deletedAt DateTime?
+    rating Int
+    text   String?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
     doctorId  Int
-    doctor    Doctor    @relation(fields: [doctorId], references: [id])
+    doctor    Doctor  @relation(fields: [doctorId], references: [id])
     patientId Int
-    patient   Patient   @relation(fields: [patientId], references: [id])
+    patient   Patient @relation(fields: [patientId], references: [id])
 }
 
 enum Day {
@@ -149,21 +164,23 @@ enum Day {
 model OpeningHours {
     id Int @id @default(autoincrement())
 
-    day      Day
-    from     DateTime
-    to       DateTime
+    day  Day
+    from DateTime
+    to   DateTime
+
     doctorId Int
-    doctor   Doctor   @relation(fields: [doctorId], references: [id])
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
 }
 
 model OpeningHoursException {
     id Int @id @default(autoincrement())
 
-    date     DateTime
-    from     DateTime?
-    to       DateTime?
+    date DateTime
+    from DateTime?
+    to   DateTime?
+
     doctorId Int
-    doctor   Doctor    @relation(fields: [doctorId], references: [id])
+    doctor   Doctor @relation(fields: [doctorId], references: [id])
 }
 
 model Appointment {
@@ -171,11 +188,14 @@ model Appointment {
 
     startTime DateTime
     endTime   DateTime
-    met       Boolean
-    notes     String?
-    createdAt DateTime      @default(now())
-    updatedAt DateTime      @updatedAt
+
+    met   Boolean
+    notes String?
+
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
     deletedAt DateTime?
+
     doctorId  Int
     doctor    Doctor        @relation(fields: [doctorId], references: [id])
     patientId Int
