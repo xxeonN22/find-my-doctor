@@ -71,9 +71,21 @@ export type GenericReadParams = {
 };
 
 export type GenericDoctorNameFilter = {
-  // ! might be doctor: { user: {}}, test this when controller is done
-  user?: {
-    name?: string;
-    surname?: string;
+  doctor?: {
+    user?: {
+      name?: string;
+      surname?: string;
+    };
+  };
+};
+
+export type DoctorName = {
+  doctor: {
+    user: {
+      name: string;
+      surname: string;
+    };
+    degreeBefore: string;
+    degreeAfter: string | null;
   };
 };
