@@ -1,8 +1,11 @@
+import dotenv from "dotenv";
 import { createServer } from "./server";
+
+dotenv.config();
 
 const app = createServer();
 
-app.listen(3000, () => {
+app.listen(process.env.PORT, () => {
   // eslint-disable-next-line no-console
-  console.log("API listening on port 3000");
+  console.log(`API listening on port ${process.env.PORT}`);
 });
