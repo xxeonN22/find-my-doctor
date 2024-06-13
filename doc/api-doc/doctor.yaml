@@ -162,6 +162,7 @@ components:
     DoctorServicePubRequired:
       allOf:
         - $ref: '#/components/schemas/DoctorServicePub'
+        - $ref: 'general.yaml#/components/schemas/DatesAll'
         - type: object
           required:
             - name
@@ -203,7 +204,7 @@ components:
         - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
         - $ref: '#/components/schemas/DoctorServicePrivRequired'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-        - $ref: 'general.yaml#/components/schemas/Dates'
+        - $ref: 'general.yaml#/components/schemas/DatesAll'
 
 
     RatingResponse:
@@ -211,7 +212,7 @@ components:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Rating'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-        - $ref: 'general.yaml#/components/schemas/Dates'
+        - $ref: 'general.yaml#/components/schemas/DatesBase'
 
 
 paths:
@@ -570,7 +571,7 @@ paths:
                   services:
                     type: array
                     items:
-                      $ref: '#/components/schemas/DoctorServicePriv'
+                      $ref: '#/components/schemas/DoctorServicePrivRequired'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -601,7 +602,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorServicePriv'
+                  $ref: '#/components/schemas/DoctorServicePrivRequired'
         "400":
           description: Bad request
         "401":
@@ -627,7 +628,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorServicePriv'
+                  $ref: '#/components/schemas/DoctorServicePrivRequired'
         "400":
           description: Bad request
         "401":
@@ -790,7 +791,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorServicePub'
+                  $ref: '#/components/schemas/DoctorServicePubRequired'
         "400":
           description: Bad request
         "404":

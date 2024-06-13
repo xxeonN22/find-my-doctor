@@ -1,0 +1,48 @@
+import { Appointment } from "@/types/DocHomePage/Appointment";
+
+export const appointments: Appointment[] = [
+  {
+    appointmentId: 1,
+    firstName: "Samuel",
+    lastName: "Tuka",
+    doctorService: "Preventivna prehliadka",
+    appointmentDate: new Date(2024, 5, 12),
+    appointmentTime: "13:30",
+    patientContact: "+421 905 909 099",
+    appointmentReservationDate: "12.6.2024 8:45",
+    met: false,
+  },
+  {
+    appointmentId: 2,
+    firstName: "Lenka",
+    lastName: "Vesela",
+    doctorService: "Preventivna prehliadka",
+    appointmentDate: new Date(2024, 5, 12),
+    appointmentTime: "12:30",
+    patientContact: "+421 876 909 032",
+    appointmentReservationDate: "11.6.2024 7:32",
+    met: false,
+  },
+  {
+    appointmentId: 3,
+    firstName: "Martina",
+    lastName: "Sladka",
+    doctorService: "Preventivna prehliadka",
+    appointmentDate: new Date(2024, 5, 12),
+    appointmentTime: "7:20",
+    patientContact: "+421 222 933 012",
+    appointmentReservationDate: "10.6.2024 9:37",
+    met: true,
+  },
+  {
+    appointmentId: 4,
+    firstName: "Maria",
+    lastName: "Hladka",
+    doctorService: "Preventivna prehliadka",
+    appointmentDate: new Date(2024, 5, 12),
+    appointmentTime: "7:40",
+    patientContact: "+421 222 933 012",
+    appointmentReservationDate: "8.6.2024 11:22",
+    met: true,
+  },
+];

@@ -71,7 +71,7 @@ components:
         - $ref: '#/components/schemas/IdDoctorId'
         - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
         - $ref: 'general.yaml#/components/schemas/Rating'
-        - $ref: 'general.yaml#/components/schemas/Dates'
+        - $ref: 'general.yaml#/components/schemas/DatesBase'
 
 paths:
   patient:
