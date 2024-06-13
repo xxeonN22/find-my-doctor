@@ -140,8 +140,7 @@ components:
 
     DoctorProfilePub:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: '#/components/schemas/DoctorRequired'
+        - $ref: '#/components/schemas/DoctorPublic'
         - type: object
           properties:
             rating:

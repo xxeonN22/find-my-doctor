@@ -239,6 +239,8 @@ components:
     Appointment:
       type: object
       properties:
+        creationTime: 
+          type: timestamp
         startTime:
           type: string
           format: date-time
@@ -255,6 +257,7 @@ components:
         - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
+          - creationTime
           - startTime
           - endTime
           - met
