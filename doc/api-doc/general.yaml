@@ -54,7 +54,7 @@ components:
       enum: [before, after]
 
 
-    Dates:
+    DatesBase:
       type: object
       properties:
         createdAt:
@@ -63,12 +63,18 @@ components:
         updatedAt:
           type: string
           format: date-time
-        deletedAt:
-          type: string
-          format: date-time
       required:
         - createdAt
         - updatedAt
+
+    DatesAll:
+      allOf:
+        - $ref: '#/components/schemas/DatesBase'
+        - type: object
+          properties:
+            deletedAt:
+              type: string
+              format: date-time
 
 
     Register:
@@ -256,7 +262,7 @@ components:
     AppointmentResponse:
       allOf:
         - $ref: '#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/Dates'
+        - $ref: '#/components/schemas/DatesAll'
 
 
     Rating:
