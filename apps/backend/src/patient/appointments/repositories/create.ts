@@ -3,7 +3,7 @@ import prisma from "../../../client";
 import { IdArrayResult } from "../../../types/generic";
 import { AppointmentCreate } from "./types/data";
 
-export const create = async (data: AppointmentCreate, patientId: number): IdArrayResult => {
+export const createMany = async (data: AppointmentCreate, patientId: number): IdArrayResult => {
   try {
     return Result.ok(
       await prisma.appointment.createManyAndReturn({

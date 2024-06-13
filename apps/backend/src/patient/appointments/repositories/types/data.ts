@@ -1,5 +1,5 @@
 import { Appointment } from "@prisma/client";
-import { DbResult, GenericDoctorNameFilter } from "../../../../types/generic";
+import { DbResult, DoctorName, GenericDoctorNameFilter } from "../../../../types/generic";
 
 export type AppointmentCreate = {
   doctorId: number;
@@ -18,18 +18,7 @@ export type AppointmentService = {
   };
 };
 
-export type AppointmentDoctor = {
-  doctor: {
-    user: {
-      name: string;
-      surname: string;
-    };
-    degreeBefore: string;
-    degreeAfter: string | null;
-  };
-};
-
-export type AppointmentRead = Omit<Appointment, "patientId"> & AppointmentService & AppointmentDoctor;
+export type AppointmentRead = Omit<Appointment, "patientId"> & AppointmentService & DoctorName;
 
 export type AppointmentReadResult = DbResult<AppointmentRead>;
 
