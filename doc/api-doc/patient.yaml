@@ -14,6 +14,10 @@ components:
           required:
             - doctorId
 
+    DoctorName:
+      allOf:
+        - $ref: 'doctor.yaml#/components/schemas/DegreesRequired'
+        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
 
     PatientUpdate:
       allOf:
@@ -52,7 +56,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/IdDoctorId'
         - $ref: 'general.yaml#/components/schemas/AppointmentResponse'
-        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+        - $ref: '#/components/schemas/DoctorName'
         - $ref: 'doctor.yaml#/components/schemas/DoctorServicePubRequired'
 
 
@@ -69,7 +73,7 @@ components:
     RatingResponse:
       allOf:
         - $ref: '#/components/schemas/IdDoctorId'
-        - $ref: 'doctor.yaml#/components/schemas/DoctorRequired'
+        - $ref: '#/components/schemas/DoctorName'
         - $ref: 'general.yaml#/components/schemas/Rating'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
 
