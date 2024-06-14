@@ -28,6 +28,14 @@ components:
       required:
         - ids
 
+    SortEnum:
+      type: string
+      enum: [
+        rating,
+        name,
+        surname
+      ]
+
 
     Pagination:
       type: object
@@ -45,10 +53,41 @@ components:
           - page
           - total
 
-    Sort:
+    SortOrder:
       type: string
       enum: [asc, desc]
     
+    SortByDoctor:
+      type: string
+      enum: [
+        name,
+        surname,
+        city,
+        state,
+        focus,
+        rating
+      ]
+    
+    SortByAppointment:
+      type: string
+      enum: [
+        name,
+        surname,
+        serviceName,
+        startTime,
+        endTime,
+        createdAt,
+      ]
+
+    SortByRating:
+      type: string
+      enum:
+      - name
+      - surname
+      - createdAt
+      - rating
+
+
     Divide:
       type: string
       enum: [before, after]
@@ -239,8 +278,6 @@ components:
     Appointment:
       type: object
       properties:
-        creationTime: 
-          type: timestamp
         startTime:
           type: string
           format: date-time
@@ -257,7 +294,6 @@ components:
         - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
-          - creationTime
           - startTime
           - endTime
           - met
@@ -307,12 +343,34 @@ components:
       schema:
         type: number
 
-    Sort:
+    SortOrder:
+      in: query
+      name: order
+      description: Sort order
+      schema:
+        $ref: '#/components/schemas/SortOrder'
+
+    SortByDoctor:
       in: query
       name: sort
-      description: Sort order, default is ascending
+      description: Sort by this field, default is rating descending
       schema:
-        $ref: '#/components/schemas/Sort'
+        $ref: '#/components/schemas/SortByDoctor'
+
+    SortByAppointment:
+      in: query
+      name: sort
+      description: Sort by this field, default is startTime descending
+      schema:
+        $ref: '#/components/schemas/SortByAppointment'
+
+    SortByRating:
+      in: query
+      name: sort
+      description: Sort by this field, default is createdAt descending
+      schema:
+        $ref: '#/components/schemas/SortByRating'
+
 
     Date:
       in: query
@@ -404,7 +462,7 @@ paths:
       - doctor-private
       - patient
       parameters:
-        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/SortOrder'
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/Limit'
       responses:
@@ -528,7 +586,7 @@ paths:
           description: Only fetch main address
           schema:
             type: boolean
-        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/SortOrder'
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/Limit'
       responses:
@@ -642,7 +700,8 @@ paths:
         - doctor
         - search
       parameters:
-        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/SortByDoctor'
         - in: query
           name: name
           description: Name of the doctor

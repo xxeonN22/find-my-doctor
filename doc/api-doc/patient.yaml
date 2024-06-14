@@ -139,7 +139,8 @@ paths:
       - patient
       - appointment
       parameters:
-      - $ref: 'general.yaml#/components/parameters/Sort'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: 'general.yaml#/components/parameters/SortByAppointment'
       - in: query
         name: name
         description: Name of the doctor
@@ -150,11 +151,6 @@ paths:
         description: Surname of the doctor
         schema:
           type: string
-      - in: query
-        name: service
-        description: Also return informations about appointment service
-        schema:
-          type: boolean
       - $ref: 'general.yaml#/components/parameters/Date'
       - $ref: 'general.yaml#/components/parameters/DivideByDate'
       - $ref: 'general.yaml#/components/parameters/Page'
@@ -266,7 +262,8 @@ paths:
         - patient
         - rating
       parameters:
-        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByRating'
         - in: query
           name: name
           description: Name of the doctor
