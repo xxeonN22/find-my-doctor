@@ -85,3 +85,12 @@ export type DoctorName = {
     degreeAfter: string | null;
   };
 };
+
+export type PatientName = {
+  patient: {
+    user: {
+      name: string;
+      surname: string;
+    };
+  };
+};
