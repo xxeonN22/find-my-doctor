@@ -375,7 +375,7 @@ paths:
           description: Fetches also past exceptions
           schema:
             type: boolean
-        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
         - $ref: 'general.yaml#/components/parameters/Page'
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
@@ -477,7 +477,8 @@ paths:
       - doctor
       - doctor-private
       parameters:
-      - $ref: 'general.yaml#/components/parameters/Sort'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: 'general.yaml#/components/parameters/SortByAppointment'
       - $ref: 'general.yaml#/components/parameters/Date'
       - $ref: 'general.yaml#/components/parameters/DivideByDate'
       - $ref: 'general.yaml#/components/parameters/Page'
@@ -556,7 +557,7 @@ paths:
         - doctor
         - doctor-private
       parameters:
-        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
         - $ref: 'general.yaml#/components/parameters/Page'
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
@@ -662,7 +663,8 @@ paths:
         - doctor-private
         - rating
       parameters:
-        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByRating'
         - $ref: 'general.yaml#/components/parameters/Page'
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
@@ -731,7 +733,7 @@ paths:
         - doctor
         - doctor-public
       parameters:
-      - $ref: 'general.yaml#/components/parameters/Sort'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
       - $ref: 'general.yaml#/components/parameters/Page'
       - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
@@ -856,9 +858,10 @@ paths:
        - doctor
        - doctor-public
       parameters:
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByRating'
         - $ref: 'general.yaml#/components/parameters/Date'
         - $ref: 'general.yaml#/components/parameters/DivideByDate'
-        - $ref: 'general.yaml#/components/parameters/Sort'
         - $ref: 'general.yaml#/components/parameters/Page'
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
