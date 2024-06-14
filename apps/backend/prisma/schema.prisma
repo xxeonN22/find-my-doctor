@@ -167,8 +167,8 @@ model OpeningHours {
     id Int @id @default(autoincrement())
 
     day  Day
-    from DateTime
-    to   DateTime
+    from String
+    to   String
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
@@ -178,8 +178,8 @@ model OpeningHoursException {
     id Int @id @default(autoincrement())
 
     date DateTime
-    from DateTime?
-    to   DateTime?
+    from String?
+    to   String?
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])

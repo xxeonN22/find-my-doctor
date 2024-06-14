@@ -45,7 +45,6 @@ components:
           type: object
           required:
             - degreeBefore
-            - degreeAfter
 
 
     TimeSlot:
@@ -67,10 +66,30 @@ components:
             - to
 
 
+    Hours:
+      type: object
+      properties:
+        from:
+          type: string
+          format: '^\d{2}:\d{2}$'
+          example: '06:00'
+        to:
+          type: string
+          format: '^\d{2}:\d{2}$'
+          example: '13:00'
+    
+    HoursRequired:
+      allOf:
+      - $ref: '#/components/schemas/Hours'
+      - type: object
+        required:
+        - from
+        - to
+
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursPriv:
       allOf:
@@ -79,7 +98,7 @@ components:
 
     OpeningHoursException:
       allOf:
-        - $ref: '#/components/schemas/TimeSlot'
+        - $ref: '#/components/schemas/Hours'
         - type: object
           properties:
             date:
@@ -90,7 +109,7 @@ components:
     OpeningHoursExceptionRequired:
       allOf:
         - $ref: '#/components/schemas/OpeningHoursException'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursExceptionPriv:
       allOf:
@@ -302,6 +321,8 @@ paths:
         - doctor-private
       requestBody:
         required: true
+        example:
+
         content:
           application/json:
             schema:
@@ -485,6 +506,11 @@ paths:
       - $ref: 'general.yaml#/components/parameters/DivideByDate'
       - $ref: 'general.yaml#/components/parameters/Page'
       - $ref: 'general.yaml#/components/parameters/Limit'
+      - in: query
+        name: service
+        description: Fetch only appointments that have this service id
+        schema:
+          type: number
       responses:
         "200":
           description: Returns requested appointments
