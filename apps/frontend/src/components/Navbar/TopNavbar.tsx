@@ -8,7 +8,7 @@ interface TopNavbarProps {
 
 const TopNavbar = ({ notHidden }: TopNavbarProps) => (
   <nav
-    className={`h-16 px-4 flex items-center justify-between ${notHidden ? "block" : "md:hidden"} bg-background sticky top-0 w-full shadow-md`}
+    className={`z-20 h-16 p-4 flex items-center justify-between ${notHidden ? "block" : "md:hidden"} bg-background sticky top-0 w-full shadow-md`}
   >
     <Link to="/">
       <h1 className="font-bold text-primary text-2xl">Find my doctor</h1>

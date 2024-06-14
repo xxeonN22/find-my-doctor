@@ -17,7 +17,11 @@ const Sidebar = ({ icons }: SidebarProps) => (
       <NavLink
         key={icon.id}
         to={icon.path}
-        className={({ isActive }) => (isActive ? "p-1 border-b-2 border-white" : "")}
+        className={({ isActive }) =>
+          isActive
+            ? "relative flex items-center justify-center p-2 before:absolute before:bottom-0 before:left-1/2 before:transform before:-translate-x-1/2 before:w-full before:h-0.5 before:bg-white before:transition-all before:duration-300"
+            : "relative flex items-center justify-center p-2 before:absolute before:bottom-0 before:left-1/2 before:transform before:-translate-x-1/2 before:w-full before:h-0.5 before:bg-transparent before:transition-all before:duration-300"
+        }
       >
         {icon.icon}
       </NavLink>

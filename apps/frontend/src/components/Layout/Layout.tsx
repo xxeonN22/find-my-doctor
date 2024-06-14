@@ -65,7 +65,7 @@ const Layout = () => {
   }
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col">
       <TopNavbar />
       <div className="flex flex-1">
         <Sidebar icons={iconsToShow} />
