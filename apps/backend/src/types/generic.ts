@@ -1,4 +1,5 @@
 import type { Result } from "@badrap/result";
+import { DivideByDate } from "./enum";
 
 /* Use this generic type to type the return value of your repository calls */
 export type DbResult<T> = Promise<Result<T>>;
@@ -25,9 +26,9 @@ export type GenericDeleteRequest = {
   ids: [number];
 };
 
-export type GenericDeleteResult = DbResult<boolean>;
+export type GenericResult = DbResult<boolean>;
 
-type Id = {
+export type Id = {
   id: number;
 };
 
@@ -43,11 +44,6 @@ export type GenericDoctorFilterParams = {
   name?: string;
   surname?: string;
 };
-
-export enum DivideByDate {
-  BEFORE,
-  AFTER,
-}
 
 export type GenericDateFilterParams = {
   date?: string;

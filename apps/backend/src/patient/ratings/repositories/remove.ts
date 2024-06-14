@@ -1,8 +1,8 @@
 import { Result } from "@badrap/result";
-import { GenericDeleteRequest, GenericDeleteResult } from "../../../types/generic";
+import { GenericDeleteRequest, GenericResult } from "../../../types/generic";
 import prisma from "../../../client";
 
-export const removeMany = async (data: GenericDeleteRequest): GenericDeleteResult => {
+export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
   try {
     await prisma.rating.deleteMany({
       where: {
@@ -18,7 +18,7 @@ export const removeMany = async (data: GenericDeleteRequest): GenericDeleteResul
   }
 };
 
-export const remove = async (id: number): GenericDeleteResult => {
+export const remove = async (id: number): GenericResult => {
   try {
     await prisma.rating.delete({
       where: {
