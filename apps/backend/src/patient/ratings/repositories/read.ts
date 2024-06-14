@@ -2,10 +2,10 @@ import { Result } from "@badrap/result";
 import prisma from "../../../client";
 
 import { PrismaPagination, calculatePagination } from "../../../utils/repo.utils";
-import { GenericDoctorNameFilter, GenericReadParams } from "../../../types/generic";
-import { RatingReadManyResult, RatingReadResult } from "./types/data";
+import { GenericDoctorNameFilter } from "../../../types/generic";
+import { RatingReadManyResult, RatingReadResult, RatingReadParams } from "./types/data";
 
-export const readMany = async (filter: GenericDoctorNameFilter, params: GenericReadParams): RatingReadManyResult => {
+export const readMany = async (filter: GenericDoctorNameFilter, params: RatingReadParams): RatingReadManyResult => {
   try {
     let pagination: PrismaPagination | undefined;
     if (params.pagination) {
@@ -23,9 +23,7 @@ export const readMany = async (filter: GenericDoctorNameFilter, params: GenericR
           },
         },
         ...pagination,
-        orderBy: {
-          createdAt: params.sort,
-        },
+        ...params.sort,
       }),
     );
   } catch (err) {

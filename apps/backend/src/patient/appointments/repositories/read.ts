@@ -1,11 +1,15 @@
 import { Result } from "@badrap/result";
 import prisma from "../../../client";
 
-import { AppointmentReadManyResult, AppointmentFilter, AppointmentReadResult } from "./types/data";
+import {
+  AppointmentReadManyResult,
+  AppointmentFilter,
+  AppointmentReadResult,
+  AppointmentReadParams,
+} from "./types/data";
 import { PrismaPagination, calculatePagination } from "../../../utils/repo.utils";
-import { GenericReadParams } from "../../../types/generic";
 
-export const readMany = async (filter: AppointmentFilter, params: GenericReadParams): AppointmentReadManyResult => {
+export const readMany = async (filter: AppointmentFilter, params: AppointmentReadParams): AppointmentReadManyResult => {
   try {
     let pagination: PrismaPagination | undefined;
     if (params.pagination) {
@@ -24,9 +28,7 @@ export const readMany = async (filter: AppointmentFilter, params: GenericReadPar
           service: true,
         },
         ...pagination,
-        orderBy: {
-          startTime: params.sort,
-        },
+        ...params.sort,
       }),
     );
   } catch (err) {

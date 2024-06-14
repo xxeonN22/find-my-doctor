@@ -1,5 +1,6 @@
 import { Appointment } from "@prisma/client";
-import { DbResult, DoctorName, GenericDoctorNameFilter } from "../../../../types/generic";
+import { DbResult, DoctorName, GenericDoctorNameFilter, ReadPaginated } from "../../../../types/generic";
+import { SortByDoctor } from "../../../types/data";
 
 export type AppointmentCreate = {
   doctorId: number;
@@ -39,3 +40,8 @@ export type AppointmentFilter = {
   deletedAt: null;
 } & FilterByIds &
   GenericDoctorNameFilter;
+
+export type AppointmentReadParams = {
+  sort: SortByDoctor;
+  pagination?: ReadPaginated;
+};
