@@ -242,7 +242,9 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Doctor'
+              allOf:
+              - $ref: '#/components/schemas/Doctor'
+              - $ref: 'general.yaml#/components/schemas/Password'
       responses:
         "200":
           description: Successfuly updated personal details, returns updated personal details

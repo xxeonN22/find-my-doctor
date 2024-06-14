@@ -15,6 +15,8 @@ enum UserType {
 model User {
     id Int @id @default(autoincrement())
 
+    userId Int
+
     userType UserType
     name     String
     surname  String

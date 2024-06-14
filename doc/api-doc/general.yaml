@@ -713,8 +713,8 @@ paths:
           schema:
             type: string
         - in: query
-          name: service
-          description: Service of the doctor
+          name: focus
+          description: Focus of the doctor
           schema:
             type: string
         - in: query

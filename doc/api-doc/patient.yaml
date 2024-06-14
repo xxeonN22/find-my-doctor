@@ -34,6 +34,11 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
 
+    PatientUpdateRequest:
+      allOf:
+      - $ref: 'general.yaml#/components/schemas/Password'
+      - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+
 
     AppointmentCreate:
       allOf:
@@ -103,7 +108,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/PersonalDetails'
+              $ref: '#/components/schemas/PatientUpdateRequest'
       responses:
         "200":
           description: Data were successfuly updated, returns updated data
@@ -418,8 +423,8 @@ paths:
           schema:
             type: string
         - in: query
-          name: service
-          description: Service of the doctor
+          name: focus
+          description: Focus of the doctor
           schema:
             type: string
         # ? Possible FEATURE
