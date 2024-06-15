@@ -39,8 +39,6 @@ export enum Service {
   NutricnePoradenstvo = "Nutricne Poradenstvo",
 }
 
-
-
 type IdReference = {
   id: number;
 };
