@@ -120,6 +120,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/PersonalDetailsRequired'
         - $ref: '#/components/schemas/Password'
+        - $ref: '#/components/schemas/UsernameRequired'
 
     Password:
       type: object
@@ -433,26 +434,6 @@ paths:
           description: Bad request
         "401":
           description: Wrong password
-  register:
-    post:
-      summary: Register user, for example to register doctor /doctor/register
-      tags:
-      - auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Register'
-              # ? MAYBE ADD MORE TYPES? DEPENDS ON FE
-      responses:
-        "201":
-          description: User successfuly registered and session Id was created
-        "400":
-          description: Bad request
-        "409":
-          description: Email or phone number already registered for different user
-
   contacts:
     get:
       summary: Fetches contacts of logged in `user`

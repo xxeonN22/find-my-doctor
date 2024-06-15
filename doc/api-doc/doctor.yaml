@@ -246,6 +246,26 @@ components:
 
 
 paths:
+  register:
+    post:
+      summary: Register new Doctor
+      tags:
+      - doctor-private
+      - doctor
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorRequired'
+      responses:
+        "201":
+          description: Doctor successfuly registered and session Id was created
+        "400":
+          description: Bad request
+        "409":
+          description: Username already registered for different user
   auth:
     get:
       summary: Fetches personal details of logged in doctor

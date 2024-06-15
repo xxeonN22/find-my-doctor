@@ -83,6 +83,25 @@ components:
         - $ref: 'general.yaml#/components/schemas/DatesBase'
 
 paths:
+  register:
+    post:
+      summary: Register new patient
+      tags:
+      - patient
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/Register'
+      responses:
+        "201":
+          description: Doctor successfuly registered and session Id was created
+        "400":
+          description: Bad request
+        "409":
+          description: Username already registered for different user
   patient:
     get:
       summary: Get personal details of currently logged in patient
