@@ -1,4 +1,26 @@
 export enum DivideByDate {
-  BEFORE,
-  AFTER,
+  BEFORE = "before",
+  AFTER = "after",
+}
+
+export enum ContactKind {
+  EMAIL = "EMAIL",
+  PHONE = "PHONE",
+}
+
+export enum Day {
+  MONDAY = "MONDAY",
+  TUESDAY = "TUESDAY",
+  WEDNESDAY = "WEDNESDAY",
+  THURSDAY = "THURSDAY",
+  FRIDAY = "FRIDAY",
+  SATURDAY = "SATURDAY",
+  SUNDAY = "SUNDAY",
+}
+
+export enum SortByRating {
+  name = "name",
+  surname = "surname",
+  createdAt = "createdAt",
+  rating = "rating",
 }
