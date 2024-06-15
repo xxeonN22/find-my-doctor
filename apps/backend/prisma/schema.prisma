@@ -15,12 +15,10 @@ enum UserType {
 model User {
     id Int @id @default(autoincrement())
 
-    userId Int
-
     userType UserType
     name     String
     surname  String
-    isGuest  Boolean
+    isGuest  Boolean @default(false)
 
     contact Contact[]
     address Address[]
@@ -66,7 +64,7 @@ model Address {
     city   String
     street String
     zip    String
-    isMain Boolean
+    isMain Boolean @default(false)
     info   String?
 
     userId Int
