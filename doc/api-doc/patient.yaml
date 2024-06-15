@@ -62,7 +62,7 @@ components:
         - $ref: '#/components/schemas/IdDoctorId'
         - $ref: 'general.yaml#/components/schemas/AppointmentResponse'
         - $ref: '#/components/schemas/DoctorName'
-        - $ref: 'doctor.yaml#/components/schemas/DoctorServicePubRequired'
+        - $ref: 'doctor.yaml#/components/schemas/DoctorServiceResponse'
 
 
     RatingCreate:

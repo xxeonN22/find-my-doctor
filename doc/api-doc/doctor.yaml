@@ -50,10 +50,10 @@ components:
     TimeSlot:
       type: object
       properties:
-        from:
+        startTime:
           type: string
           format: date-time
-        to:
+        endTime:
           type: string
           format: date-time
     
@@ -62,8 +62,8 @@ components:
         - $ref: '#/components/schemas/TimeSlot'
         - type: object
           required:
-            - from
-            - to
+            - startTime
+            - endTime
 
 
     Hours:

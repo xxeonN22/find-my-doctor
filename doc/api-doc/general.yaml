@@ -382,9 +382,10 @@ components:
     DateRequired:
       in: query
       name: date
-      description: Either returns only elements on this date or can be paired with `before` or `after`
+      description: Returns only elements that have startTime on this date
       schema:
         type: string
+        format: date
       required: true
 
     DivideByDate:
