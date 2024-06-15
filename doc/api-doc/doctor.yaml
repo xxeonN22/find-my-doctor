@@ -219,7 +219,7 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/DoctorServicePrivRequired'
+        - $ref: '#/components/schemas/DoctorServiceResponse'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
         - $ref: 'general.yaml#/components/schemas/DatesAll'
 
