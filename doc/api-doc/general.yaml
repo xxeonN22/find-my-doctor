@@ -479,7 +479,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/IdContactRequired'
+                $ref: '#/components/schemas/ContactRequired'
       responses:
         "200":
           description: Contacts successfuly created, returns created contacts
