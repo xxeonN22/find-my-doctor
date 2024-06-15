@@ -1,9 +1,14 @@
-import { Rating } from "@prisma/client";
-import { DbResult, DoctorName } from "../../../../types/generic";
+import { Doctor, Rating, User } from "@prisma/client";
+import { DbResult } from "../../../../types/generic";
 import { SortByRating } from "../../../types/data";
 import { PrismaPagination } from "../../../../utils/repo.utils";
 
-export type RatingRead = Omit<Rating, "patientId"> & DoctorName;
+export type RatingRead = Rating & {
+  doctor: Doctor & {
+    user: User;
+  };
+};
+
 export type RatingReadResult = DbResult<RatingRead>;
 export type RatingReadManyResult = DbResult<RatingRead[]>;
 

@@ -1,9 +1,9 @@
 import { Result } from "@badrap/result";
 import prisma from "../../../client";
 
-import { PatientResult } from "./types/data";
+import { PatientReadResult } from "./types/data";
 
-export const read = async (patientId: number): PatientResult => {
+export const read = async (patientId: number): PatientReadResult => {
   try {
     return Result.ok(
       await prisma.patient.findFirstOrThrow({

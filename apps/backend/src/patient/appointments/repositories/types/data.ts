@@ -1,5 +1,5 @@
-import { Appointment } from "@prisma/client";
-import { DbResult, DoctorName, GenericDoctorNameFilter } from "../../../../types/generic";
+import { Appointment, Doctor, DoctorService, User } from "@prisma/client";
+import { DbResult, GenericDoctorNameFilter } from "../../../../types/generic";
 import { SortByDoctor } from "../../../types/data";
 import { PrismaPagination } from "../../../../utils/repo.utils";
 
@@ -21,11 +21,16 @@ export type AppointmentService = {
   };
 };
 
-export type AppointmentRead = Omit<Appointment, "patientId"> & AppointmentService & DoctorName;
+export type AppointmentResult = Appointment & {
+  doctor: Doctor & {
+    user: User;
+  };
+  service: DoctorService;
+};
 
-export type AppointmentReadResult = DbResult<AppointmentRead>;
+export type AppointmentReadResult = DbResult<AppointmentResult>;
 
-export type AppointmentReadManyResult = DbResult<AppointmentRead[]>;
+export type AppointmentReadManyResult = DbResult<AppointmentResult[]>;
 
 export type FilterByIds = {
   id?: {
