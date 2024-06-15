@@ -61,9 +61,8 @@ export type GenericFilterParams = GenericPaginationParams &
   GenericDateFilterParams &
   SortParams;
 
-export type GenericReadParams = {
-  sort: Sort;
-  pagination?: ReadPaginated;
+export type FilterDeleted = {
+  deletedAt: null;
 };
 
 export type GenericDoctorNameFilter = {
@@ -71,7 +70,7 @@ export type GenericDoctorNameFilter = {
     user?: {
       name?: string;
       surname?: string;
-    };
+    } & FilterDeleted;
   };
 };
 
@@ -94,3 +93,5 @@ export type PatientName = {
     };
   };
 };
+
+export type PagesResult = DbResult<number>;
