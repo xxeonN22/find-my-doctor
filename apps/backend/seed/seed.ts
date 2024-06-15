@@ -121,7 +121,7 @@ async function main() {
       prisma.doctorService.create({
         data: {
           id: doctorServiceData.id,
-          name: doctorServiceData.name,
+          serviceName: doctorServiceData.name,
           duration: doctorServiceData.duration,
           description: doctorServiceData.description,
           doctorId: doctorServiceData.doctorId.id,
