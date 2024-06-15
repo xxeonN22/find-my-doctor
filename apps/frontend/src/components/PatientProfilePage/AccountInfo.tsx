@@ -1,7 +1,7 @@
 import React from "react";
-import CardContainer from "../CardContainer/CardContainer";
-import PatientInfoForm from "../Forms/PatientInfoForm";
-import { Button } from "../ui/button";
+import CardContainer from "@/components/CardContainer/CardContainer";
+import PatientInfoForm from "@/components/Forms/PatientInfoForm";
+import { Button } from "@/components/ui/button";
 
 const AccountInfo = () => (
   <div>

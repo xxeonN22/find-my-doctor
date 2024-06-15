@@ -1,7 +1,7 @@
 import React from "react";
-import CardContainer from "../CardContainer/CardContainer";
-import PasswordForm from "../Forms/PasswordForm";
-import { Button } from "../ui/button";
+import CardContainer from "@/components/CardContainer/CardContainer";
+import PasswordForm from "@/components/Forms/PasswordForm";
+import { Button } from "@/components/ui/button";
 
 const PasswordChange = () => (
   <div>

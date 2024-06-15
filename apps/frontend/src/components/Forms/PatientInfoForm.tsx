@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form";
-import { Input } from "../ui/input";
+import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
+import { Input } from "@/com/ui/input";
 
 const formSchema = z.object({
   name: z.string().min(2).max(50),
