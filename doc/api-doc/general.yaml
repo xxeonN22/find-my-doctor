@@ -118,7 +118,7 @@ components:
 
     Register:
       allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
+        - $ref: '#/components/schemas/PersonalDetailsRequired'
         - $ref: '#/components/schemas/Password'
 
     Password:
@@ -184,12 +184,10 @@ components:
     PersonalDetails:
       allOf:
         - $ref: '#/components/schemas/FullName'
-        - $ref: '#/components/schemas/Username'
 
     PersonalDetailsRequired:
       allOf:
         - $ref: '#/components/schemas/FullNameRequired'
-        - $ref: '#/components/schemas/UsernameRequired'
 
     ContactKind:
       type: object
