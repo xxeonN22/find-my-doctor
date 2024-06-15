@@ -951,3 +951,58 @@ paths:
           description: Bad request
         "404":
           description: Doctor with id `id` does not exist
+
+
+  search:
+    get:
+      summary: Fetches doctors with optional filters and ordering
+      tags:
+      - doctor
+      - search
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByDoctor'
+        - in: query
+          name: name
+          description: Name of the doctor
+          schema:
+            type: string
+        - in: query
+          name: surname
+          description: Surname of the doctor
+          schema:
+            type: string
+        - in: query
+          name: focus
+          description: Focus of the doctor
+          schema:
+            type: string
+        - in: query
+          name: state
+          description: State in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: city
+          description: City in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: street
+          description: Street name in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: zip
+          description: Zip code in doctor's address info
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Returns requested doctors with their main address
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorPublic'
+        "400":
+          description: Bad request
