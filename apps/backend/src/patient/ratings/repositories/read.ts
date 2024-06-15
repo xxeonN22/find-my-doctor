@@ -1,17 +1,11 @@
 import { Result } from "@badrap/result";
 import prisma from "../../../client";
 
-import { PrismaPagination, calculatePagination } from "../../../utils/repo.utils";
 import { GenericDoctorNameFilter } from "../../../types/generic";
 import { RatingReadManyResult, RatingReadResult, RatingReadParams } from "./types/data";
 
 export const readMany = async (filter: GenericDoctorNameFilter, params: RatingReadParams): RatingReadManyResult => {
   try {
-    let pagination: PrismaPagination | undefined;
-    if (params.pagination) {
-      pagination = calculatePagination(params.pagination);
-    }
-
     return Result.ok(
       await prisma.rating.findMany({
         where: filter,
@@ -22,7 +16,7 @@ export const readMany = async (filter: GenericDoctorNameFilter, params: RatingRe
             },
           },
         },
-        ...pagination,
+        ...params.pagination,
         ...params.sort,
       }),
     );

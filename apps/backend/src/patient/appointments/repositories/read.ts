@@ -7,15 +7,9 @@ import {
   AppointmentReadResult,
   AppointmentReadParams,
 } from "./types/data";
-import { PrismaPagination, calculatePagination } from "../../../utils/repo.utils";
 
 export const readMany = async (filter: AppointmentFilter, params: AppointmentReadParams): AppointmentReadManyResult => {
   try {
-    let pagination: PrismaPagination | undefined;
-    if (params.pagination) {
-      pagination = calculatePagination(params.pagination);
-    }
-
     return Result.ok(
       await prisma.appointment.findMany({
         where: filter,
@@ -27,7 +21,7 @@ export const readMany = async (filter: AppointmentFilter, params: AppointmentRea
           },
           service: true,
         },
-        ...pagination,
+        ...params.pagination,
         ...params.sort,
       }),
     );
