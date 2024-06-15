@@ -1,6 +1,7 @@
 import { Appointment } from "@prisma/client";
-import { DbResult, PatientName, ReadPaginated } from "../../../../types/generic";
+import { DbResult, PatientName } from "../../../../types/generic";
 import { SortByPatient } from "../../../types/data";
+import { PrismaPagination } from "../../../../utils/repo.utils";
 
 export type AppointmentService = {
   service: {
@@ -14,7 +15,7 @@ export type AppointmentRead = Omit<Appointment, "doctorId"> & AppointmentService
 
 export type AppointmentReadResult = DbResult<AppointmentRead>;
 
-export type AppointmentReadManyResult = DbResult<AppointmentRead[]>;
+export type AppointmentReadManyResult = DbResult<Appointment[]>;
 
 export type FilterByIds = {
   id?: {
@@ -30,9 +31,20 @@ export type AppointmentFilter = {
   deletedAt: null;
 } & FilterByIds;
 
+export type TimeSlotFilter = {
+  doctorId: number;
+  startTime?: {
+    gte?: Date;
+    lt?: Date;
+  };
+  deletedAt: null;
+};
+
+export type Filter = AppointmentFilter | TimeSlotFilter;
+
 export type AppointmentReadParams = {
   sort: SortByPatient;
-  pagination?: ReadPaginated;
+  pagination?: PrismaPagination;
 };
 
 export type AppointmentUpdate = {

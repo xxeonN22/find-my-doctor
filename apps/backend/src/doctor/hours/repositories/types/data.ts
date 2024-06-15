@@ -1,4 +1,4 @@
-import { Day } from "@prisma/client";
+import { Day, OpeningHours } from "@prisma/client";
 import { DbResult, Id } from "../../../../types/generic";
 
 export type HoursCreate = {
@@ -14,5 +14,5 @@ export type HoursCreateMany = HoursCreate[];
 
 export type HoursId = HoursCreate & Id;
 
-export type HoursResult = DbResult<HoursId>;
-export type HoursResultMany = DbResult<HoursId[]>;
+export type HoursResult = DbResult<OpeningHours>;
+export type HoursResultMany = DbResult<OpeningHours[]>;

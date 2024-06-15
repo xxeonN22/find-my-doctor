@@ -19,7 +19,7 @@ export type SortByPatient = {
 
 export type SortByRating = {
   orderBy?: {
-    doctor?: {
+    patient?: {
       user?: {
         name?: Sort;
         surname?: Sort;
