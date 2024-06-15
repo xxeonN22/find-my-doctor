@@ -1,3 +1,5 @@
+import { ContactKind, Day } from "../src/types/enum";
+
 export enum DoctorFocus {
   Kardiolog = "Kardiolog",
   Pediater = "Pediater",
@@ -37,20 +39,7 @@ export enum Service {
   NutricnePoradenstvo = "Nutricne Poradenstvo",
 }
 
-export enum ContactKind {
-  EMAIL = "EMAIL",
-  PHONE = "PHONE",
-}
 
-export enum Day {
-  MONDAY = "MONDAY",
-  TUESDAY = "TUESDAY",
-  WEDNESDAY = "WEDNESDAY",
-  THURSDAY = "THURSDAY",
-  FRIDAY = "FRIDAY",
-  SATURDAY = "SATURDAY",
-  SUNDAY = "SUNDAY",
-}
 
 type IdReference = {
   id: number;
