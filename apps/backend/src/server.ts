@@ -1,5 +1,6 @@
 import cors from "cors";
 import express, { type Express, json, urlencoded } from "express";
+import session from "express-session";
 
 export const createServer = (): Express => {
   const app = express();
@@ -8,6 +9,16 @@ export const createServer = (): Express => {
 
   app.use(json());
   app.use(urlencoded({ extended: true }));
+
+  app.use(
+    session({
+      secret: `${process.env.SESSION_SECRET}`,
+      resave: false,
+      name: "sessionId",
+      saveUninitialized: true,
+      cookie: { secure: process.env.HTTPS === "true" },
+    }),
+  );
 
   app.use((_req, res) => {
     res.status(404).send("Not found");
