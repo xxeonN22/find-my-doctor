@@ -2,11 +2,11 @@ import { Result } from "@badrap/result";
 import { GenericResult } from "../../../types/generic";
 import prisma from "../../../client";
 
-export const remove = async (userId: number): GenericResult => {
+export const remove = async (doctorId: number): GenericResult => {
   try {
-    await prisma.login.delete({
+    await prisma.doctorStats.delete({
       where: {
-        userId,
+        doctorId,
       },
     });
 

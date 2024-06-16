@@ -1,7 +1,7 @@
 import { Appointment, Doctor, DoctorService, User } from "@prisma/client";
 import { DbResult, GenericDoctorNameFilter } from "../../../../types/generic";
 import { SortByDoctor } from "../../../types/data";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { PrismaPagination } from "../../../../utils/utils";
 
 export type AppointmentCreate = {
   doctorId: number;
