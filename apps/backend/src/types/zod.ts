@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { DivideByDate } from "./enum";
+import { DivideByDate, SortOrder } from "./enum";
 
 export const sortOrderSchema = {
-  order: z.literal("asc").or(z.literal("desc")),
+  order: z.nativeEnum(SortOrder).optional(),
 };
 
 export const idSchema = {
