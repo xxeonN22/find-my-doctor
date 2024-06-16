@@ -5,9 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form";
-import { Input } from "../ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
   title: z.string().min(2).max(50),
