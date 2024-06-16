@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DivideByDate } from "./enum";
 
 export const sortOrderSchema = {
   order: z.literal("asc").or(z.literal("desc")),
@@ -18,5 +19,5 @@ export const paginationSchema = {
 };
 
 export const divideSchema = {
-  divide: z.literal("before").or(z.literal("after")).optional(),
+  divide: z.nativeEnum(DivideByDate).optional(),
 };
