@@ -1,0 +1,190 @@
+import { z } from "zod";
+import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "../../types/zod";
+import { Day, SortByRating } from "../../types/enum";
+import { hoursSchema } from "../types/zod";
+import { SortByAppointments, SortByServices } from "../types/enum";
+
+export const deleteRequestSchema = idArrSchema;
+
+export const registerDoctorRequestSchema = z.object({
+  body: z.object({
+    focus: z.string().min(1).max(255),
+    degreeBefore: z.string().min(1).max(255),
+    degreeAfter: z.string().min(1).max(255).optional(),
+    name: z.string().min(1).max(255),
+    surname: z.string().min(1).max(255),
+  }),
+});
+
+export const updateDoctorRequestSchema = z.object({
+  body: z.object({
+    focus: z.string().min(1).max(255).optional(),
+    degreeBefore: z.string().min(1).max(255).optional(),
+    degreeAfter: z.string().min(1).max(255).optional(),
+    name: z.string().min(1).max(255).optional(),
+    surname: z.string().min(1).max(255).optional(),
+    password: z.string().min(5).max(255),
+  }),
+});
+
+export const deleteDoctorRequestSchema = z.object({
+  body: z.object({
+    password: z.string().min(5).max(255),
+  }),
+});
+
+export const createOpeningHoursRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      day: z.nativeEnum(Day),
+      from: hoursSchema,
+      to: hoursSchema,
+    }),
+  ),
+});
+
+export const updateOpeningHoursRequestSchema = z.object({
+  body: z.object({
+    ...idSchema,
+    day: z.nativeEnum(Day),
+    from: hoursSchema,
+    to: hoursSchema,
+  }),
+});
+
+export const readHoursExcPrivRequestSchema = z.object({
+  params: z.object({
+    history: z.boolean().optional(),
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const createOpeningHoursExcRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      date: z.date(),
+      from: hoursSchema.optional(),
+      to: hoursSchema.optional(),
+    }),
+  ),
+});
+
+export const updateOpeningHoursExcRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      ...idSchema,
+      date: z.date(),
+      from: hoursSchema.optional(),
+      to: hoursSchema.optional(),
+    }),
+  ),
+});
+
+export const readAppointmentsRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByAppointments).optional(),
+    date: z.date().optional(),
+    ...divideSchema,
+    service: z.string().min(1).max(255).optional(),
+    ...paginationSchema,
+  }),
+});
+
+export const updateAppointmentsRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      ...idSchema,
+      startTime: z.date().optional(),
+      endTime: z.date().optional(),
+      met: z.boolean().optional(),
+      notes: z.string().min(3).max(255).optional(),
+      serviceId: z.number().positive().optional(),
+    }),
+  ),
+});
+
+export const readServicesRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByServices).optional(),
+    ...paginationSchema,
+  }),
+});
+
+export const createServicesRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      serviceName: z.string().min(1).max(255),
+      duration: z.number().positive().max(1440),
+      description: z.string().min(1).max(255).optional(),
+    }),
+  ),
+});
+
+export const updateServicesRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      serviceId: z.number().positive(),
+      serviceName: z.string().min(1).max(255).optional(),
+      duration: z.number().positive().max(1440).optional(),
+      description: z.string().min(1).max(255).optional(),
+    }),
+  ),
+});
+
+export const readRatingsRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating),
+    ...paginationSchema,
+  }),
+});
+
+export const readHoursExcPubRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const readTimeslotsRequestSchema = z.object({
+  params: z.object({
+    date: z.date(),
+  }),
+});
+
+export const readServicesPubRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByServices),
+    ...paginationSchema,
+  }),
+});
+
+export const readRatingsPubRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating).optional(),
+    date: z.date().optional(),
+    ...divideSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const searchRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating).optional(),
+    name: z.string().min(1).max(255).optional(),
+    surname: z.string().min(1).max(255).optional(),
+    focus: z.string().min(1).max(255).optional(),
+    state: z.string().min(1).max(255).optional(),
+    city: z.string().min(1).max(255).optional(),
+    street: z.string().min(1).max(255).optional(),
+    zip: z.string().min(2).max(16).optional(),
+    ...divideSchema,
+    ...paginationSchema,
+  }),
+});
