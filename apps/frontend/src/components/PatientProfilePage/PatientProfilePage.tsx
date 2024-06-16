@@ -1,7 +1,7 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
-import PasswordChange from "./PassswordChange";
+import PasswordChange from "../PasswordChange/PassswordChange";
 
 const PatientProfilePage = () => (
   <Tabs defaultValue="account">
