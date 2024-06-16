@@ -9,16 +9,63 @@ import prisma from "../../../client";
  * @param id User id
  * @returns Result.ok if succeeded, Result.err
  */
-export const softRemove = async (id: number): GenericResult => {
+export const softRemove = async (id: number, doctorId: number): GenericResult => {
   try {
-    await prisma.user.update({
-      where: {
-        id,
-      },
-      data: {
-        deletedAt: new Date(),
-      },
-    });
+    await prisma.$transaction([
+      prisma.user.update({
+        where: {
+          id,
+        },
+        data: {
+          deletedAt: new Date(),
+        },
+      }),
+      prisma.login.delete({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.contact.deleteMany({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.address.deleteMany({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.likedDoctor.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.rating.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.doctorService.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.doctorStats.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.openingHours.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.openingHoursException.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+    ]);
 
     return Result.ok(true);
   } catch (err) {
@@ -26,13 +73,60 @@ export const softRemove = async (id: number): GenericResult => {
   }
 };
 
-export const remove = async (id: number): GenericResult => {
+export const remove = async (id: number, doctorId: number): GenericResult => {
   try {
-    await prisma.user.delete({
-      where: {
-        id,
-      },
-    });
+    await prisma.$transaction([
+      prisma.user.delete({
+        where: {
+          id,
+        },
+      }),
+      prisma.login.delete({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.contact.deleteMany({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.address.deleteMany({
+        where: {
+          userId: id,
+        },
+      }),
+      prisma.likedDoctor.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.rating.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.doctorService.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.doctorStats.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.openingHours.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+      prisma.openingHoursException.deleteMany({
+        where: {
+          doctorId,
+        },
+      }),
+    ]);
 
     return Result.ok(true);
   } catch (err) {
