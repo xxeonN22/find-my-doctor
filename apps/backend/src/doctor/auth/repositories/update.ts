@@ -1,7 +1,7 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { DoctorUpdate } from "./types/data";
-import { GenericResult } from "../../../types/generic";
+import { GenericResult } from "@/types/generic";
 
 /**
  * In single operation updates Doctor and User

@@ -1,5 +1,5 @@
 import { Login } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
+import { DbResult } from "@/types/generic";
 
 export type UserIdResult = DbResult<number>;
 

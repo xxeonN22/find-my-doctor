@@ -1,6 +1,6 @@
 import { Address } from "@prisma/client";
-import { DbResult, Sort } from "../../../../types/generic";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { DbResult, Sort } from "@/types/generic";
+import { PrismaPagination } from "@/utils/utils";
 
 export type AddressCreate = Omit<Address, "id">[];
 

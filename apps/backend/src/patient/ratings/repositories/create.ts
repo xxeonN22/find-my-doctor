@@ -1,8 +1,8 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { RatingCreate } from "./types/data";
-import { recalculateRating } from "../../../doctor/stats/repositories/utils";
-import { GenericResult } from "../../../types/generic";
+import { recalculateRating } from "@/doctor/stats/repositories/utils";
+import { GenericResult } from "@/types/generic";
 
 export const create = async (data: RatingCreate, patientId: number): GenericResult => {
   try {

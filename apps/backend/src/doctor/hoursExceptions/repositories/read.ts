@@ -1,8 +1,8 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 
 import { HoursExcFilter, HoursExcParams, HoursExcResultMany } from "./types/data";
-import { CountResult } from "../../../types/generic";
+import { CountResult } from "@/types/generic";
 
 export const readMany = async (
   filter: HoursExcFilter,

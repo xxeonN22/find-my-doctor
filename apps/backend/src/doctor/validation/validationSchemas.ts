@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "../../types/zod";
-import { Day, SortByRating } from "../../types/enum";
-import { hoursSchema } from "../types/zod";
-import { SortByAppointments, SortByServices } from "../types/enum";
+import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/types/zod";
+import { Day, SortByRating } from "@/types/enum";
+import { hoursSchema } from "@/doctor/types/zod";
+import { SortByAppointments, SortByServices } from "@/doctor/types/enum";
 
 export const deleteRequestSchema = idArrSchema;
 

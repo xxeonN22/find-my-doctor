@@ -1,7 +1,7 @@
 import { Patient, Rating } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
-import { SortByRating } from "../../../types/data";
-import { PrismaPagination } from "../../../../utils/utils";
+import { DbResult } from "@/types/generic";
+import { SortByRating } from "@/doctor/types/data";
+import { PrismaPagination } from "@/utils/utils";
 
 export type RatingResult = Rating & {
   patient: Patient;

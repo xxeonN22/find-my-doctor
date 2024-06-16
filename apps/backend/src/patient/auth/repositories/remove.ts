@@ -1,6 +1,6 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-import { GenericResult } from "../../../types/generic";
+import prisma from "@/client";
+import { GenericResult } from "@/types/generic";
 
 /**
  * Does not actually remove the patient from the database

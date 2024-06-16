@@ -1,6 +1,6 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-import { IdArrayResult } from "../../../types/generic";
+import prisma from "@/client";
+import { IdArrayResult } from "@/types/generic";
 import { AppointmentCreate } from "./types/data";
 
 export const createMany = async (data: AppointmentCreate, patientId: number): IdArrayResult => {

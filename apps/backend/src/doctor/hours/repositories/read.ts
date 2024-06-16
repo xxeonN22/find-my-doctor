@@ -1,6 +1,5 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-
+import prisma from "@/client";
 import { HoursResultMany } from "./types/data";
 
 export const readMany = async (doctorId: number): HoursResultMany => {

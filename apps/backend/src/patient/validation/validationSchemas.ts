@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "../../types/zod";
-import { SortByRating } from "../../types/enum";
+import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "@/types/zod";
+import { SortByRating } from "@/types/enum";
 
 export const deleteRequestSchema = idArrSchema;
 

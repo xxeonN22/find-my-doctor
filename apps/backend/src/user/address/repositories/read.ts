@@ -1,8 +1,7 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-
+import prisma from "@/client";
 import { AddressFilter, AddressReadParams, AddressManyResult } from "./types/data";
-import { CountResult } from "../../../types/generic";
+import { CountResult } from "@/types/generic";
 
 export const readMany = async (params: AddressReadParams, filter: AddressFilter, userId: number): AddressManyResult => {
   try {

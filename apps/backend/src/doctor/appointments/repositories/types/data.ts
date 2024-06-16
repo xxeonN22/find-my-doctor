@@ -1,7 +1,7 @@
 import { Appointment } from "@prisma/client";
-import { DbResult, PatientName } from "../../../../types/generic";
-import { SortByPatient } from "../../../types/data";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { DbResult, PatientName } from "@/types/generic";
+import { SortByPatient } from "@/doctor/types/data";
+import { PrismaPagination } from "@/utils/utils";
 
 export type AppointmentService = {
   service: {
@@ -23,15 +23,22 @@ export type FilterByIds = {
   };
 };
 
-export type AppointmentFilter = {
-  startTime?: {
-    gte?: Date;
-    lt?: Date;
-  };
-  deletedAt: null;
-} & FilterByIds;
+export type StartTimeFilter =
+  | {
+      startTime?: {
+        gt?: Date;
+        lt?: Date;
+      };
+    }
+  | undefined;
 
-export type TimeSlotFilter = {
+export type AppointmentFilter = {
+  serviceName?: string;
+  deletedAt: null;
+} & FilterByIds &
+  StartTimeFilter;
+
+export type TimeslotFilter = {
   doctorId: number;
   startTime?: {
     gte?: Date;
@@ -40,7 +47,7 @@ export type TimeSlotFilter = {
   deletedAt: null;
 };
 
-export type Filter = AppointmentFilter | TimeSlotFilter;
+export type Filter = AppointmentFilter | TimeslotFilter;
 
 export type AppointmentReadParams = {
   sort: SortByPatient;

@@ -1,6 +1,6 @@
 import { DoctorService } from "@prisma/client";
-import { DbResult, Sort } from "../../../../types/generic";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { DbResult, Sort } from "@/types/generic";
+import { PrismaPagination } from "@/utils/utils";
 
 export type ServiceCreate = {
   serviceName: string;

@@ -1,11 +1,12 @@
 import type { Request, Response } from "express";
 import type { ZodSchema, ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
-
-import { ReadPaginated } from "../types/generic";
+import { ReadPaginated } from "@/types/generic";
 
 export class NotFoundError extends Error {}
 export class InternalError extends Error {}
+export class CredentialsError extends Error {}
+export class BadRequestError extends Error {}
 
 export const handleRepositoryErrors = (e: Error, res: Response): void => {
   if (e instanceof NotFoundError) {
@@ -15,6 +16,16 @@ export const handleRepositoryErrors = (e: Error, res: Response): void => {
     };
 
     res.status(404).send(response);
+  } else if (e instanceof BadRequestError) {
+    res.status(400).send({
+      name: e.name || "BadRequestError",
+      message: e.message || "Unexpected values in request.",
+    });
+  } else if (e instanceof CredentialsError) {
+    res.status(401).send({
+      name: e.name || "CredentialsError",
+      message: e.message || "Did not receive sessionId.",
+    });
   } else if (e instanceof InternalError) {
     res.status(500).send({
       name: e.name || "InternalError",

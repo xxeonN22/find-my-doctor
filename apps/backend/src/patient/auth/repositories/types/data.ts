@@ -1,5 +1,5 @@
 import { Login, Patient, User, UserType } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
+import { DbResult } from "@/types/generic";
 
 export type PatientCreateGuest = {
   user: {

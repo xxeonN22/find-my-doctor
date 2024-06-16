@@ -1,7 +1,7 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { AppointmentReadManyResult, Filter, AppointmentReadResult, AppointmentReadParams } from "./types/data";
-import { CountResult } from "../../../types/generic";
+import { CountResult } from "@/types/generic";
 
 export const readMany = async (filter: Filter, params: AppointmentReadParams): AppointmentReadManyResult => {
   try {

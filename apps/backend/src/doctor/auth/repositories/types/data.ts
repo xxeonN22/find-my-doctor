@@ -1,5 +1,5 @@
 import { Doctor, Login, User, UserType } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
+import { DbResult } from "@/types/generic";
 
 export type DoctorResult = DbResult<
   Doctor & {
@@ -43,3 +43,9 @@ export type DoctorCreate = {
   };
 };
 export type DoctorCreateResult = DbResult<Omit<Doctor, "id">>;
+
+export type ReadDoctorResult = DbResult<
+  User & {
+    doctor: Doctor | null;
+  }
+>;

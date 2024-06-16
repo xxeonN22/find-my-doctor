@@ -1,5 +1,5 @@
 import { DoctorStats } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
+import { DbResult } from "@/types/generic";
 
 export type StatsResult = DbResult<DoctorStats>;
 

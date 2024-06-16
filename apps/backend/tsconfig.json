@@ -4,7 +4,14 @@
   "compilerOptions": {
     "target": "es2022",
     "lib": ["ES2022"],
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "rootDir": ".",
+    "typeRoots": ["./node_modules/@types", ".src/types"],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   },
   "include": ["src", "tsup.config.ts", ".eslintrc.js", "seed/data.ts", "seed/seed.ts", "seed/types.ts"]
 }
