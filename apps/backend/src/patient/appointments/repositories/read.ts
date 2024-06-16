@@ -7,6 +7,7 @@ import {
   AppointmentReadResult,
   AppointmentReadParams,
 } from "./types/data";
+import { CountResult } from "../../../types/generic";
 
 export const readMany = async (filter: AppointmentFilter, params: AppointmentReadParams): AppointmentReadManyResult => {
   try {
@@ -45,6 +46,18 @@ export const read = async (id: number): AppointmentReadResult => {
           },
           service: true,
         },
+      }),
+    );
+  } catch (err) {
+    return Result.err(err as Error);
+  }
+};
+
+export const count = async (filter: AppointmentFilter): CountResult => {
+  try {
+    return Result.ok(
+      await prisma.appointment.count({
+        where: filter,
       }),
     );
   } catch (err) {

@@ -94,4 +94,4 @@ export type PatientName = {
   };
 };
 
-export type PagesResult = DbResult<number>;
+export type CountResult = DbResult<number>;
