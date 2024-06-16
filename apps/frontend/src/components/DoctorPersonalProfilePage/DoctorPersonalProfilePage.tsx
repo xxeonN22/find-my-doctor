@@ -1,7 +1,9 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
-import PasswordChange from "../PasswordChange/PassswordChange";
+import PasswordChange from "@/components/PasswordChange/PassswordChange";
+import OfficeHours from "./OfficeHours";
+import Examinations from "./Examinations";
 
 const DoctorPersonalProfilePage = () => (
   <Tabs defaultValue="account">
@@ -17,8 +19,12 @@ const DoctorPersonalProfilePage = () => (
     <TabsContent value="password">
       <PasswordChange />
     </TabsContent>
-    <TabsContent value="officeHours" />
-    <TabsContent value="examinations" />
+    <TabsContent value="officeHours">
+      <OfficeHours />
+    </TabsContent>
+    <TabsContent value="examinations">
+      <Examinations />
+    </TabsContent>
   </Tabs>
 );
 
