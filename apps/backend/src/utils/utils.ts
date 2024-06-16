@@ -2,6 +2,8 @@ import type { Request, Response } from "express";
 import type { ZodSchema, ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 
+import { ReadPaginated } from "../types/generic";
+
 export class NotFoundError extends Error {}
 export class InternalError extends Error {}
 
@@ -45,3 +47,13 @@ export const parseRequest = async <Output, Def extends ZodTypeDef = ZodTypeDef, 
 
   return parsedRequest.data;
 };
+
+export type PrismaPagination = {
+  skip: number;
+  take: number;
+};
+
+export const calculatePagination = (pagination: ReadPaginated): PrismaPagination => ({
+  skip: (pagination.page - 1) * pagination.limit,
+  take: pagination.limit,
+});
