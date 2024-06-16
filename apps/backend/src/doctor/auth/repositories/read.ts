@@ -1,7 +1,7 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 
-import { DoctorResult } from "./types/data";
+import { DoctorResult, ReadDoctorResult } from "./types/data";
 
 export const read = async (doctorId: number): DoctorResult => {
   try {
@@ -16,6 +16,23 @@ export const read = async (doctorId: number): DoctorResult => {
               login: true,
             },
           },
+        },
+      }),
+    );
+  } catch (err) {
+    return Result.err(err as Error);
+  }
+};
+
+export const readDoctor = async (userId: number): ReadDoctorResult => {
+  try {
+    return Result.ok(
+      await prisma.user.findFirstOrThrow({
+        where: {
+          id: userId,
+        },
+        include: {
+          doctor: true,
         },
       }),
     );
