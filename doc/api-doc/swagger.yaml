@@ -16,8 +16,6 @@ servers:
 paths:
   /{user}/login:
     $ref: 'general.yaml#/paths/login'
-  /{user}/register:
-    $ref: 'general.yaml#/paths/register'
 
   /{user}/contacts:
     $ref: 'general.yaml#/paths/contacts'
@@ -25,6 +23,8 @@ paths:
     $ref: 'general.yaml#/paths/addresses'
 
   ##### PATIENT
+  /patient/register:
+    $ref: 'patient.yaml#/paths/register'
   /patient:
     $ref: 'patient.yaml#/paths/patient'
   /patient/appointments:
@@ -37,6 +37,8 @@ paths:
     $ref: 'patient.yaml#/paths/ratings_id'
 
   ##### DOCTOR PERSONAL PAGE
+  /doctor/register:
+    $ref: 'doctor.yaml#/paths/register'
   /doctor:
     $ref: 'doctor.yaml#/paths/auth'
   /doctor/hours:
@@ -68,8 +70,8 @@ paths:
   /doctor/{id}/ratings:
     $ref: 'doctor.yaml#/paths/ratings'
 
-  /search:
-    $ref: 'general.yaml#/paths/search'
+  /doctor/search:
+    $ref: 'doctor.yaml#/paths/search'
 
   /data/enum/{name}/{locale}:
     $ref: 'general.yaml#/paths/data~1enum'

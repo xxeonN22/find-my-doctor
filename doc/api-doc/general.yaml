@@ -118,8 +118,9 @@ components:
 
     Register:
       allOf:
-        - $ref: '#/components/schemas/PersonalDetails'
+        - $ref: '#/components/schemas/PersonalDetailsRequired'
         - $ref: '#/components/schemas/Password'
+        - $ref: '#/components/schemas/UsernameRequired'
 
     Password:
       type: object
@@ -184,12 +185,10 @@ components:
     PersonalDetails:
       allOf:
         - $ref: '#/components/schemas/FullName'
-        - $ref: '#/components/schemas/Username'
 
     PersonalDetailsRequired:
       allOf:
         - $ref: '#/components/schemas/FullNameRequired'
-        - $ref: '#/components/schemas/UsernameRequired'
 
     ContactKind:
       type: object
@@ -249,7 +248,7 @@ components:
         zip:
           type: string
         isMain:
-          type: string
+          type: boolean
         info:
           type: string
 
@@ -382,9 +381,10 @@ components:
     DateRequired:
       in: query
       name: date
-      description: Either returns only elements on this date or can be paired with `before` or `after`
+      description: Returns only elements that have startTime on this date
       schema:
         type: string
+        format: date
       required: true
 
     DivideByDate:
@@ -434,26 +434,6 @@ paths:
           description: Bad request
         "401":
           description: Wrong password
-  register:
-    post:
-      summary: Register user, for example to register doctor /doctor/register
-      tags:
-      - auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Register'
-              # ? MAYBE ADD MORE TYPES? DEPENDS ON FE
-      responses:
-        "201":
-          description: User successfuly registered and session Id was created
-        "400":
-          description: Bad request
-        "409":
-          description: Email or phone number already registered for different user
-
   contacts:
     get:
       summary: Fetches contacts of logged in `user`
@@ -526,7 +506,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/Contact'
+                $ref: '#/components/schemas/IdContact'
       responses:
         "200":
           description: Contacts successfuly updated, returns updated contacts
@@ -583,7 +563,7 @@ paths:
       parameters:
         - in: query
           name: main
-          description: Only fetch main address
+          description: Only fetch main address or fetch every address except the main
           schema:
             type: boolean
         - $ref: '#/components/parameters/SortOrder'
@@ -650,7 +630,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/Address'
+                $ref: '#/components/schemas/IdAddress'
       responses:
         "200":
           description: Addresses successfuly updated, returns updated addresses
@@ -692,60 +672,6 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Addresses with some of the Ids not found, the rest were deleted
-
-  search:
-    get:
-      summary: Fetches doctors with optional filters and ordering
-      tags:
-        - doctor
-        - search
-      parameters:
-        - $ref: '#/components/parameters/SortOrder'
-        - $ref: '#/components/parameters/SortByDoctor'
-        - in: query
-          name: name
-          description: Name of the doctor
-          schema:
-            type: string
-        - in: query
-          name: surname
-          description: Surname of the doctor
-          schema:
-            type: string
-        - in: query
-          name: service
-          description: Service of the doctor
-          schema:
-            type: string
-        - in: query
-          name: state
-          description: State in doctor's address info
-          schema:
-            type: string
-        - in: query
-          name: city
-          description: City in doctor's address info
-          schema:
-            type: string
-        - in: query
-          name: street
-          description: Street name in doctor's address info
-          schema:
-            type: string
-        - in: query
-          name: zip
-          description: Zip code in doctor's address info
-          schema:
-            type: string
-      responses:
-        "200":
-          description: Returns requested doctors with their main address
-          content:
-            application/json:
-              schema:
-                $ref: 'doctor.yaml#/components/schemas/DoctorPublic'
-        "400":
-          description: Bad request
 
   data/enum:
     get:

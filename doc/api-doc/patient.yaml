@@ -34,6 +34,11 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
 
+    PatientUpdateRequest:
+      allOf:
+      - $ref: 'general.yaml#/components/schemas/Password'
+      - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+
 
     AppointmentCreate:
       allOf:
@@ -57,7 +62,7 @@ components:
         - $ref: '#/components/schemas/IdDoctorId'
         - $ref: 'general.yaml#/components/schemas/AppointmentResponse'
         - $ref: '#/components/schemas/DoctorName'
-        - $ref: 'doctor.yaml#/components/schemas/DoctorServicePubRequired'
+        - $ref: 'doctor.yaml#/components/schemas/DoctorServiceResponse'
 
 
     RatingCreate:
@@ -78,6 +83,25 @@ components:
         - $ref: 'general.yaml#/components/schemas/DatesBase'
 
 paths:
+  register:
+    post:
+      summary: Register new patient
+      tags:
+      - patient
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'general.yaml#/components/schemas/Register'
+      responses:
+        "201":
+          description: Doctor successfuly registered and session Id was created
+        "400":
+          description: Bad request
+        "409":
+          description: Username already registered for different user
   patient:
     get:
       summary: Get personal details of currently logged in patient
@@ -103,7 +127,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/PersonalDetails'
+              $ref: '#/components/schemas/PatientUpdateRequest'
       responses:
         "200":
           description: Data were successfuly updated, returns updated data
@@ -418,8 +442,8 @@ paths:
           schema:
             type: string
         - in: query
-          name: service
-          description: Service of the doctor
+          name: focus
+          description: Focus of the doctor
           schema:
             type: string
         # ? Possible FEATURE

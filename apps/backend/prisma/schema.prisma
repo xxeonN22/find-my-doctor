@@ -18,7 +18,7 @@ model User {
     userType UserType
     name     String
     surname  String
-    isGuest  Boolean
+    isGuest  Boolean @default(false)
 
     contact Contact[]
     address Address[]
@@ -64,7 +64,7 @@ model Address {
     city   String
     street String
     zip    String
-    isMain Boolean
+    isMain Boolean @default(false)
     info   String?
 
     userId Int
@@ -165,8 +165,8 @@ model OpeningHours {
     id Int @id @default(autoincrement())
 
     day  Day
-    from DateTime
-    to   DateTime
+    from String
+    to   String
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
@@ -176,8 +176,8 @@ model OpeningHoursException {
     id Int @id @default(autoincrement())
 
     date DateTime
-    from DateTime?
-    to   DateTime?
+    from String?
+    to   String?
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])

@@ -45,16 +45,15 @@ components:
           type: object
           required:
             - degreeBefore
-            - degreeAfter
 
 
     TimeSlot:
       type: object
       properties:
-        from:
+        startTime:
           type: string
           format: date-time
-        to:
+        endTime:
           type: string
           format: date-time
     
@@ -63,14 +62,34 @@ components:
         - $ref: '#/components/schemas/TimeSlot'
         - type: object
           required:
-            - from
-            - to
+            - startTime
+            - endTime
 
+
+    Hours:
+      type: object
+      properties:
+        from:
+          type: string
+          format: '^\d{2}:\d{2}$'
+          example: '06:00'
+        to:
+          type: string
+          format: '^\d{2}:\d{2}$'
+          example: '13:00'
+    
+    HoursRequired:
+      allOf:
+      - $ref: '#/components/schemas/Hours'
+      - type: object
+        required:
+        - from
+        - to
 
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursPriv:
       allOf:
@@ -79,18 +98,19 @@ components:
 
     OpeningHoursException:
       allOf:
-        - $ref: '#/components/schemas/TimeSlot'
+        - $ref: '#/components/schemas/Hours'
         - type: object
           properties:
             date:
-              type: number
+              type: string
+              format: date
           required:
             - date
   
     OpeningHoursExceptionRequired:
       allOf:
         - $ref: '#/components/schemas/OpeningHoursException'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursExceptionPriv:
       allOf:
@@ -148,7 +168,7 @@ components:
           required:
             - rating
 
-    DoctorServicePub:
+    DoctorService:
       type: object
       properties:
         serviceName:
@@ -158,34 +178,33 @@ components:
         description:
           type: string
 
-    DoctorServicePubRequired:
+    DoctorServiceRequired:
       allOf:
-        - $ref: '#/components/schemas/DoctorServicePub'
-        - $ref: 'general.yaml#/components/schemas/DatesAll'
-        - type: object
-          required:
-            - name
-            - duration
+      - $ref: '#/components/schemas/DoctorService'
+      - type: object
+        required:
+        - serviceName
+        - duration
 
-    DoctorServicePriv:
+    DoctorServiceUpdate:
       allOf:
-        - type: object
-          properties:
-            serviceId:
-              type: string
-          required:
-            - serviceId
-        - $ref: '#/components/schemas/DoctorServicePub'
-
-    DoctorServicePrivRequired:
+      - type: object
+        properties:
+          serviceId:
+            type: string
+        required:
+        - serviceId
+      - $ref: '#/components/schemas/DoctorService'
+    
+    DoctorServiceResponse:
       allOf:
-        - type: object
-          properties:
-            serviceId:
-              type: string
-          required:
-            - serviceId
-        - $ref: '#/components/schemas/DoctorServicePubRequired'
+      - type: object
+        properties:
+          serviceId:
+            type: string
+        required:
+        - serviceId
+      - $ref: '#/components/schemas/DoctorServiceRequired'
 
 
     DoctorAppointmentUpdate:
@@ -201,7 +220,7 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/DoctorServicePrivRequired'
+        - $ref: '#/components/schemas/DoctorServiceResponse'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
         - $ref: 'general.yaml#/components/schemas/DatesAll'
 
@@ -213,8 +232,40 @@ components:
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
 
+  parameters:
+    SortByService:
+      in: query
+      name: sort
+      description: Sort by selected field, default is createdAt descending
+      schema:
+        type: string
+        enum:
+        - serviceName
+        - createdAt
+        - duration
+
 
 paths:
+  register:
+    post:
+      summary: Register new Doctor
+      tags:
+      - doctor-private
+      - doctor
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorRequired'
+      responses:
+        "201":
+          description: Doctor successfuly registered and session Id was created
+        "400":
+          description: Bad request
+        "409":
+          description: Username already registered for different user
   auth:
     get:
       summary: Fetches personal details of logged in doctor
@@ -242,7 +293,9 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Doctor'
+              allOf:
+              - $ref: '#/components/schemas/Doctor'
+              - $ref: 'general.yaml#/components/schemas/Password'
       responses:
         "200":
           description: Successfuly updated personal details, returns updated personal details
@@ -300,6 +353,8 @@ paths:
         - doctor-private
       requestBody:
         required: true
+        example:
+
         content:
           application/json:
             schema:
@@ -483,6 +538,11 @@ paths:
       - $ref: 'general.yaml#/components/parameters/DivideByDate'
       - $ref: 'general.yaml#/components/parameters/Page'
       - $ref: 'general.yaml#/components/parameters/Limit'
+      - in: query
+        name: service
+        description: Fetch only appointments that have this service id
+        schema:
+          type: number
       responses:
         "200":
           description: Returns requested appointments
@@ -558,6 +618,7 @@ paths:
         - doctor-private
       parameters:
         - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/SortByService'
         - $ref: 'general.yaml#/components/parameters/Page'
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
@@ -571,7 +632,7 @@ paths:
                   services:
                     type: array
                     items:
-                      $ref: '#/components/schemas/DoctorServicePrivRequired'
+                      $ref: '#/components/schemas/DoctorServiceResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -593,7 +654,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/DoctorServicePub'
+                $ref: '#/components/schemas/DoctorServiceRequired'
       responses:
         "200":
           description: Returns created services
@@ -602,7 +663,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorServicePrivRequired'
+                  $ref: '#/components/schemas/DoctorServiceResponse'
         "400":
           description: Bad request
         "401":
@@ -619,7 +680,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/DoctorServicePriv'
+                $ref: '#/components/schemas/DoctorServiceUpdate'
       responses:
         "200":
           description: Returns updated services
@@ -628,7 +689,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/DoctorServicePrivRequired'
+                  $ref: '#/components/schemas/DoctorServiceResponse'
         "400":
           description: Bad request
         "401":
@@ -675,14 +736,14 @@ paths:
               schema:
                 type: object
                 properties:
-                  services:
+                  ratings:
                     type: array
                     items:
                       $ref: '#/components/schemas/RatingResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
-                  - services
+                  - ratings
                   - pagination
         "400":
           description: Bad request
@@ -781,18 +842,31 @@ paths:
   services:
     get:
       summary: Fetches available services of doctor with id `id`
+      parameters:
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: '#/components/parameters/SortByService'
+      - $ref: 'general.yaml#/components/parameters/Page'
+      - $ref: 'general.yaml#/components/parameters/Limit'
       tags:
-       - doctor
-       - doctor-public
+      - doctor
+      - doctor-public
       responses:
         "200":
           description: Returns requested services
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/DoctorServicePubRequired'
+                type: object
+                properties:
+                  services:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DoctorServiceResponse'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - services
+                  - pagination
         "400":
           description: Bad request
         "404":
@@ -870,10 +944,73 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/RatingResponse'
+                type: object
+                properties:
+                  ratings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RatingResponse'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - ratings
+                  - pagination
         "400":
           description: Bad request
         "404":
           description: Doctor with id `id` does not exist
+
+
+  search:
+    get:
+      summary: Fetches doctors with optional filters and ordering
+      tags:
+      - doctor
+      - search
+      parameters:
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByDoctor'
+        - in: query
+          name: name
+          description: Name of the doctor
+          schema:
+            type: string
+        - in: query
+          name: surname
+          description: Surname of the doctor
+          schema:
+            type: string
+        - in: query
+          name: focus
+          description: Focus of the doctor
+          schema:
+            type: string
+        - in: query
+          name: state
+          description: State in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: city
+          description: City in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: street
+          description: Street name in doctor's address info
+          schema:
+            type: string
+        - in: query
+          name: zip
+          description: Zip code in doctor's address info
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Returns requested doctors with their main address
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorPublic'
+        "400":
+          description: Bad request

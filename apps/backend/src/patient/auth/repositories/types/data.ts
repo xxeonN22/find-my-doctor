@@ -1,0 +1,43 @@
+import { Login, Patient, User, UserType } from "@prisma/client";
+import { DbResult } from "../../../../types/generic";
+
+export type PatientCreateGuest = {
+  user: {
+    name: string;
+    surname: string;
+    userType: UserType;
+    isGuest: true;
+  };
+};
+
+type PatientResult = Patient & {
+  user: User & {
+    login: Login | null;
+  };
+};
+
+export type PatientReadResult = DbResult<PatientResult>;
+
+export type PatientUpdate = {
+  user: {
+    name?: string;
+    surname?: string;
+  };
+};
+
+export type PatientCreateResult = DbResult<Patient>;
+
+export type PatientCreate = {
+  user: {
+    userType: UserType;
+    name: string;
+    surname: string;
+    login: {
+      create: {
+        username: string;
+        salt: string;
+        password: string;
+      };
+    };
+  };
+};
