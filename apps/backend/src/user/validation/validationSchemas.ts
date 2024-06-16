@@ -1,0 +1,83 @@
+import { z } from "zod";
+import { idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "../../types/zod";
+import { ContactKind } from "../../types/enum";
+
+export const deleteRequestSchema = idArrSchema;
+
+export const readAddressRequestSchemas = z.object({
+  params: z.object({
+    main: z.boolean().optional(),
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const createAddressRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      state: z.string().min(1).max(255),
+      city: z.string().min(1).max(255),
+      street: z.string().min(1).max(255),
+      zip: z.string().min(4).max(16),
+      isMain: z.boolean(),
+      info: z.string().min(3).max(255).optional(),
+    }),
+  ),
+});
+
+export const updateAddressRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      ...idSchema,
+      state: z.string().min(1).max(255).optional(),
+      city: z.string().min(1).max(255).optional(),
+      street: z.string().min(1).max(255).optional(),
+      zip: z.string().min(4).max(16).optional(),
+      isMain: z.boolean().optional(),
+      info: z.string().min(3).max(255).optional(),
+    }),
+  ),
+});
+
+export const readContactRequestSchema = z.object({
+  params: z.object({
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const createContactRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      kind: z.nativeEnum(ContactKind),
+      contact: z.string().min(3).max(128),
+      description: z.string().min(3).max(255).optional(),
+    }),
+  ),
+});
+
+export const updateContactRequestSchema = z.object({
+  body: z.array(
+    z.object({
+      ...idSchema,
+      kind: z.nativeEnum(ContactKind).optional(),
+      contact: z.string().min(3).max(128),
+      description: z.string().min(3).max(255).optional(),
+    }),
+  ),
+});
+
+export const loginRequestSchema = z.object({
+  body: z.object({
+    password: z.string().min(5).max(255),
+    username: z.string().min(3).max(255),
+  }),
+});
+
+export const updateLoginRequestSchema = z.object({
+  body: z.object({
+    password: z.string().min(5).max(255),
+    newPassword: z.string().min(5).max(255).optional(),
+    newUsername: z.string().min(3).max(255).optional(),
+  }),
+});
