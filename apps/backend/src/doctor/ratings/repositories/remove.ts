@@ -1,15 +1,19 @@
 import { Result } from "@badrap/result";
 import { GenericDeleteRequest, GenericResult } from "../../../types/generic";
 import prisma from "../../../client";
+import { recalculateRating } from "../../stats/repositories/utils";
 
-export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
+export const removeMany = async (data: GenericDeleteRequest, doctorId: number): GenericResult => {
   try {
-    await prisma.rating.deleteMany({
-      where: {
-        id: {
-          in: data.ids,
+    await prisma.$transaction(async (tx) => {
+      tx.rating.deleteMany({
+        where: {
+          id: {
+            in: data.ids,
+          },
         },
-      },
+      });
+      await recalculateRating(doctorId);
     });
 
     return Result.ok(true);
@@ -18,12 +22,15 @@ export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
   }
 };
 
-export const remove = async (id: number): GenericResult => {
+export const remove = async (id: number, doctorId: number): GenericResult => {
   try {
-    await prisma.rating.delete({
-      where: {
-        id,
-      },
+    await prisma.$transaction(async (tx) => {
+      tx.rating.delete({
+        where: {
+          id,
+        },
+      });
+      await recalculateRating(doctorId);
     });
 
     return Result.ok(true);
