@@ -3,6 +3,9 @@ import prisma from "@/client";
 
 import { DoctorResult, ReadDoctorResult } from "./types/data";
 
+/**
+ * Fetches Doctor with doctorId and includes User and Login inside the body
+ */
 export const read = async (doctorId: number): DoctorResult => {
   try {
     return Result.ok(
@@ -24,6 +27,9 @@ export const read = async (doctorId: number): DoctorResult => {
   }
 };
 
+/**
+ * Fetches User with userId and includes Doctor inside the body
+ */
 export const readDoctor = async (userId: number): ReadDoctorResult => {
   try {
     return Result.ok(

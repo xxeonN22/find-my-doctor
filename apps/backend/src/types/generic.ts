@@ -24,7 +24,7 @@ export type FullName = {
 };
 
 export type GenericDeleteRequest = {
-  ids: [number];
+  ids: number[];
 };
 
 export type GenericResult = DbResult<boolean>;

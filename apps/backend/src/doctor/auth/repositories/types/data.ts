@@ -10,15 +10,19 @@ export type DoctorResult = DbResult<
 >;
 
 export type DoctorUpdate = {
-  doctor: {
-    degreeBefore?: string;
-    degreeAfter?: string;
-    focus?: string;
-  };
-  user: {
-    name?: string;
-    surname?: string;
-  };
+  doctor:
+    | {
+        degreeBefore?: string;
+        degreeAfter?: string;
+        focus?: string;
+      }
+    | undefined;
+  user:
+    | {
+        name?: string;
+        surname?: string;
+      }
+    | undefined;
 };
 
 export type DoctorUpdateResult = DbResult<{

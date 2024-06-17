@@ -51,6 +51,10 @@ export const deleteDoctorRequestSchema = z.object({
   }),
 });
 
+export const paramIdRequestSchema = z.object({
+  params: z.object(idSchema),
+});
+
 export const createOpeningHoursRequestSchema = z.object({
   body: z.array(
     z.object({
@@ -62,12 +66,14 @@ export const createOpeningHoursRequestSchema = z.object({
 });
 
 export const updateOpeningHoursRequestSchema = z.object({
-  body: z.object({
-    ...idSchema,
-    day: z.nativeEnum(Day),
-    from: hoursSchema,
-    to: hoursSchema,
-  }),
+  body: z.array(
+    z.object({
+      ...idSchema,
+      day: z.nativeEnum(Day),
+      from: hoursSchema,
+      to: hoursSchema,
+    }),
+  ),
 });
 
 export const readHoursExcPrivRequestSchema = z.object({

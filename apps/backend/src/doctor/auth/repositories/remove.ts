@@ -7,6 +7,7 @@ import prisma from "@/client";
  * Updates the deletedAt field of User that the Doctor belongs to
  *
  * @param id User id
+ * @param doctorId Doctor id
  * @returns Result.ok if succeeded, Result.err
  */
 export const softRemove = async (id: number, doctorId: number): GenericResult => {

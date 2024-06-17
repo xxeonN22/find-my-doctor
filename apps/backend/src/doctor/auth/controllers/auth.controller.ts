@@ -1,28 +1,46 @@
 import { Request, Response } from "express";
 import { UserType } from "@prisma/client";
 import { doctorAuthRepository } from "../repositories";
-import { handleRepositoryErrors, hashPassword, parseRequest } from "@/utils/utils";
-import { registerDoctorRequestSchema } from "@/doctor/validation/validationSchemas";
-import { DoctorCreate } from "../repositories/types/data";
+import { CredentialsError, checkPassword, handleRepositoryErrors, hashPassword, parseRequest } from "@/utils/utils";
+import {
+  deleteDoctorRequestSchema,
+  paramIdRequestSchema,
+  registerDoctorRequestSchema,
+  updateDoctorRequestSchema,
+} from "@/doctor/validation/validationSchemas";
+import { DoctorCreate, DoctorUpdate } from "../repositories/types/data";
+import { userLoginRepository } from "@/user/login/repositories";
 
 /**
  * Looks for userId in session, it should be there if the doctor successfuly logged in
- * Based on the userId finds doctor and returns his id
+ * Based on the userId fetches User and Login, if password is supplied also checks if it's the correct one
  *
  * @param req request session
- * @returns undefined if doctor was not found, else doctorId
+ * @param password password to check
+ * @returns undefined if user was not found, else userId
  */
-const authenticateDoctor = async (req: Request): Promise<number | undefined> => {
+const authenticateDoctor = async (req: Request, password: string | undefined): Promise<number | undefined> => {
   if (!req.session.userId) {
     return undefined;
   }
 
-  const doctor = await doctorAuthRepository.read(req.session.userId);
-  if (doctor.isErr) {
+  const user = await userLoginRepository.readUserLogin(req.session.userId);
+  if (user.isErr || !user.value.login) {
     return undefined;
   }
 
-  return doctor.value.id;
+  if (password) {
+    const dbPassword = {
+      salt: user.value.login.salt,
+      password: user.value.login.password,
+    };
+
+    if (!(await checkPassword(dbPassword, password))) {
+      return undefined;
+    }
+  }
+
+  return user.value.id;
 };
 
 const registerDoctor = async (req: Request, res: Response) => {
@@ -31,21 +49,19 @@ const registerDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  const hashedPassword = await hashPassword(request.body.password);
+  const hashedPassword = await hashPassword(request.body.login.password);
 
   const data: DoctorCreate = {
     doctor: {
-      focus: request.body.focus,
-      degreeBefore: request.body.degreeBefore,
-      degreeAfter: request.body.degreeAfter ?? null,
+      ...request.body.doctor,
+      degreeAfter: request.body.doctor.degreeAfter ?? null,
     },
     user: {
-      name: request.body.name,
-      surname: request.body.surname,
+      ...request.body.user,
       userType: UserType.DOCTOR,
       login: {
         create: {
-          username: request.body.username,
+          username: request.body.login.username,
           ...hashedPassword,
         },
       },
@@ -63,180 +79,101 @@ const registerDoctor = async (req: Request, res: Response) => {
   res.status(201).send();
 };
 
-// const buildStartTimeOrder = (order: SortOrder) => {
-//     return {
-//         sort: {
-//             orderBy: {
-//                 startTime: order
-//             }
-//         }
-//     }
-// }
+const readDoctor = async (req: Request, res: Response) => {
+  const userId = await authenticateDoctor(req, undefined);
+  if (!userId) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
-// const readAllAppointment = async (req: Request, res: Response) => {
-//   const request = await parseRequest(readAppointmentsRequestSchema, req, res);
-//   if (request === null) {
-//     return;
-//   }
+  const doctor = await doctorAuthRepository.readDoctor(userId);
+  if (doctor.isErr) {
+    handleRepositoryErrors(doctor.error, res);
+    return;
+  }
 
-//   if (!await doctorAuthController.authenticateDoctor(req)) {
-//     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
-//     return
-//   }
+  res.status(201).send(doctor);
+};
 
-//   let pagination = buildPagination(request.query);
+const updateDoctor = async (req: Request, res: Response) => {
+  const request = await parseRequest(updateDoctorRequestSchema, req, res);
+  if (request == null) {
+    return;
+  }
 
-//   const params = {
-//     sort: buildSortByAppointment(request.query),
-//     pagination: calculatePagination(pagination),
-//   };
+  const userId = await authenticateDoctor(req, request.body.login.password);
+  if (!userId) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
-//   const filter: AppointmentFilter = {
-//     serviceName: request.query.service,
-//     ...buildTimeFilter(request.query),
-//     deletedAt: null,
-//   };
+  const data: DoctorUpdate = {
+    doctor: request.body.doctor,
+    user: request.body.user,
+  };
 
-//   const appointments = await doctorAppointmentsRepository.readMany(filter, params);
-//   if (appointments.isErr) {
-//     handleRepositoryErrors(appointments.error, res);
-//     return
-//   }
+  const doctor = await doctorAuthRepository.update(data, userId);
+  if (doctor.isErr) {
+    handleRepositoryErrors(doctor.error, res);
+    return;
+  }
 
-//   const total = await doctorAppointmentsRepository.count(filter);
-//   if (total.isErr) {
-//     handleRepositoryErrors(total.error, res);
-//     return
-//   }
+  res.status(201).send(doctor);
+};
 
-//   const appointmentsResponse: AppointmentManyResponse = appointments.value;
+const deleteDoctor = async (req: Request, res: Response) => {
+  const request = await parseRequest(deleteDoctorRequestSchema, req, res);
+  if (request == null) {
+    return;
+  }
 
-//   res.status(200).send({
-//     appointments: appointmentsResponse,
-//     pagination: {
-//       page: pagination.page,
-//       total: total,
-//     },
-//   });
-// };
+  const userId = await authenticateDoctor(req, request.body.password);
+  if (!userId) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
-// const readTimeslots = async (req: Request, res: Response) => {
-//   const request = await parseRequest(readTimeslotsRequestSchema, req, res);
+  const doctor = await doctorAuthRepository.readDoctor(userId);
+  if (doctor.isErr) {
+    handleRepositoryErrors(doctor.error, res);
+    return;
+  }
 
-//   if (request === null) {
-//     return;
-//   }
+  const result = await doctorAuthRepository.softRemove(userId, doctor.value.id);
+  if (result.isErr) {
+    handleRepositoryErrors(result.error, res);
+    return;
+  }
 
-//   const doctorId = request.params.id;
+  res.status(200).send(doctor);
+};
 
-//   const doctor = await doctorAuthRepository.read(doctorId);
-//   if (doctor.isErr) {
-//     handleRepositoryErrors(doctor.error, res);
-//     return
-//   }
+const readDoctorById = async (req: Request, res: Response) => {
+  const request = parseRequest(paramIdRequestSchema, req, res);
+  if (request === null) {
+    return;
+  }
 
-//   const filter: TimeslotFilter = {
-//     doctorId,
-//     ...buildTimeFilter(request.query),
-//     deletedAt: null,
-//   };
+  const userId = await authenticateDoctor(req, undefined);
+  if (!userId) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
-//   const params: AppointmentReadParams = buildStartTimeOrder(SortOrder.asc);
+  const doctor = await doctorAuthRepository.readDoctor(userId);
+  if (doctor.isErr) {
+    handleRepositoryErrors(doctor.error, res);
+    return;
+  }
 
-//   const timeslots = await doctorAppointmentsRepository.readMany(filter, params);
-//   if (timeslots.isErr) {
-//     handleRepositoryErrors(timeslots.error, res);
-//     return
-//   }
-
-//   const timeslotsResponse: TimeslotManyResponse = timeslots.value;
-
-//   res.status(200).send(timeslotsResponse);
-// };
-
-// export const appointmentControllers = {
-//     readAllAppointment,
-//     readTimeslots
-// }
-
-// const updateAppointments = async (req: Request, res: Response) => {
-//     const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
-
-//     if (request === null) {
-//       return;
-//     }
-
-//     if (!await doctorAuthController.authenticateDoctor(req)) {
-//         handleRepositoryErrors(new CredentialsError(), res);
-//         return
-//     }
-
-//     const updateResult = await doctorAppointmentsRepository.updateMany(request.body);
-//     if (updateResult.isErr) {
-//         handleRepositoryErrors(updateResult.error, res);
-//         return
-//     }
-
-//     const filter: AppointmentFilter = {
-//         id: {
-//             in: request.body.map(ids => ids.id)
-//         },
-//         deletedAt: null
-//     }
-//     const params = buildStartTimeOrder(SortOrder.asc);
-
-//     const appointments = await doctorAppointmentsRepository.readMany(filter, params);
-//     if (appointments.isErr) {
-//       handleRepositoryErrors(appointments.error, res);
-//       return
-//     }
-
-//     res.status(200).send(appointments.value);
-// }
-
-// const deleteAppointments = async(req: Request, res: Response) => {
-//     const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
-
-//     if (request === null) {
-//       return;
-//     }
-
-//     if (!await doctorAuthController.authenticateDoctor(req)) {
-//         handleRepositoryErrors(new CredentialsError(), res);
-//         return
-//     }
-
-//     const updateResult = await doctorAppointmentsRepository.updateMany(request.body);
-//     if (updateResult.isErr) {
-//         handleRepositoryErrors(updateResult.error, res);
-//         return
-//     }
-
-//     const filter: AppointmentFilter = {
-//         id: {
-//             in: request.body.map(ids => ids.id)
-//         },
-//         deletedAt: null
-//     }
-//     const params = buildStartTimeOrder(SortOrder.asc);
-
-//     const appointments = await doctorAppointmentsRepository.readMany(filter, params);
-//     if (appointments.isErr) {
-//       handleRepositoryErrors(appointments.error, res);
-//       return
-//     }
-
-//     res.status(200).send(appointments.value);
-// }
-
-// export const doctorAppointmentsController = {
-//     readAllAppointment,
-//     readTimeslots,
-//     updateAppointments,
-//     deleteAppointments
-// }
+  res.status(201).send(doctor);
+};
 
 export const doctorAuthController = {
   authenticateDoctor,
   registerDoctor,
+  readDoctor,
+  readDoctorById,
+  updateDoctor,
+  deleteDoctor,
 };
