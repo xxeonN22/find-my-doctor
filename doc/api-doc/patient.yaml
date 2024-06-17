@@ -44,9 +44,14 @@ components:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
 
     PatientUpdateRequest:
-      allOf:
-      - $ref: 'general.yaml#/components/schemas/Password'
-      - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+      type: object
+      properties:
+        login:
+          $ref: 'general.yaml#/components/schemas/Password'
+        user:
+          $ref: 'general.yaml#/components/schemas/PersonalDetails'
+      required:
+      - login
 
 
     AppointmentCreate:

@@ -49,10 +49,21 @@ components:
 
     DegreesRequired:
       allOf:
-        - $ref: '#/components/schemas/Degrees'
-          type: object
-          required:
-            - degreeBefore
+      - $ref: '#/components/schemas/Degrees'
+      - type: object
+        required:
+        - degreeBefore
+
+
+    Register:
+      allOf:
+      - $ref: '#/components/schemas/DoctorRequired'
+      - type: object
+        properties:
+          login:
+            $ref: 'general.yaml#/components/schemas/Login'
+        required:
+        - login
 
 
     TimeSlot:
@@ -132,22 +143,49 @@ components:
 
 
     Doctor:
-      allOf:
-        - $ref: '#/components/schemas/Degrees'
-        - $ref: 'general.yaml#/components/schemas/PersonalDetails'
-        - type: object
-          properties:
-            focus:
-              type: string
-    
+      type: object
+      properties:
+        doctor:
+          allOf:
+          - $ref: '#/components/schemas/Degrees'
+          - type: object
+            properties:
+              focus:
+                type: string
+        user:
+          $ref: 'general.yaml#/components/schemas/PersonalDetails'
+      
+
     DoctorRequired:
-      allOf:
-        - $ref: '#/components/schemas/Doctor'
-        - $ref: '#/components/schemas/DegreesRequired'
-        - $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
-        - type: object
-          required:
+      type: object
+      properties:
+        doctor:
+          allOf:
+          - $ref: '#/components/schemas/DegreesRequired'
+          - type: object
+            properties:
+              focus:
+                type: string
+            required:
             - focus
+        user:
+          $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+      required:
+      - doctor
+      - user
+    
+    DoctorResponse:
+      allOf:
+      - $ref: '#/components/schemas/DegreesRequired'
+      - type: object
+        properties:
+          focus:
+            type: string
+          user:
+            $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+        required:
+        - focus
+        - user
 
     DoctorPublic:
       allOf:
@@ -283,9 +321,7 @@ paths:
         content:
           application/json:
             schema:
-              allOf:
-                - $ref: 'general.yaml#/components/schemas/Login'
-                - $ref: '#/components/schemas/DoctorRequired'
+              $ref: '#/components/schemas/Register'
       responses:
         "201":
           description: Doctor successfuly registered and session Id was created
@@ -305,7 +341,9 @@ paths:
           content:
             application/json:
               schema:
-                  $ref: '#/components/schemas/DoctorRequired'
+                allOf:
+                - $ref: 'general.yaml#/components/schemas/Id'
+                - $ref: '#/components/schemas/DoctorRequired'
         "400":
           description: Bad request
         "401":
@@ -329,7 +367,7 @@ paths:
           content:
             application/json:
               schema:
-                  $ref: '#/components/schemas/DoctorRequired'
+                  $ref: '#/components/schemas/DoctorResponse'
         "400":
           description: Bad request
         "401":

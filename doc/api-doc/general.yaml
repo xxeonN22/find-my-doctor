@@ -117,10 +117,17 @@ components:
 
 
     Register:
-      allOf:
-        - $ref: '#/components/schemas/PersonalDetailsRequired'
-        - $ref: '#/components/schemas/Password'
-        - $ref: '#/components/schemas/UsernameRequired'
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/PersonalDetailsRequired'
+        login:
+          allOf:
+          - $ref: '#/components/schemas/Password'
+          - $ref: '#/components/schemas/UsernameRequired'
+      required:
+      - user
+      - login
 
     Password:
       type: object
