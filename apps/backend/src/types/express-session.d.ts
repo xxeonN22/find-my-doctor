@@ -1,7 +1,9 @@
 import "express-session";
+import { UserType } from "./enum";
 
 declare module "express-session" {
   interface SessionData {
-    userId: string;
+    userId: number;
+    userType: UserType;
   }
 }

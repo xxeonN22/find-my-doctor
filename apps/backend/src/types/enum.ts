@@ -29,3 +29,8 @@ export enum SortOrder {
   asc = "asc",
   desc = "desc",
 }
+
+export enum UserType {
+  doctor = "doctor",
+  patient = "patient",
+}

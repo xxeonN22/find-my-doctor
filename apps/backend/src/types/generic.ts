@@ -1,5 +1,6 @@
 import type { Result } from "@badrap/result";
 import { DivideByDate } from "./enum";
+import { Id, SortParams } from "./data";
 
 /* Use this generic type to type the return value of your repository calls */
 export type DbResult<T> = Promise<Result<T>>;
@@ -28,10 +29,6 @@ export type GenericDeleteRequest = {
 
 export type GenericResult = DbResult<boolean>;
 
-export type Id = {
-  id: number;
-};
-
 export type IdResult = DbResult<Id>;
 export type IdArrayResult = DbResult<Id[]>;
 
@@ -50,12 +47,6 @@ export type GenericDateFilterParams = {
   divide?: DivideByDate;
 };
 
-export type Sort = "asc" | "desc";
-
-export type SortParams = {
-  sort: Sort;
-};
-
 export type GenericFilterParams = GenericPaginationParams &
   GenericDoctorFilterParams &
   GenericDateFilterParams &
@@ -71,26 +62,6 @@ export type GenericDoctorNameFilter = {
       name?: string;
       surname?: string;
     } & FilterDeleted;
-  };
-};
-
-export type DoctorName = {
-  doctor: {
-    user: {
-      name: string;
-      surname: string;
-    };
-    degreeBefore: string;
-    degreeAfter: string | null;
-  };
-};
-
-export type PatientName = {
-  patient: {
-    user: {
-      name: string;
-      surname: string;
-    };
   };
 };
 

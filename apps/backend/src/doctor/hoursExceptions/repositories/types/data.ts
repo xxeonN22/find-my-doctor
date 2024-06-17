@@ -1,5 +1,6 @@
 import { OpeningHoursException } from "@prisma/client";
-import { DbResult, Id, Sort } from "@/types/generic";
+import { DbResult } from "@/types/generic";
+import { Sort, Id } from "@/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
 export type HoursExcCreate = Omit<OpeningHoursException, "doctorId">;

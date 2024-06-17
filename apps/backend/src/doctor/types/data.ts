@@ -1,5 +1,5 @@
 import { Appointment, DoctorService } from "@prisma/client";
-import { Sort } from "@/types/generic";
+import { Sort } from "@/types/data";
 import { DivideByDate, SortOrder } from "@/types/enum";
 import { SortByAppointments } from "./enum";
 
@@ -35,9 +35,9 @@ export type SortByRating = {
   };
 };
 
-export type AppointmentIdLess = Omit<Appointment, "doctorId" | "patientId">;
+export type AppointmentIdLess = Omit<Appointment, "doctorId" | "patientId" | "serviceId">;
 
-export type ServiceIdLess = Omit<DoctorService, "doctorId">;
+export type ServiceInfo = Pick<DoctorService, "serviceName" | "duration" | "description">;
 
 export type TimeFilterParams = {
   date?: Date;

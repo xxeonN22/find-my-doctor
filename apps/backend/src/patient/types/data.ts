@@ -1,4 +1,4 @@
-import { Sort } from "@/types/generic";
+import { Sort } from "@/types/data";
 
 export type SortByDoctor = {
   orderBy?: {

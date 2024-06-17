@@ -1,5 +1,6 @@
 import { Day, OpeningHours } from "@prisma/client";
-import { DbResult, Id } from "@/types/generic";
+import { DbResult } from "@/types/generic";
+import { Id } from "@/types/data";
 
 export type HoursCreate = {
   day: Day;

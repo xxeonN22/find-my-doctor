@@ -1,5 +1,6 @@
 import { Address, Doctor, User } from "@prisma/client";
-import { DbResult, Sort } from "@/types/generic";
+import { DbResult } from "@/types/generic";
+import { Sort } from "@/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
 export type SearchFilter = {

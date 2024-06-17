@@ -1,7 +1,12 @@
 import type { Request, Response } from "express";
-import type { ZodSchema, ZodTypeDef } from "zod";
+import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
+import bcrypt from "bcrypt";
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import { ReadPaginated } from "@/types/generic";
+import { HashedPassword } from "@/types/data";
+
+const SALT_ROUNDS = 10;
 
 export class NotFoundError extends Error {}
 export class InternalError extends Error {}
@@ -9,6 +14,17 @@ export class CredentialsError extends Error {}
 export class BadRequestError extends Error {}
 
 export const handleRepositoryErrors = (e: Error, res: Response): void => {
+  if (e instanceof PrismaClientKnownRequestError) {
+    switch (e.code) {
+      case "P2002":
+        res.status(409).send();
+        return;
+      default:
+        res.status(500).send();
+        return;
+    }
+  }
+
   if (e instanceof NotFoundError) {
     const response: Error = {
       name: e.name || "NotFoundError",
@@ -68,3 +84,24 @@ export const calculatePagination = (pagination: ReadPaginated): PrismaPagination
   skip: (pagination.page - 1) * pagination.limit,
   take: pagination.limit,
 });
+
+export const hashPassword = async (password: string): Promise<HashedPassword> => {
+  const salt = await bcrypt.genSalt(SALT_ROUNDS);
+  const hashedPassword = await bcrypt.hash(password, salt);
+
+  return {
+    salt,
+    password: hashedPassword,
+  };
+};
+
+/**
+ * Hashes gotPassword with dbPassword's salt and compares if they match
+ *
+ * @param dbPassword password and salt received from the database
+ * @param gotPassword password received from the user
+ */
+export const checkPassword = async (dbPassword: HashedPassword, gotPassword: string): Promise<boolean> => {
+  const hashedPassword = await bcrypt.hash(gotPassword, dbPassword.salt);
+  return hashedPassword === dbPassword.password;
+};
