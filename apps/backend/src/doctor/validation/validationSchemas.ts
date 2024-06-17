@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/types/zod";
+import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { Day, SortByRating } from "@/types/enum";
 import { hoursSchema } from "@/doctor/types/zod";
 import { SortByAppointments, SortByServices } from "@/doctor/types/enum";
@@ -8,6 +8,8 @@ export const deleteRequestSchema = idArrSchema;
 
 export const registerDoctorRequestSchema = z.object({
   body: z.object({
+    username: z.string().min(3).max(255),
+    password: z.string().min(5).max(255),
     focus: z.string().min(1).max(255),
     degreeBefore: z.string().min(1).max(255),
     degreeAfter: z.string().min(1).max(255).optional(),
@@ -53,7 +55,7 @@ export const updateOpeningHoursRequestSchema = z.object({
 });
 
 export const readHoursExcPrivRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     history: z.boolean().optional(),
     ...sortOrderSchema,
     ...paginationSchema,
@@ -63,7 +65,7 @@ export const readHoursExcPrivRequestSchema = z.object({
 export const createOpeningHoursExcRequestSchema = z.object({
   body: z.array(
     z.object({
-      date: z.date(),
+      date: z.coerce.date(),
       from: hoursSchema.optional(),
       to: hoursSchema.optional(),
     }),
@@ -74,7 +76,7 @@ export const updateOpeningHoursExcRequestSchema = z.object({
   body: z.array(
     z.object({
       ...idSchema,
-      date: z.date(),
+      date: z.coerce.date(),
       from: hoursSchema.optional(),
       to: hoursSchema.optional(),
     }),
@@ -82,10 +84,10 @@ export const updateOpeningHoursExcRequestSchema = z.object({
 });
 
 export const readAppointmentsRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByAppointments).optional(),
-    date: z.date().optional(),
+    date: z.coerce.date().optional(),
     ...divideSchema,
     service: z.string().min(1).max(255).optional(),
     ...paginationSchema,
@@ -100,13 +102,13 @@ export const updateAppointmentsRequestSchema = z.object({
       endTime: z.date().optional(),
       met: z.boolean().optional(),
       notes: z.string().min(3).max(255).optional(),
-      serviceId: z.number().positive().optional(),
+      serviceId: z.coerce.number().positive().optional(),
     }),
   ),
 });
 
 export const readServicesRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByServices).optional(),
     ...paginationSchema,
@@ -117,7 +119,7 @@ export const createServicesRequestSchema = z.object({
   body: z.array(
     z.object({
       serviceName: z.string().min(1).max(255),
-      duration: z.number().positive().max(1440),
+      duration: z.coerce.number().positive().max(1440),
       description: z.string().min(1).max(255).optional(),
     }),
   ),
@@ -126,16 +128,16 @@ export const createServicesRequestSchema = z.object({
 export const updateServicesRequestSchema = z.object({
   body: z.array(
     z.object({
-      serviceId: z.number().positive(),
+      serviceId: z.coerce.number().positive(),
       serviceName: z.string().min(1).max(255).optional(),
-      duration: z.number().positive().max(1440).optional(),
+      duration: z.coerce.number().positive().max(1440).optional(),
       description: z.string().min(1).max(255).optional(),
     }),
   ),
 });
 
 export const readRatingsRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByRating),
     ...paginationSchema,
@@ -143,7 +145,7 @@ export const readRatingsRequestSchema = z.object({
 });
 
 export const readHoursExcPubRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     ...paginationSchema,
   }),
@@ -151,12 +153,15 @@ export const readHoursExcPubRequestSchema = z.object({
 
 export const readTimeslotsRequestSchema = z.object({
   params: z.object({
-    date: z.date(),
+    id: z.coerce.number().positive(),
+  }),
+  query: z.object({
+    date: z.coerce.date(),
   }),
 });
 
 export const readServicesPubRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByServices),
     ...paginationSchema,
@@ -164,7 +169,7 @@ export const readServicesPubRequestSchema = z.object({
 });
 
 export const readRatingsPubRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByRating).optional(),
     date: z.date().optional(),
@@ -174,7 +179,7 @@ export const readRatingsPubRequestSchema = z.object({
 });
 
 export const searchRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByRating).optional(),
     name: z.string().min(1).max(255).optional(),

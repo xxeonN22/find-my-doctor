@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "@/types/zod";
+import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { SortByRating } from "@/types/enum";
 
 export const deleteRequestSchema = idArrSchema;
@@ -28,31 +28,37 @@ export const deletePatientRequestSchema = z.object({
 });
 
 export const readAppointmentsRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     name: z.string().min(1).max(255).optional(),
     surname: z.string().min(1).max(255).optional(),
-    date: z.date().optional(),
+    date: z.coerce.date().optional(),
     ...divideSchema,
     ...paginationSchema,
+  }),
+});
+
+export const IdRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
   }),
 });
 
 export const createAppointmentsRequestSchema = z.object({
   body: z.array(
     z.object({
-      doctorId: z.number().positive(),
-      serviceId: z.number().positive(),
-      startTime: z.date(),
-      endTime: z.date(),
-      met: z.boolean().optional(),
+      doctorId: z.coerce.number().positive(),
+      serviceId: z.coerce.number().positive(),
+      startTime: z.coerce.date(),
+      endTime: z.coerce.date(),
+      met: z.coerce.boolean().optional(),
       notes: z.string().min(3).max(255).optional(),
     }),
   ),
 });
 
 export const readRatingsRequestSchema = z.object({
-  params: z.object({
+  query: z.object({
     ...sortOrderSchema,
     sort: z.nativeEnum(SortByRating).optional(),
     name: z.string().min(1).max(255).optional(),
@@ -64,15 +70,18 @@ export const readRatingsRequestSchema = z.object({
 
 export const createRatingsRequestSchema = z.object({
   body: z.object({
-    doctorId: z.number().positive(),
-    rating: z.number().positive().max(5),
+    doctorId: z.coerce.number().positive(),
+    rating: z.coerce.number().positive().max(5),
     text: z.string().min(5).max(65536).optional(),
   }),
 });
 
 export const updateRatingsRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
   body: z.object({
-    rating: z.number().positive().max(5),
+    rating: z.coerce.number().positive().max(5),
     text: z.string().min(5).max(65536).optional(),
   }),
 });
