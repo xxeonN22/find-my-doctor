@@ -6,18 +6,28 @@ export const deleteRequestSchema = idArrSchema;
 
 export const registerPatientRequestSchema = z.object({
   body: z.object({
-    name: z.string().min(1).max(255),
-    surname: z.string().min(1).max(255),
-    password: z.string().min(5).max(255),
-    username: z.string().min(3).max(255),
+    user: z.object({
+      name: z.string().min(1).max(255),
+      surname: z.string().min(1).max(255),
+    }),
+    login: z.object({
+      password: z.string().min(5).max(255),
+      username: z.string().min(3).max(255),
+    }),
   }),
 });
 
 export const updatePatientRequestSchema = z.object({
   body: z.object({
-    name: z.string().min(1).max(255),
-    surname: z.string().min(1).max(255).optional(),
-    password: z.string().min(5).max(255).optional(),
+    login: z.object({
+      password: z.string().min(5).max(255).optional(),
+    }),
+    user: z
+      .object({
+        name: z.string().min(1).max(255),
+        surname: z.string().min(1).max(255).optional(),
+      })
+      .optional(),
   }),
 });
 

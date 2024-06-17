@@ -8,24 +8,40 @@ export const deleteRequestSchema = idArrSchema;
 
 export const registerDoctorRequestSchema = z.object({
   body: z.object({
-    username: z.string().min(3).max(255),
-    password: z.string().min(5).max(255),
-    focus: z.string().min(1).max(255),
-    degreeBefore: z.string().min(1).max(255),
-    degreeAfter: z.string().min(1).max(255).optional(),
-    name: z.string().min(1).max(255),
-    surname: z.string().min(1).max(255),
+    doctor: z.object({
+      focus: z.string().min(1).max(255),
+      degreeBefore: z.string().min(1).max(255),
+      degreeAfter: z.string().min(1).max(255).optional(),
+    }),
+    user: z.object({
+      name: z.string().min(1).max(255),
+      surname: z.string().min(1).max(255),
+    }),
+    login: z.object({
+      username: z.string().min(3).max(255),
+      password: z.string().min(5).max(255),
+    }),
   }),
 });
 
 export const updateDoctorRequestSchema = z.object({
   body: z.object({
-    focus: z.string().min(1).max(255).optional(),
-    degreeBefore: z.string().min(1).max(255).optional(),
-    degreeAfter: z.string().min(1).max(255).optional(),
-    name: z.string().min(1).max(255).optional(),
-    surname: z.string().min(1).max(255).optional(),
-    password: z.string().min(5).max(255),
+    doctor: z
+      .object({
+        focus: z.string().min(1).max(255).optional(),
+        degreeBefore: z.string().min(1).max(255).optional(),
+        degreeAfter: z.string().min(1).max(255).optional(),
+      })
+      .optional(),
+    user: z
+      .object({
+        name: z.string().min(1).max(255).optional(),
+        surname: z.string().min(1).max(255).optional(),
+      })
+      .optional(),
+    login: z.object({
+      password: z.string().min(5).max(255),
+    }),
   }),
 });
 

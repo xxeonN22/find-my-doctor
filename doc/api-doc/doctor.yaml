@@ -57,13 +57,25 @@ components:
 
     Register:
       allOf:
-      - $ref: '#/components/schemas/DoctorRequired'
       - type: object
         properties:
+          doctor:
+            allOf:
+              - $ref: '#/components/schemas/DegreesRequired'
+              - type: object
+                properties:
+                  focus:
+                    type: string
+                required:
+                - focus
           login:
             $ref: 'general.yaml#/components/schemas/Login'
+          user:
+            $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
         required:
         - login
+        - focus
+        - user
 
 
     TimeSlot:
@@ -143,20 +155,30 @@ components:
 
 
     Doctor:
-      type: object
-      properties:
-        doctor:
-          allOf:
-          - $ref: '#/components/schemas/Degrees'
-          - type: object
-            properties:
-              focus:
-                type: string
-        user:
-          $ref: 'general.yaml#/components/schemas/PersonalDetails'
+      allOf:
+      - $ref: '#/components/schemas/Degrees'
+      - type: object
+        properties:
+          focus:
+            type: string
+          user:
+            $ref: 'general.yaml#/components/schemas/PersonalDetails'
       
 
     DoctorRequired:
+      allOf:
+        - $ref: '#/components/schemas/DegreesRequired'
+        - type: object
+          properties:
+            focus:
+              type: string
+            user:
+              $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+          required:
+          - focus
+          - user
+
+    DoctorUpdate:
       type: object
       properties:
         doctor:
@@ -166,14 +188,13 @@ components:
             properties:
               focus:
                 type: string
-            required:
-            - focus
         user:
           $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+        login:
+          $ref: 'general.yaml#/components/schemas/Password'
       required:
-      - doctor
-      - user
-    
+      - login
+
     DoctorResponse:
       allOf:
       - $ref: '#/components/schemas/DegreesRequired'
@@ -358,9 +379,7 @@ paths:
         content:
           application/json:
             schema:
-              allOf:
-              - $ref: '#/components/schemas/Doctor'
-              - $ref: 'general.yaml#/components/schemas/Password'
+              $ref: '#/components/schemas/DoctorUpdate'
       responses:
         "200":
           description: Successfuly updated personal details, returns updated personal details
