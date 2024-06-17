@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { type Express, json, urlencoded } from "express";
 import session from "express-session";
+import { DoctorRouter } from "./doctor/doctor.router";
 
 export const createServer = (): Express => {
   const app = express();
@@ -16,9 +17,15 @@ export const createServer = (): Express => {
       resave: false,
       name: "sessionId",
       saveUninitialized: true,
-      cookie: { secure: process.env.HTTPS === "true" },
+      cookie: {
+        secure: process.env.HTTPS === "true",
+        maxAge: 1000 * 60 * 60 * 24,
+        sameSite: "strict",
+      },
     }),
   );
+
+  app.use("/doctor", DoctorRouter);
 
   app.use((_req, res) => {
     res.status(404).send("Not found");
