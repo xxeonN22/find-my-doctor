@@ -13,7 +13,7 @@ import {
   AppointmentData,
   LoginData,
 } from "./data";
-import prisma from "../src/client";
+import prisma from "@/client";
 
 async function main() {
   await prisma.$transaction([
@@ -36,7 +36,6 @@ async function main() {
     const createUsers = UserData.map((userData) =>
       prisma.user.create({
         data: {
-          id: userData.id,
           userType: userData.userType,
           name: userData.name,
           surname: userData.surname,
@@ -50,7 +49,6 @@ async function main() {
     const createPatients = PatientData.map((patientData) =>
       prisma.patient.create({
         data: {
-          id: patientData.id,
           userId: patientData.userId.id,
         },
       }),
@@ -59,7 +57,6 @@ async function main() {
     const createDoctors = DoctorData.map((doctorData) =>
       prisma.doctor.create({
         data: {
-          id: doctorData.id,
           degreeBefore: doctorData.degreeBefore,
           focus: doctorData.focus,
           userId: doctorData.userId.id,
@@ -84,7 +81,6 @@ async function main() {
     const createContacts = ContactData.map((contactData) =>
       prisma.contact.create({
         data: {
-          id: contactData.id,
           kind: contactData.kind,
           description: contactData.description,
           userId: contactData.userId.id,
@@ -95,7 +91,6 @@ async function main() {
     const createAddresses = AddressData.map((addressData) =>
       prisma.address.create({
         data: {
-          id: addressData.id,
           state: addressData.state,
           city: addressData.city,
           street: addressData.street,
@@ -110,7 +105,6 @@ async function main() {
     const createLikedDoctors = LikedDoctorData.map((likedDoctorData) =>
       prisma.likedDoctor.create({
         data: {
-          id: likedDoctorData.id,
           doctorId: likedDoctorData.doctorId.id,
           patientId: likedDoctorData.patientId.id,
         },
@@ -120,7 +114,6 @@ async function main() {
     const createDoctorServices = DoctorServiceData.map((doctorServiceData) =>
       prisma.doctorService.create({
         data: {
-          id: doctorServiceData.id,
           serviceName: doctorServiceData.name,
           duration: doctorServiceData.duration,
           description: doctorServiceData.description,
@@ -132,7 +125,6 @@ async function main() {
     const createDoctorStats = DoctorStatsData.map((doctorStatsData) =>
       prisma.doctorStats.create({
         data: {
-          id: doctorStatsData.id,
           rating: doctorStatsData.rating,
           doctorId: doctorStatsData.doctorId.id,
         },
@@ -142,7 +134,6 @@ async function main() {
     const createRatings = RatingData.map((ratingData) =>
       prisma.rating.create({
         data: {
-          id: ratingData.id,
           rating: ratingData.rating,
           text: ratingData.text,
           doctorId: ratingData.doctorId.id,
@@ -154,7 +145,6 @@ async function main() {
     const createOpeningHours = OpeningHoursData.map((openingHoursData) =>
       prisma.openingHours.create({
         data: {
-          id: openingHoursData.id,
           day: openingHoursData.day,
           from: openingHoursData.from,
           to: openingHoursData.to,
@@ -166,7 +156,6 @@ async function main() {
     const createOpeningHoursExceptions = OpeningHoursExceptionData.map((openingHoursExceptionData) =>
       prisma.openingHoursException.create({
         data: {
-          id: openingHoursExceptionData.id,
           date: openingHoursExceptionData.date,
           from: openingHoursExceptionData.from,
           to: openingHoursExceptionData.to,
@@ -178,7 +167,6 @@ async function main() {
     const createAppointments = AppointmentData.map((appointmentData) =>
       prisma.appointment.create({
         data: {
-          id: appointmentData.id,
           startTime: appointmentData.startTime,
           endTime: appointmentData.endTime,
           met: appointmentData.met,
@@ -193,7 +181,6 @@ async function main() {
     const createLogins = LoginData.map((loginData) =>
       prisma.login.create({
         data: {
-          id: loginData.id,
           username: loginData.username,
           password: loginData.password,
           salt: loginData.salt,

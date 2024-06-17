@@ -1,4 +1,4 @@
-import { ContactKind, Day } from "../src/types/enum";
+import { ContactKind, Day } from "@/types/enum";
 
 export enum DoctorFocus {
   Kardiolog = "Kardiolog",

@@ -14,10 +14,9 @@ import {
   OpeningHours,
   OpeningHoursException,
   Appointment,
-  ContactKind,
-  Day,
   Login,
 } from "./types";
+import { ContactKind, Day } from "@/types/enum";
 
 const NUMBER_OF_USERS = 10;
 const NUMBER_OF_CONTACTS = 20;
