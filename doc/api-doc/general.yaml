@@ -133,13 +133,13 @@ components:
 
     Login:
       allOf:
-        - $ref: '#/components/schemas/Password'
         - type: object
           properties:
             username:
               type: string
           required:
             - username
+        - $ref: '#/components/schemas/Password'
 
     LoginUpdate:
       allOf:

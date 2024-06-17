@@ -30,6 +30,14 @@ components:
           required:
             - day
 
+    UserFullName:
+      type: object
+      properties:
+        user:
+          $ref: 'general.yaml#/components/schemas/FullNameRequired'
+      required:
+      - user
+
 
     Degrees:
       type: object
@@ -146,7 +154,12 @@ components:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: '#/components/schemas/DegreesRequired'
         - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-        - $ref: 'general.yaml#/components/schemas/AddressRequired'
+        - type: object
+          properties:
+            address:
+              $ref: 'general.yaml#/components/schemas/AddressRequired'
+          required:
+          - address
 
     DoctorAddress:
       allOf:
@@ -200,10 +213,10 @@ components:
       allOf:
       - type: object
         properties:
-          serviceId:
+          id:
             type: string
         required:
-        - serviceId
+        - id
       - $ref: '#/components/schemas/DoctorServiceRequired'
 
 
@@ -218,19 +231,31 @@ components:
 
     DoctorAppointmentResponse:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/DoctorServiceResponse'
-        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-        - $ref: 'general.yaml#/components/schemas/DatesAll'
+      - $ref: 'general.yaml#/components/schemas/Id'
+      - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
+      - $ref: 'general.yaml#/components/schemas/DatesAll'
+      - type: object
+        properties:
+          service:
+            $ref: '#/components/schemas/DoctorServiceResponse'
+          patient:
+            $ref: '#/components/schemas/UserFullName'
+        required:
+        - patient
+        - service
 
 
     RatingResponse:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Rating'
-        - $ref: 'general.yaml#/components/schemas/FullNameRequired'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
+        - type: object
+          properties:
+            patient:
+              $ref: '#/components/schemas/UserFullName'
+          required:
+          - patient
 
   parameters:
     SortByService:
@@ -258,7 +283,9 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DoctorRequired'
+              allOf:
+                - $ref: 'general.yaml#/components/schemas/Login'
+                - $ref: '#/components/schemas/DoctorRequired'
       responses:
         "201":
           description: Doctor successfuly registered and session Id was created
@@ -1011,6 +1038,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DoctorPublic'
+                type: object
+                properties:
+                  doctors:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DoctorPublic'
+                  pagination:
+                    $ref: 'general.yaml#/components/schemas/PaginationRequired'
+                required:
+                  - doctors
+                  - pagination
         "400":
           description: Bad request
