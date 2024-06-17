@@ -6,7 +6,7 @@ import NotFoundPage from "@/pages/NotFoundPage";
 
 const DoctorProfilePage = lazy(() => import("@/pages/DoctorProfilePage"));
 const AccountPage = lazy(() => import("@/pages/AccountPage"));
-const PatientReservationsPage = lazy(() => import("@/pages/PatientReservationsPage"));
+const PatientAppointmentsPage = lazy(() => import("@/pages/PatientAppointmentsPage.tsx"));
 const FavoriteDoctorsPage = lazy(() => import("@/pages/FavoriteDoctors"));
 const LoginPage = lazy(() => import("@/pages/Login"));
 const RegisterPage = lazy(() => import("@/pages/Register"));
@@ -40,7 +40,7 @@ const router = createBrowserRouter([
         path: "/reservations",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <PatientReservationsPage />
+            <PatientAppointmentsPage />
           </Suspense>
         ),
       },
