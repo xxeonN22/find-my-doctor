@@ -62,8 +62,6 @@ components:
       enum: [
         name,
         surname,
-        city,
-        state,
         focus,
         rating
       ]
@@ -114,6 +112,31 @@ components:
             deletedAt:
               type: string
               format: date-time
+
+
+    DoctorId:
+      type: object
+      properties:
+        doctorId:
+          type: number
+      required:
+        - doctorId
+
+    DoctorName:
+      type: object
+      properties:
+        doctor:
+          allOf:
+          - $ref: '#/components/schemas/DoctorId'
+          - $ref: 'doctor.yaml#/components/schemas/DegreesRequired'
+          - type: object
+            properties:
+              user:
+                $ref: 'general.yaml#/components/schemas/FullNameRequired'
+            required:
+            - user
+      required:
+      - doctor
 
 
     Register:

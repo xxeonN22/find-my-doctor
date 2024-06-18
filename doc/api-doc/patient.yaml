@@ -4,30 +4,6 @@ tags:
 
 components:
   schemas:
-    DoctorId:
-      type: object
-      properties:
-        doctorId:
-          type: number
-      required:
-        - doctorId
-
-    DoctorName:
-      type: object
-      properties:
-        doctor:
-          allOf:
-          - $ref: '#/components/schemas/DoctorId'
-          - $ref: 'doctor.yaml#/components/schemas/DegreesRequired'
-          - type: object
-            properties:
-              user:
-                $ref: 'general.yaml#/components/schemas/FullNameRequired'
-            required:
-            - user
-      required:
-      - doctor
-
     PatientUpdate:
       allOf:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
@@ -81,7 +57,7 @@ components:
               $ref: 'doctor.yaml#/components/schemas/DoctorServiceResponse'
           required:
           - service
-        - $ref: '#/components/schemas/DoctorName'
+        - $ref: 'general.yaml#/components/schemas/DoctorName'
 
 
     RatingCreate:
@@ -99,7 +75,7 @@ components:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Rating'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
-        - $ref: '#/components/schemas/DoctorName'
+        - $ref: 'general.yaml#/components/schemas/DoctorName'
 
 paths:
   register:
