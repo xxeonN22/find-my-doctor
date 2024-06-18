@@ -591,14 +591,14 @@ paths:
       - doctor-private
       - patient
       parameters:
-        - in: query
-          name: main
-          description: Only fetch main address or fetch every address except the main
-          schema:
-            type: boolean
-        - $ref: '#/components/parameters/SortOrder'
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/Limit'
+      - in: query
+        name: main
+        description: Only fetch main address or fetch every address except the main
+        schema:
+          type: boolean
+      - $ref: '#/components/parameters/SortOrder'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/Limit'
       responses:
         "200":
           description: Returns addresses

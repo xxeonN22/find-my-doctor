@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
   CredentialsError,
   NotFoundError,
+  authenticateUser,
   buildReadPagination,
   calculatePagination,
   checkPagination,
@@ -12,7 +13,6 @@ import { doctorRatingsRepository } from "../repositories";
 import { deleteRequestSchema, readRatingsRequestSchema } from "@/doctor/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
-import { doctorAuthController } from "@/doctor/auth/controllers/auth.controller";
 import { RatingsResponse } from "./types/data";
 
 const readAllRatings = async (req: Request, res: Response) => {
@@ -21,18 +21,18 @@ const readAllRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (userId === undefined) {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
 
-  const doctorId = user.value.doctor.id;
+  const doctorId = userDoctor.value.doctor.id;
   const resultPagination = await checkPagination(doctorRatingsRepository.count, doctorId, request.query, res);
   if (resultPagination === undefined) {
     return;
@@ -67,18 +67,18 @@ const deleteRating = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (userId === undefined) {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
 
-  const appointments = await doctorRatingsRepository.removeMany(request.query, user.value.doctor.id);
+  const appointments = await doctorRatingsRepository.removeMany(request.query, userDoctor.value.doctor.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

@@ -5,7 +5,7 @@ import { doctorHoursController } from "./hours/controllers/hours.controller";
 import { doctorHoursExcController } from "./hoursExceptions/controllers/hoursExceptions.controller";
 import { doctorServicesController } from "./services/controllers/services.controller";
 import { doctorRatingsController } from "./ratings/controllers/ratings.controller";
-import { doctorSearchController } from "./search/controllers/search.controller";
+import { doctorPublicController } from "./public/controllers/public.controller";
 
 export const DoctorRouter = Router();
 
@@ -41,8 +41,7 @@ DoctorRouter.get("/:id/hours", doctorHoursController.readhoursByDoctorId);
 DoctorRouter.get("/:id/hours/exceptions", doctorHoursExcController.readHoursExcByDoctorId);
 DoctorRouter.get("/:id/timeslot", doctorAppointmentsController.readTimeslots);
 DoctorRouter.get("/:id/services", doctorServicesController.readServices);
-// TODO
-// DoctorRouter.get("/:id/addresses", );
-// DoctorRouter.get("/:id/contacts", doctor:idController.readAll:id);
+DoctorRouter.get("/:id/addresses", doctorPublicController.readAddresses);
+DoctorRouter.get("/:id/contacts", doctorPublicController.readContacts);
 DoctorRouter.get("/:id/ratings", doctorRatingsController.readAllRatings);
-DoctorRouter.get("/:id/search", doctorSearchController.searchDoctors);
+DoctorRouter.get("/:id/search", doctorPublicController.searchDoctors);

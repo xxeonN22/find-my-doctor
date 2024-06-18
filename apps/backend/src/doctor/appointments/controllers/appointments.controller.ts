@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
   CredentialsError,
   NotFoundError,
+  authenticateUser,
   buildReadPagination,
   calculatePagination,
   checkPagination,
@@ -20,7 +21,6 @@ import { buildSortByAppointment, buildTimeFilter } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { SortOrder } from "@/types/enum";
 import { AppointmentManyResponse, TimeslotManyResponse } from "./types/data";
-import { doctorAuthController } from "@/doctor/auth/controllers/auth.controller";
 
 const readAllAppointment = async (req: Request, res: Response) => {
   const request = await parseRequest(readAppointmentsRequestSchema, req, res);
@@ -28,20 +28,20 @@ const readAllAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (userId === undefined) {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
 
   const filter: AppointmentFilter = {
-    doctorId: user.value.doctor.id,
+    doctorId: userDoctor.value.doctor.id,
     serviceName: request.query.service,
     ...buildTimeFilter(request.query),
     deletedAt: null,
@@ -124,7 +124,7 @@ const updateAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  if (!(await doctorAuthController.authenticateDoctor(req, undefined))) {
+  if (!(await authenticateUser(req, undefined))) {
     handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
@@ -166,7 +166,7 @@ const deleteAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  if (!(await doctorAuthController.authenticateDoctor(req, undefined))) {
+  if (!(await authenticateUser(req, undefined))) {
     handleRepositoryErrors(new CredentialsError(), res);
     return;
   }

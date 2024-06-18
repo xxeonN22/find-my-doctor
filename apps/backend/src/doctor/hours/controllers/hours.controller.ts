@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { doctorHoursRepository } from "../repositories";
-import { CredentialsError, NotFoundError, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import { CredentialsError, NotFoundError, authenticateUser, handleRepositoryErrors, parseRequest } from "@/utils/utils";
 import {
   createOpeningHoursRequestSchema,
   deleteRequestSchema,
@@ -8,22 +8,21 @@ import {
   updateOpeningHoursRequestSchema,
 } from "@/doctor/validation/validationSchemas";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
-import { doctorAuthController } from "@/doctor/auth/controllers/auth.controller";
 
 const readHours = async (req: Request, res: Response) => {
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
 
-  const hours = await doctorHoursRepository.readMany(user.value.doctor.id);
+  const hours = await doctorHoursRepository.readMany(userDoctor.value.doctor.id);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
@@ -53,19 +52,19 @@ const createHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
 
-  const hours = await doctorHoursRepository.createMany(request.body, user.value.doctor.id);
+  const hours = await doctorHoursRepository.createMany(request.body, userDoctor.value.doctor.id);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
@@ -80,14 +79,14 @@ const updateHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }
@@ -107,14 +106,14 @@ const deleteHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const user = await doctorAuthRepository.readDoctor(userId);
-  if (user.isErr || user.value.doctor === null) {
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
   }

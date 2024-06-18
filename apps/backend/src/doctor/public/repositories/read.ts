@@ -3,7 +3,7 @@ import prisma from "@/client";
 import { SearchResult, SearchFilter, SearchReadParams, Search } from "./types/data";
 import { CountResult } from "@/types/generic";
 
-export const readMany = async (filter: SearchFilter, params: SearchReadParams): SearchResult => {
+export const readDoctors = async (filter: SearchFilter, params: SearchReadParams): SearchResult => {
   try {
     return Result.ok(
       await prisma.$transaction(async (tx) => {

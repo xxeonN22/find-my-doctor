@@ -223,3 +223,24 @@ export const searchRequestSchema = z.object({
     ...paginationSchema,
   }),
 });
+
+export const readAddressRequestSchemas = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
+  query: z.object({
+    main: z.coerce.boolean().optional(),
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});
+
+export const readContactRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
+  query: z.object({
+    ...sortOrderSchema,
+    ...paginationSchema,
+  }),
+});

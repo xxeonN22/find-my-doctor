@@ -1,6 +1,6 @@
 import { Appointment, DoctorService } from "@prisma/client";
 import { DbResult } from "@/types/generic";
-import { PatientName } from "@/types/data";
+import { FilterByIds, PatientName } from "@/types/data";
 import { PrismaSortByPatient, SortByStartTime } from "@/doctor/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
@@ -13,12 +13,6 @@ export type AppointmentRead = Omit<Appointment, "doctorId"> & AppointmentService
 export type AppointmentReadResult = DbResult<AppointmentRead>;
 
 export type AppointmentReadManyResult = DbResult<AppointmentRead[]>;
-
-export type FilterByIds = {
-  id?: {
-    in: number[];
-  };
-};
 
 export type StartTimeFilter =
   | {

@@ -10,7 +10,7 @@ import { StartTimeFilter } from "@/doctor/appointments/repositories/types/data";
 import { DivideByDate, SortByRating, SortOrder } from "@/types/enum";
 import { SortByAppointments, SortBySearch } from "../types/enum";
 import { SortByRatingParams } from "@/types/data";
-import { PrismaSortBySearch } from "../search/repositories/types/data";
+import { PrismaSortBySearch } from "../public/repositories/types/data";
 import { ServiceSort } from "../services/repositories/types/data";
 
 type TimeDay = {
