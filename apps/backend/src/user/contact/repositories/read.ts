@@ -1,15 +1,13 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { ContactReadParams, ContactManyResult } from "./types/data";
+import { ContactReadParams, ContactManyResult, ContactFilter } from "./types/data";
 import { CountResult } from "@/types/generic";
 
-export const readMany = async (params: ContactReadParams, userId: number): ContactManyResult => {
+export const readMany = async (params: ContactReadParams, filter: ContactFilter): ContactManyResult => {
   try {
     return Result.ok(
       await prisma.contact.findMany({
-        where: {
-          userId,
-        },
+        where: filter,
         ...params.pagination,
         ...params.sort,
       }),
@@ -19,13 +17,11 @@ export const readMany = async (params: ContactReadParams, userId: number): Conta
   }
 };
 
-export const count = async (userId: number): CountResult => {
+export const count = async (filter: ContactFilter): CountResult => {
   try {
     return Result.ok(
       await prisma.contact.count({
-        where: {
-          userId,
-        },
+        where: filter,
       }),
     );
   } catch (err) {

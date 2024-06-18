@@ -3,8 +3,10 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
+import { User } from "@prisma/client";
 import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
 import { HashedPassword } from "@/types/data";
+import { userLoginRepository } from "@/user/login/repositories";
 
 const SALT_ROUNDS = 10;
 export const DEFAULT_LIMIT = 10;
@@ -163,4 +165,36 @@ export const buildReadPagination = (data: PaginationParams): ReadPaginated => {
     limit,
     page,
   };
+};
+
+/**
+ * Looks for userId in session, it should be there if the user successfuly logged in
+ * Based on the userId fetches User and Login, if password is also supplied checks if it's the correct one
+ *
+ * @param req
+ * @param password
+ * @returns User if successful authenticated, undefined otherwise
+ */
+export const authenticateUser = async (req: Request, password: Optional<string>): Promise<Optional<User>> => {
+  if (!req.session.userId) {
+    return undefined;
+  }
+
+  const user = await userLoginRepository.readUserLogin(req.session.userId);
+  if (user.isErr || !user.value.login) {
+    return undefined;
+  }
+
+  if (password) {
+    const dbPassword = {
+      salt: user.value.login.salt,
+      password: user.value.login.password,
+    };
+
+    if (!(await checkPassword(dbPassword, password))) {
+      return undefined;
+    }
+  }
+
+  return user.value;
 };

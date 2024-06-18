@@ -12,12 +12,9 @@ export type Password = {
   password: string;
 };
 
-export type PasswordOptional = {
-  salt?: string;
-  password?: string;
-};
+export type PasswordOptional = Partial<Password>;
 
-export type LoginResult = DbResult<Password>;
+export type LoginResult = DbResult<Login>;
 
 export type LoginUpdateData = LoginUpdate & PasswordOptional;
 

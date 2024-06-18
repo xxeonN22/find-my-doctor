@@ -86,9 +86,6 @@ export const updateContactRequestSchema = z.object({
 });
 
 export const loginRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.object({
     password: z.string().min(5).max(255),
     username: z.string().min(3).max(255),

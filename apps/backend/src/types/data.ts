@@ -34,6 +34,12 @@ export type SortParams = {
   sort: Sort;
 };
 
+export type FilterByIds = {
+  id?: {
+    in: number[];
+  };
+};
+
 export type Id = {
   id: number;
 };

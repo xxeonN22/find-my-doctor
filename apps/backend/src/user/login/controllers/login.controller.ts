@@ -1,0 +1,50 @@
+import { Request, Response } from "express";
+import { userLoginRepository } from "../repositories";
+import { CredentialsError, authenticateUser, checkPassword, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import { loginRequestSchema, updateLoginRequestSchema } from "@/user/validation/validationSchemas";
+
+export const userLogin = async (req: Request, res: Response) => {
+  const request = await parseRequest(loginRequestSchema, req, res);
+  if (!request) {
+    return;
+  }
+
+  const login = await userLoginRepository.read(request.body.username);
+  if (login.isErr) {
+    handleRepositoryErrors(login.error, res);
+    return;
+  }
+
+  const dbPassword = {
+    salt: login.value.salt,
+    password: login.value.password,
+  };
+
+  if (!(await checkPassword(dbPassword, request.body.password))) {
+    handleRepositoryErrors(new CredentialsError("Incorrect password"), res);
+    return;
+  }
+
+  req.session.userId = login.value.userId;
+  res.status(201).send();
+};
+
+export const userLoginUpdate = async (req: Request, res: Response) => {
+  const request = await parseRequest(updateLoginRequestSchema, req, res);
+  if (!request) {
+    return;
+  }
+
+  const user = await authenticateUser(req, request.body.password);
+  if (!user) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
+
+  res.status(200).send();
+};
+
+export const userLoginController = {
+  userLogin,
+  userLoginUpdate,
+};
