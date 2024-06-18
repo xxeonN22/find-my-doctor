@@ -14,29 +14,26 @@ export type SearchFilter = {
         zip?: string;
       };
     };
+    deletedAt: null;
   };
   focus?: string;
 };
 
-type SortBySearch = {
-  orderBy?: {
-    user?: {
-      name?: Sort;
-      surname?: Sort;
-      address?: {
-        city?: Sort;
-        state?: Sort;
-      };
-    };
-    focus?: Sort;
-    stats?: {
-      rating?: Sort;
-    };
+export type PrismaSortBySearch = {
+  user?: {
+    name?: Sort;
+    surname?: Sort;
+  };
+  focus?: Sort;
+  stats?: {
+    rating?: Sort;
   };
 };
 
-export type AppointmentReadParams = {
-  sort: SortBySearch;
+export type SearchReadParams = {
+  sort: {
+    orderBy?: PrismaSortBySearch;
+  };
   pagination?: PrismaPagination;
 };
 

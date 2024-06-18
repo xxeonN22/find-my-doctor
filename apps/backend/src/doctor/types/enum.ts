@@ -7,7 +7,7 @@ export enum SortByAppointments {
   createdAt = "createdAt",
 }
 
-export enum SortByServices {
+export enum SortByService {
   serviceName = "serviceName",
   createdAt = "createdAt",
   duration = "duration",

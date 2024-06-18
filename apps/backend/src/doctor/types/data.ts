@@ -1,38 +1,38 @@
 import { Appointment, DoctorService } from "@prisma/client";
 import { Sort } from "@/types/data";
 import { DivideByDate, SortOrder } from "@/types/enum";
-import { SortByAppointments } from "./enum";
+import { SortByAppointments, SortBySearch, SortByService } from "./enum";
 
-export type SortByPatient = {
-  orderBy?: {
-    patient?: {
-      user?: {
-        name?: Sort;
-        surname?: Sort;
-      };
+export type PrismaSortByPatient = {
+  patient?: {
+    user?: {
+      name?: Sort;
+      surname?: Sort;
     };
-    service?: {
-      serviceName?: Sort;
-    };
-    startTime?: Sort;
-    endTime?: Sort;
-    createdAt?: Sort;
   };
+  service?: {
+    serviceName?: Sort;
+  };
+  startTime?: Sort;
+  endTime?: Sort;
+  createdAt?: Sort;
 };
 
-export type SortByRating = {
-  orderBy?: {
-    patient?: {
-      user?: {
-        name?: Sort;
-        surname?: Sort;
-      };
-      stats?: {
-        rating?: Sort;
-      };
+export type SortByStartTime = {
+  startTime: Sort;
+};
+
+export type PrismaSortByRating = {
+  patient?: {
+    user?: {
+      name?: Sort;
+      surname?: Sort;
     };
-    createdAt?: Sort;
   };
+  stats?: {
+    rating?: Sort;
+  };
+  createdAt?: Sort;
 };
 
 export type AppointmentIdLess = Omit<Appointment, "doctorId" | "patientId" | "serviceId">;
@@ -44,12 +44,17 @@ export type TimeFilterParams = {
   divide?: DivideByDate;
 };
 
-export type PaginationParams = {
-  page?: number;
-  limit?: number;
-};
-
 export type SortByAppointmentParams = {
   sort?: SortByAppointments;
+  order?: SortOrder;
+};
+
+export type SortBySearchParams = {
+  sort?: SortBySearch;
+  order?: SortOrder;
+};
+
+export type SortByServiceParams = {
+  sort?: SortByService;
   order?: SortOrder;
 };

@@ -3,7 +3,7 @@ import { DbResult } from "@/types/generic";
 import { Sort, Id } from "@/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
-export type HoursExcCreate = Omit<OpeningHoursException, "doctorId">;
+export type HoursExcCreate = Omit<OpeningHoursException, "doctorId" | "id">;
 
 export type HoursExcId = HoursExcCreate & Id;
 
@@ -15,10 +15,10 @@ export type HoursExcResult = DbResult<OpeningHoursException>;
 export type HoursExcResultMany = DbResult<OpeningHoursException[]>;
 
 export type HoursExcFilter = {
+  doctorId: number;
   date?: {
-    gte?: Date;
+    gt?: Date;
   };
-  deletedAt: null;
 };
 
 export type HoursExcParams = {

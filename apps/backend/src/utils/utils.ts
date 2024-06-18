@@ -3,10 +3,12 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-import { ReadPaginated } from "@/types/generic";
+import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
 import { HashedPassword } from "@/types/data";
 
 const SALT_ROUNDS = 10;
+export const DEFAULT_LIMIT = 10;
+export const DEFAULT_PAGE = 0;
 
 export class NotFoundError extends Error {}
 export class InternalError extends Error {}
@@ -104,4 +106,61 @@ export const hashPassword = async (password: string): Promise<HashedPassword> =>
 export const checkPassword = async (dbPassword: HashedPassword, gotPassword: string): Promise<boolean> => {
   const hashedPassword = await bcrypt.hash(gotPassword, dbPassword.salt);
   return hashedPassword === dbPassword.password;
+};
+
+/**
+ * Checks if the limit is valid (or uses default) then fetches number of elements to calculate pages
+ * Page will be 0 if there is not enough pages
+ * Sends error if there is a problem
+ *
+ * @param filter should filter out the result your don't want to count
+ * @param pagination requested pagination
+ * @param res Response for handling errors
+ * @returns Pagination if successful, undefined otherwise (errors will be handled)
+ */
+export const checkPagination = async <T>(
+  callback: CountCallback<T>,
+  filter: T,
+  pagination: Partial<ReadPaginated>,
+  res: Response,
+): Promise<Optional<Pagination>> => {
+  let limit = DEFAULT_LIMIT;
+  if (pagination.limit) {
+    limit = pagination.limit;
+  }
+
+  const count = await callback(filter);
+  if (count.isErr) {
+    handleRepositoryErrors(count.error, res);
+    return undefined;
+  }
+
+  const total = Math.ceil(count.value / limit);
+  let page = pagination.page ?? 0;
+  if (page < 0 || page > total) {
+    page = 0;
+  }
+
+  return {
+    total,
+    page,
+  };
+};
+
+export const buildReadPagination = (data: PaginationParams): ReadPaginated => {
+  let limit = DEFAULT_LIMIT;
+  let page = DEFAULT_PAGE;
+
+  if (data.limit) {
+    limit = data.limit;
+  }
+
+  if (data.page) {
+    page = data.page;
+  }
+
+  return {
+    limit,
+    page,
+  };
 };

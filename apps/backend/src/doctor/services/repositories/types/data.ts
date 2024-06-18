@@ -24,14 +24,14 @@ export type ServiceResult = DbResult<DoctorService>;
 export type ServiceResultMany = DbResult<DoctorService[]>;
 
 export type ServiceSort = {
-  orderBy?: {
-    serviceName?: Sort;
-    createdAt?: Sort;
-    duration?: Sort;
-  };
+  serviceName?: Sort;
+  createdAt?: Sort;
+  duration?: Sort;
 };
 
 export type ServiceParams = {
-  sort: ServiceSort;
+  sort?: {
+    orderBy?: ServiceSort;
+  };
   pagination?: PrismaPagination;
 };

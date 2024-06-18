@@ -2,9 +2,11 @@ import { z } from "zod";
 import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { Day, SortByRating } from "@/types/enum";
 import { hoursSchema } from "@/doctor/types/zod";
-import { SortByAppointments, SortByServices } from "@/doctor/types/enum";
+import { SortByAppointments, SortBySearch, SortByService } from "@/doctor/types/enum";
 
-export const deleteRequestSchema = idArrSchema;
+export const deleteRequestSchema = z.object({
+  query: idArrSchema,
+});
 
 export const registerDoctorRequestSchema = z.object({
   body: z.object({
@@ -132,7 +134,7 @@ export const updateAppointmentsRequestSchema = z.object({
 export const readServicesRequestSchema = z.object({
   query: z.object({
     ...sortOrderSchema,
-    sort: z.nativeEnum(SortByServices).optional(),
+    sort: z.nativeEnum(SortByService).optional(),
     ...paginationSchema,
   }),
 });
@@ -150,7 +152,7 @@ export const createServicesRequestSchema = z.object({
 export const updateServicesRequestSchema = z.object({
   body: z.array(
     z.object({
-      serviceId: z.coerce.number().positive(),
+      id: z.coerce.number().positive(),
       serviceName: z.string().min(1).max(255).optional(),
       duration: z.coerce.number().positive().max(1440).optional(),
       description: z.string().min(1).max(255).optional(),
@@ -167,6 +169,9 @@ export const readRatingsRequestSchema = z.object({
 });
 
 export const readHoursExcPubRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
   query: z.object({
     ...sortOrderSchema,
     ...paginationSchema,
@@ -183,9 +188,12 @@ export const readTimeslotsRequestSchema = z.object({
 });
 
 export const readServicesPubRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
   query: z.object({
     ...sortOrderSchema,
-    sort: z.nativeEnum(SortByServices),
+    sort: z.nativeEnum(SortByService),
     ...paginationSchema,
   }),
 });
@@ -203,7 +211,7 @@ export const readRatingsPubRequestSchema = z.object({
 export const searchRequestSchema = z.object({
   query: z.object({
     ...sortOrderSchema,
-    sort: z.nativeEnum(SortByRating).optional(),
+    sort: z.nativeEnum(SortBySearch).optional(),
     name: z.string().min(1).max(255).optional(),
     surname: z.string().min(1).max(255).optional(),
     focus: z.string().min(1).max(255).optional(),

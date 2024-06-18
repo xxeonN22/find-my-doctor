@@ -8,7 +8,6 @@ export type DbResult<T> = Promise<Result<T>>;
 export type Pagination = {
   page: number;
   total: number;
-  limit: number;
 };
 
 export type ReadPaginated = {
@@ -65,4 +64,13 @@ export type GenericDoctorNameFilter = {
   };
 };
 
+export type PaginationParams = {
+  page?: number;
+  limit?: number;
+};
+
+export type Optional<T> = T | undefined;
+
 export type CountResult = DbResult<number>;
+
+export type CountCallback<T> = (filter: T) => CountResult;

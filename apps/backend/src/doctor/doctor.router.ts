@@ -1,9 +1,48 @@
 import { Router } from "express";
-import { appointmentControllers } from "@/doctor/appointments/controllers/appointments.controller";
+import { doctorAppointmentsController } from "@/doctor/appointments/controllers/appointments.controller";
 import { doctorAuthController } from "./auth/controllers/auth.controller";
+import { doctorHoursController } from "./hours/controllers/hours.controller";
+import { doctorHoursExcController } from "./hoursExceptions/controllers/hoursExceptions.controller";
+import { doctorServicesController } from "./services/controllers/services.controller";
+import { doctorRatingsController } from "./ratings/controllers/ratings.controller";
+import { doctorSearchController } from "./search/controllers/search.controller";
 
 export const DoctorRouter = Router();
 
+DoctorRouter.get("/", doctorAuthController.readDoctor);
 DoctorRouter.put("/", doctorAuthController.updateDoctor);
-DoctorRouter.get("/:id/timeslots", appointmentControllers.readTimeslots);
+DoctorRouter.delete("/", doctorAuthController.deleteDoctor);
+
 DoctorRouter.post("/register", doctorAuthController.registerDoctor);
+
+DoctorRouter.get("/hours", doctorHoursController.readHours);
+DoctorRouter.post("/hours", doctorHoursController.createHours);
+DoctorRouter.put("/hours", doctorHoursController.updateHours);
+DoctorRouter.delete("/hours", doctorHoursController.deleteHours);
+
+DoctorRouter.get("/hours/exceptions", doctorHoursExcController.readHoursExceptions);
+DoctorRouter.post("/hours/exceptions", doctorHoursExcController.createHoursExceptions);
+DoctorRouter.put("/hours/exceptions", doctorHoursExcController.updateHoursExceptions);
+DoctorRouter.delete("/hours/exceptions", doctorHoursExcController.deleteHoursExceptions);
+
+DoctorRouter.get("/appointments", doctorAppointmentsController.readAllAppointment);
+DoctorRouter.put("/appointments", doctorAppointmentsController.updateAppointments);
+DoctorRouter.delete("/appointments", doctorAppointmentsController.deleteAppointments);
+
+DoctorRouter.get("/services", doctorServicesController.readServices);
+DoctorRouter.post("/services", doctorServicesController.createServices);
+DoctorRouter.put("/services", doctorServicesController.updateServices);
+DoctorRouter.delete("/services", doctorServicesController.deleteAppointments);
+
+DoctorRouter.get("/ratings", doctorRatingsController.readAllRatings);
+
+DoctorRouter.get("/:id", doctorAuthController.readDoctorById);
+DoctorRouter.get("/:id/hours", doctorHoursController.readhoursByDoctorId);
+DoctorRouter.get("/:id/hours/exceptions", doctorHoursExcController.readHoursExcByDoctorId);
+DoctorRouter.get("/:id/timeslot", doctorAppointmentsController.readTimeslots);
+DoctorRouter.get("/:id/services", doctorServicesController.readServices);
+// TODO
+// DoctorRouter.get("/:id/addresses", );
+// DoctorRouter.get("/:id/contacts", doctor:idController.readAll:id);
+DoctorRouter.get("/:id/ratings", doctorRatingsController.readAllRatings);
+DoctorRouter.get("/:id/search", doctorSearchController.searchDoctors);

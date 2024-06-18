@@ -1,25 +1,26 @@
 import type { Request, Response } from "express";
-import { CredentialsError, calculatePagination, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import {
+  CredentialsError,
+  NotFoundError,
+  buildReadPagination,
+  calculatePagination,
+  checkPagination,
+  handleRepositoryErrors,
+  parseRequest,
+} from "@/utils/utils";
 import { doctorAppointmentsRepository } from "../repositories";
 import {
+  deleteRequestSchema,
   readAppointmentsRequestSchema,
   readTimeslotsRequestSchema,
   updateAppointmentsRequestSchema,
 } from "@/doctor/validation/validationSchemas";
-import { AppointmentFilter, AppointmentReadParams, TimeslotFilter } from "../repositories/types/data";
-import { buildPagination, buildSortByAppointment, buildTimeFilter } from "@/doctor/utils/utils";
+import { AppointmentFilter, TimeslotFilter } from "../repositories/types/data";
+import { buildSortByAppointment, buildTimeFilter } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { SortOrder } from "@/types/enum";
 import { AppointmentManyResponse, TimeslotManyResponse } from "./types/data";
 import { doctorAuthController } from "@/doctor/auth/controllers/auth.controller";
-
-const buildStartTimeOrder = (order: SortOrder) => ({
-  sort: {
-    orderBy: {
-      startTime: order,
-    },
-  },
-});
 
 const readAllAppointment = async (req: Request, res: Response) => {
   const request = await parseRequest(readAppointmentsRequestSchema, req, res);
@@ -27,22 +28,37 @@ const readAllAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  if (!(await doctorAuthController.authenticateDoctor(req))) {
+  const userId = await doctorAuthController.authenticateDoctor(req, undefined);
+  if (userId === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const pagination = buildPagination(request.query);
-
-  const params = {
-    sort: buildSortByAppointment(request.query),
-    pagination: calculatePagination(pagination),
-  };
+  const user = await doctorAuthRepository.readDoctor(userId);
+  if (user.isErr || user.value.doctor === null) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
 
   const filter: AppointmentFilter = {
+    doctorId: user.value.doctor.id,
     serviceName: request.query.service,
     ...buildTimeFilter(request.query),
     deletedAt: null,
+  };
+
+  const resultPagination = await checkPagination(doctorAppointmentsRepository.count, filter, request.query, res);
+  if (resultPagination === undefined) {
+    return;
+  }
+
+  const readPagination = buildReadPagination(request.query);
+
+  const params = {
+    sort: {
+      orderBy: buildSortByAppointment(request.query),
+    },
+    pagination: calculatePagination(readPagination),
   };
 
   const appointments = await doctorAppointmentsRepository.readMany(filter, params);
@@ -51,20 +67,11 @@ const readAllAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const total = await doctorAppointmentsRepository.count(filter);
-  if (total.isErr) {
-    handleRepositoryErrors(total.error, res);
-    return;
-  }
-
   const appointmentsResponse: AppointmentManyResponse = appointments.value;
 
   res.status(200).send({
     appointments: appointmentsResponse,
-    pagination: {
-      page: pagination.page,
-      total,
-    },
+    pagination: resultPagination,
   });
 };
 
@@ -88,7 +95,16 @@ const readTimeslots = async (req: Request, res: Response) => {
     deletedAt: null,
   };
 
-  const params: AppointmentReadParams = buildStartTimeOrder(SortOrder.asc);
+  const readPagination = buildReadPagination({});
+
+  const params = {
+    sort: {
+      orderBy: {
+        startTime: SortOrder.asc,
+      },
+    },
+    pagination: calculatePagination(readPagination),
+  };
 
   const timeslots = await doctorAppointmentsRepository.readMany(filter, params);
   if (timeslots.isErr) {
@@ -101,11 +117,6 @@ const readTimeslots = async (req: Request, res: Response) => {
   res.status(200).send(timeslotsResponse);
 };
 
-export const appointmentControllers = {
-  readAllAppointment,
-  readTimeslots,
-};
-
 const updateAppointments = async (req: Request, res: Response) => {
   const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
 
@@ -113,7 +124,7 @@ const updateAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  if (!(await doctorAuthController.authenticateDoctor(req))) {
+  if (!(await doctorAuthController.authenticateDoctor(req, undefined))) {
     handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
@@ -130,7 +141,14 @@ const updateAppointments = async (req: Request, res: Response) => {
     },
     deletedAt: null,
   };
-  const params = buildStartTimeOrder(SortOrder.asc);
+
+  const params = {
+    sort: {
+      orderBy: {
+        startTime: SortOrder.asc,
+      },
+    },
+  };
 
   const appointments = await doctorAppointmentsRepository.readMany(filter, params);
   if (appointments.isErr) {
@@ -142,38 +160,24 @@ const updateAppointments = async (req: Request, res: Response) => {
 };
 
 const deleteAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
+  const request = await parseRequest(deleteRequestSchema, req, res);
 
   if (request === null) {
     return;
   }
 
-  if (!(await doctorAuthController.authenticateDoctor(req))) {
+  if (!(await doctorAuthController.authenticateDoctor(req, undefined))) {
     handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
 
-  const updateResult = await doctorAppointmentsRepository.updateMany(request.body);
-  if (updateResult.isErr) {
-    handleRepositoryErrors(updateResult.error, res);
-    return;
-  }
-
-  const filter: AppointmentFilter = {
-    id: {
-      in: request.body.map((ids) => ids.id),
-    },
-    deletedAt: null,
-  };
-  const params = buildStartTimeOrder(SortOrder.asc);
-
-  const appointments = await doctorAppointmentsRepository.readMany(filter, params);
+  const appointments = await doctorAppointmentsRepository.removeMany(request.query);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;
   }
 
-  res.status(200).send(appointments.value);
+  res.status(200).send();
 };
 
 export const doctorAppointmentsController = {

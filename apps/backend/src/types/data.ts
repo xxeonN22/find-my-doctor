@@ -1,4 +1,5 @@
 import { User } from "@prisma/client";
+import { SortByRating, SortOrder } from "./enum";
 
 export type DoctorName = {
   doctor: {
@@ -18,6 +19,11 @@ export type PatientName = {
       surname: string;
     };
   };
+};
+
+export type SortByRatingParams = {
+  sort?: SortByRating;
+  order?: SortOrder;
 };
 
 export type Username = Pick<User, "name" | "surname">;
