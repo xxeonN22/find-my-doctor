@@ -2,7 +2,7 @@ import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
 import PasswordChange from "@/components/PasswordChange/PassswordChange";
-import OfficeHours from "./OfficeHours";
+import OfficeHours from "./OfficeHours/OfficeHours";
 import Examinations from "./Examinations";
 
 const DoctorPersonalProfilePage = () => (
