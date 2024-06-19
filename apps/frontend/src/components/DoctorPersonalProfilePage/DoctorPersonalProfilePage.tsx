@@ -3,7 +3,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
 import PasswordChange from "@/components/PasswordChange/PassswordChange";
 import OfficeHours from "./OfficeHours/OfficeHours";
-import Examinations from "./Examinations";
+import Examinations from "./Examinations/Examinations";
 
 const DoctorPersonalProfilePage = () => (
   <Tabs defaultValue="account">
