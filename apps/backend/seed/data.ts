@@ -1,36 +1,46 @@
 import { faker } from "@faker-js/faker/locale/cs_CZ";
 import {
-  DoctorFocus,
-  Service,
-  User,
   Contact,
   Address,
-  Patient,
-  LikedDoctor,
-  Doctor,
-  DoctorService,
-  DoctorStats,
-  Rating,
   OpeningHours,
   OpeningHoursException,
-  Appointment,
   Login,
-} from "./types";
+} from "@prisma/client";
 import { ContactKind, Day } from "@/types/enum";
+import {
+  AppointmentCreate,
+  CreateLength,
+  DoctorServiceCreate,
+  DoctorWithInfo,
+  RatingCreate,
+  Service,
+} from "./types"
+import bcrypt from "bcrypt";
 
-const NUMBER_OF_USERS = 10;
-const NUMBER_OF_CONTACTS = 20;
-const NUMBER_OF_ADDRESSES = 20;
-const NUMBER_OF_DOCTORS = 5;
-const NUMBER_OF_PATIENTS = 5;
-const NUMBER_OF_LIKED_DOCTORS = 10;
-const NUMBER_OF_DOCTOR_SERVICES = 10;
-const NUMBER_OF_DOCTOR_STATS = 5;
-const NUMBER_OF_RATINGS = 20;
-const NUMBER_OF_OPENING_HOURS_EXCEPTIONS = 10;
-const NUMBER_OF_APPOINTMENTS = 30;
 
-const slovakCzechStreets = [
+faker.seed(0);
+
+const SALT_ROUNDS = 10;
+
+export const NUMBER_OF_USERS = 20;
+export const NUMBER_OF_CONTACTS = 20;
+export const NUMBER_OF_ADDRESSES = 20;
+export const NUMBER_OF_DOCTORS = 10;
+export const NUMBER_OF_PATIENTS = 10;
+export const NUMBER_OF_LIKED_DOCTORS = 10;
+export const NUMBER_OF_DOCTOR_SERVICES = 10;
+export const NUMBER_OF_DOCTOR_STATS = 5;
+export const NUMBER_OF_RATINGS = 20;
+export const NUMBER_OF_OPENING_HOURS_EXCEPTIONS = 10;
+export const MAX_APPOINTMENTS = 4;
+
+export const PATIENT_MAX_CONTACTS = 2;
+export const PATIENT_MAX_ADDRESSES = 2;
+
+export const DOCTOR_MAX_CONTACTS = 3;
+export const DOCTOR_MAX_ADDRESSES = 4;
+
+export const slovakCzechStreets = [
   "Namestie SNP",
   "Stefanikova ulica",
   "Hlavna ulica",
@@ -45,301 +55,120 @@ const slovakCzechStreets = [
   "Malostranske namesti",
 ];
 
-const generateAddressesData = (numberOfAddresses: number): Address[] => {
-  let addresses: Address[] = [];
-
-  for (let userId = 1; userId <= NUMBER_OF_USERS; userId += 1) {
-    addresses = [
-      ...addresses,
-      {
-        id: addresses.length + 1,
-        state: faker.helpers.arrayElement(["Slovakia", "Czech Republic"]),
-        city: faker.location.city(),
-        street: `${faker.helpers.arrayElement(slovakCzechStreets)} ${faker.number.int({ min: 1, max: 100 })}`,
-        zip: faker.location.zipCode(),
-        isMain: true,
-        info: faker.lorem.sentence(),
-        userId: { id: userId },
-      },
-    ];
+export const creatRandomLength = (max: number): CreateLength => {
+  return {
+    length: faker.number.int({max: PATIENT_MAX_CONTACTS})
   }
+}
 
-  for (let i = 1; i <= numberOfAddresses - NUMBER_OF_USERS; i += 1) {
-    addresses = [
-      ...addresses,
-      {
-        id: addresses.length + 1,
-        state: faker.helpers.arrayElement(["Slovakia", "Czech Republic"]),
-        city: faker.location.city(),
-        street: `${faker.helpers.arrayElement(slovakCzechStreets)} ${faker.number.int({ min: 1, max: 100 })}`,
-        zip: faker.location.zipCode(),
-        isMain: faker.datatype.boolean(),
-        info: faker.lorem.sentence(),
-        userId: { id: faker.number.int({ min: 1, max: NUMBER_OF_USERS }) },
-      },
-    ];
+export const generateAddressData = (userId: number): Omit<Address, "id"> => {
+  return {
+    state: faker.helpers.arrayElement(["Slovakia", "Czech Republic"]),
+    city: faker.location.city(),
+    street: `${faker.helpers.arrayElement(slovakCzechStreets)} ${faker.number.int({ min: 1, max: 100 })}`,
+    zip: faker.location.zipCode(),
+    isMain: true,
+    info: faker.number.int({min: 0, max: 3}) ? faker.lorem.sentence() : null,
+    userId
   }
-
-  return addresses;
 };
 
-const generateContactsData = (numberOfContacts: number): Contact[] => {
-  let contacts: Contact[] = [];
+const generatePhoneNumber = () => {
+    const phoneRegExpCzech = "+420 [0-9]{3} [0-9]{3} [0-9]{3}";
+    const phoneRegExpSlovak = "+421 [0-9]{3} [0-9]{3} [0-9]{3}";
 
-  const phoneRegExpCzech = "+420 [0-9]{3} [0-9]{3} [0-9]{3}";
-  const phoneRegExpSlovak = "+421 [0-9]{3} [0-9]{3} [0-9]{3}";
-
-  const generatePhoneNumber = () => {
     const chosenPattern = faker.helpers.arrayElement([phoneRegExpCzech, phoneRegExpSlovak]);
+
     return faker.helpers.fromRegExp(chosenPattern);
   };
 
-  for (let userId = 1; userId <= NUMBER_OF_USERS; userId += 1) {
-    const kind = faker.helpers.arrayElement(Object.values(ContactKind));
-    const description = kind === "EMAIL" ? faker.internet.email() : generatePhoneNumber();
 
-    contacts = [
-      ...contacts,
-      {
-        id: contacts.length + 1,
-        kind,
-        description,
-        userId: { id: userId },
-      },
-    ];
-  }
 
-  for (let i = 1; i <= numberOfContacts - NUMBER_OF_USERS; i += 1) {
-    const kind = faker.helpers.arrayElement(Object.values(ContactKind));
-    const description = kind === "EMAIL" ? faker.internet.email() : generatePhoneNumber();
+export const generateContactData = (userId: number): Omit<Contact, "id"> => {
+  const kind = faker.helpers.arrayElement(Object.values(ContactKind));
 
-    contacts = [
-      ...contacts,
-      {
-        id: contacts.length + 1,
-        kind,
-        description,
-        userId: { id: faker.number.int({ min: 1, max: NUMBER_OF_USERS }) },
-      },
-    ];
-  }
 
-  return contacts;
-};
+  return {
+    kind,
+    contact: kind === "EMAIL" ? faker.internet.email() : generatePhoneNumber(),
+    description: faker.number.int({min: 0, max: 3}) ? faker.lorem.sentence() : null,
+    userId,
+  }  
+}
 
-const generateUsersData = (): User[] => {
-  let users: User[] = [];
-  for (let i = 1; i <= NUMBER_OF_PATIENTS; i += 1) {
-    users = [
-      ...users,
-      {
-        id: users.length + 1,
-        userType: "PATIENT",
-        name: faker.person.firstName(),
-        surname: faker.person.lastName(),
-        isGuest: faker.helpers.maybe(() => true, { probability: 0.2 }) ?? false,
-        patient: {
-          id: i,
-        },
-        doctor: undefined,
-      },
-    ];
-  }
-
-  for (let i = 1; i <= NUMBER_OF_DOCTORS; i += 1) {
-    users = [
-      ...users,
-      {
-        id: users.length + 1,
-        userType: "DOCTOR",
-        name: faker.person.firstName(),
-        surname: faker.person.lastName(),
-        isGuest: false,
-        patient: undefined,
-        doctor: {
-          id: i,
-        },
-      },
-    ];
-  }
-
-  return users;
-};
-
-const generatePatientsData = (numberOfPatients: number): Patient[] => {
-  let patients: Patient[] = [];
-  for (let i = 1; i <= numberOfPatients; i += 1) {
-    patients = [
-      ...patients,
-      {
-        id: i,
-        userId: {
-          id: i,
-        },
-      },
-    ];
-  }
-  return patients;
-};
-
-const generateDoctorsData = (numberOfDoctors: number): Doctor[] => {
-  let doctors: Doctor[] = [];
-  for (let i = 1; i <= numberOfDoctors; i += 1) {
-    doctors = [
-      ...doctors,
-      {
-        id: i,
-        degreeBefore: "MUDr.",
-        focus: faker.helpers.arrayElement(Object.values(DoctorFocus)),
-        stats: {
-          id: i,
-        },
-        userId: {
-          id: NUMBER_OF_PATIENTS + i,
-        },
-      },
-    ];
-  }
-  return doctors;
-};
-
-const generateLikedDoctorsData = (numberOfLikedDoctors: number): LikedDoctor[] => {
-  let likedDoctors: LikedDoctor[] = [];
-  for (let i = 1; i <= numberOfLikedDoctors; i += 1) {
-    likedDoctors = [
-      ...likedDoctors,
-      {
-        id: i,
-        doctorId: { id: faker.number.int({ min: 1, max: NUMBER_OF_DOCTORS }) },
-        patientId: { id: faker.number.int({ min: 1, max: NUMBER_OF_PATIENTS }) },
-      },
-    ];
-  }
-  return likedDoctors;
-};
-
-const generateDoctorServicesData = (
-  numberOfDoctorServices: number,
-): { doctorServices: DoctorService[]; doctorServiceMap: Record<number, DoctorService[]> } => {
-  let doctorServices: DoctorService[] = [];
-  const doctorServiceMap: Record<number, DoctorService[]> = {};
+export const generateDoctorServiceData = (doctorId: number): DoctorServiceCreate => {
   const durations = [10, 20, 30, 40, 50, 60];
 
-  for (let i = 1; i <= numberOfDoctorServices; i += 1) {
-    const doctorId = faker.number.int({ min: 1, max: NUMBER_OF_DOCTORS });
-    const service = {
-      id: i,
-      name: faker.helpers.arrayElement(Object.values(Service)),
+  return {
+      serviceName: faker.helpers.arrayElement(Object.values(Service)),
       duration: faker.helpers.arrayElement(durations),
       description: faker.lorem.sentence(),
-      doctorId: { id: doctorId },
-    };
-    doctorServices = [...doctorServices, service];
+      doctorId
+  }
+};
 
-    if (!doctorServiceMap[doctorId]) {
-      doctorServiceMap[doctorId] = [];
+export const generateRatingsData = (doctorId: number, patientId: number): RatingCreate => {
+    return {
+      rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
+      text: faker.number.int({max: 3}) ? faker.lorem.sentence() : undefined,
+      doctorId,
+      patientId
     }
-    doctorServiceMap[doctorId].push(service);
-  }
-
-  return { doctorServices, doctorServiceMap };
 };
 
-const generateDoctorStatsData = (numberOfDoctorStats: number): DoctorStats[] => {
-  let doctorStats: DoctorStats[] = [];
-  for (let i = 1; i <= numberOfDoctorStats; i += 1) {
-    doctorStats = [
-      ...doctorStats,
-      {
-        id: i,
-        rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
-        doctorId: {
-          id: i,
-        },
-      },
-    ];
-  }
-  return doctorStats;
-};
-
-const generateRatingsData = (numberOfRatings: number): Rating[] => {
-  let ratings: Rating[] = [];
-  for (let i = 1; i <= numberOfRatings; i += 1) {
-    ratings = [
-      ...ratings,
-      {
-        id: i,
-        rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
-        text: faker.lorem.sentence(),
-        doctorId: { id: faker.number.int({ min: 1, max: NUMBER_OF_DOCTORS }) },
-        patientId: { id: faker.number.int({ min: 1, max: NUMBER_OF_PATIENTS }) },
-      },
-    ];
-  }
-  return ratings;
-};
-
-const generateRandomTime = (startHour: number, endHour: number): string => {
+const generateRandomTime = (startHour: number, endHour: number): Date => {
   const hour = faker.number.int({ min: startHour, max: endHour });
   const minute = faker.helpers.arrayElement([0, 30]);
-  return `1970-01-01T${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}:00.000Z`;
+
+  const result = new Date(0);
+  result.setHours(hour, minute);
+
+  return result;
 };
 
-const generateOpeningHoursData = (
-  numberOfDoctors: number,
-): { openingHours: OpeningHours[]; doctorOpeningHoursMap: Record<number, OpeningHours[]> } => {
-  let idCounter = 1;
-  const doctorOpeningHoursMap: Record<number, OpeningHours[]> = {};
+export const generateOpeningHoursData = (doctorId: number): Omit<OpeningHours, "id">[] => {
+  const numberOfDays = faker.number.int({ min: 1, max: 7 });
+  
+  let days = Object.values(Day);
+  days = faker.helpers.shuffle(days).slice(0, numberOfDays);
 
-  const openingHours = Array.from({ length: numberOfDoctors }, (_, doctorId) => {
-    let days = Object.values(Day);
-    const numberOfDays = faker.number.int({ min: 1, max: 7 });
-
-    days = faker.helpers.shuffle(days).slice(0, numberOfDays);
-
-    const hours = days.map((day) => {
-      const openingHour = {
-        id: idCounter,
-        day,
-        from: generateRandomTime(8, 10),
-        to: generateRandomTime(14, 18),
-        doctorId: { id: doctorId + 1 },
-      };
-      idCounter += 1;
-      return openingHour;
-    });
-
-    doctorOpeningHoursMap[doctorId + 1] = hours;
-    return hours;
-  }).flat();
-
-  return { openingHours, doctorOpeningHoursMap };
+  return days.map((day) => {
+    return {
+      day,
+      from: generateRandomTime(6, 10),
+      to: generateRandomTime(12, 16),
+      doctorId,
+    };
+  });
 };
 
-const generateOpeningHoursExceptionsData = (
-  numberOfOpeningHoursExceptions: number,
-  doctorOpeningHoursMap: Record<number, OpeningHours[]>,
-): OpeningHoursException[] => {
-  let openingHoursExceptions: OpeningHoursException[] = [];
+export const generateOpeningHoursExceptionsData = (doctorId: number): Omit<OpeningHoursException, "id"> => {
+  const date = faker.date.future();
+  const from = faker.number.int({min: 6, max: 16});
+  const to = Math.max(faker.number.int({min: 9, max: 19}), from + 3); 
 
-  for (let i = 1; i <= numberOfOpeningHoursExceptions; i += 1) {
-    const doctorId = faker.number.int({ min: 1, max: NUMBER_OF_DOCTORS });
-    const openingHours = faker.helpers.arrayElement(doctorOpeningHoursMap[doctorId]);
-    const fromTime = openingHours.from;
-    const toTime = openingHours.to;
+  let hours: Pick<OpeningHoursException, "from" | "to"> = {
+    from: null,
+    to: null
+  };
 
-    openingHoursExceptions = [
-      ...openingHoursExceptions,
-      {
-        id: i,
-        date: faker.date.future(),
-        from: fromTime,
-        to: toTime,
-        doctorId: { id: doctorId },
-      },
-    ];
+  if (faker.number.int({max: 3})) {
+    hours = {
+      from: new Date(date),
+      to: new Date(date)
+    }
+
+    if (hours.from && hours.to) {
+      hours.from.setHours(from);
+      hours.to.setHours(to);
+    }
   }
-  return openingHoursExceptions;
+
+  return {
+    date,
+    ...hours,
+    doctorId,
+  }
 };
 
 const roundToNearest10Minutes = (date: Date): Date => {
@@ -350,7 +179,7 @@ const roundToNearest10Minutes = (date: Date): Date => {
   return date;
 };
 
-const generateStartTime = (from: string): Date => {
+const generateStartTime = (from: Date): Date => {
   const date = new Date(from);
   date.setMinutes(faker.helpers.arrayElement([0, 10, 20, 30, 40, 50]));
   date.setSeconds(0);
@@ -369,90 +198,55 @@ const adjustEndTime = (startTime: Date, duration: number): Date => {
   return roundToNearest10Minutes(endTime);
 };
 
-const generateAppointmentsData = (
+export const generateAppointmentsData = (
   numberOfAppointments: number,
-  doctorServiceMap: Record<number, DoctorService[]>,
-  doctorOpeningHoursMap: Record<number, OpeningHours[]>,
-): Appointment[] => {
-  let appointments: Appointment[] = [];
+  doctor: DoctorWithInfo,
+  patientId: number
+): AppointmentCreate[] => {
+  let appointments: AppointmentCreate[] = [];
+  if (doctor.service.length === 0 || doctor.openingHours.length === 0) {
+    return []
+  }
 
-  for (let i = 1; i <= numberOfAppointments; i += 1) {
-    const doctorId = faker.number.int({ min: 1, max: NUMBER_OF_DOCTORS });
-    const service = faker.helpers.arrayElement(doctorServiceMap[doctorId]);
-    const openingHours = faker.helpers.arrayElement(doctorOpeningHoursMap[doctorId]);
+  for (let i = 0; i <= numberOfAppointments; i += 1) {
+    const service = faker.helpers.arrayElement(doctor.service);
+    const openingHours = faker.helpers.arrayElement(doctor.openingHours);
     const startTime = roundToNearest10Minutes(generateStartTime(openingHours.from));
-    const { duration } = service;
+    const duration = service.duration;
     const endTime = adjustEndTime(startTime, duration);
 
+    const isPast = faker.number.int({max: 2}) === 0;
+    const startDate = isPast ? faker.date.past() : faker.date.future(); 
+
+    startTime.setDate(startDate.getDate());
+
     if (endTime <= new Date(openingHours.to)) {
-      appointments = [
-        ...appointments,
-        {
-          id: i,
-          startTime,
-          endTime,
-          met: faker.helpers.maybe(() => false, { probability: 0.15 }) ?? true,
-          notes: faker.lorem.sentence(),
-          doctorId: { id: doctorId },
-          patientId: { id: faker.number.int({ min: 1, max: NUMBER_OF_PATIENTS }) },
-          serviceId: { id: service.id },
-        },
-      ];
+      appointments.push({
+        startTime,
+        endTime,
+        met: isPast,
+        notes: faker.lorem.sentence(),
+        doctorId: doctor.id,
+        patientId,
+        serviceId: service.id,
+      })
     }
   }
 
   return appointments;
 };
 
-const generateLoginData = (numberOfUsers: number, contacts: Contact[]): Login[] => {
-  let logins: Login[] = [];
-  for (let userId = 1; userId <= numberOfUsers; userId += 1) {
-    const userContacts = contacts.filter((contact) => contact.userId.id === userId);
-    const emailContact = userContacts.find((contact) => contact.kind === "EMAIL");
-    const phoneContact = userContacts.find((contact) => contact.kind === "PHONE");
-    const username = emailContact?.description || phoneContact?.description || faker.internet.userName();
-    const salt = faker.string.alphanumeric(16);
-    const password = faker.internet.password();
+export const generateLoginData = async (userId: number): Promise<Omit<Login, "id">> => {
+  const password = faker.internet.password();
 
-    logins = [
-      ...logins,
-      {
-        id: userId,
-        username,
-        password,
-        salt,
-        userId: { id: userId },
-      },
-    ];
+  const salt = await bcrypt.genSalt(SALT_ROUNDS);
+  const hashedPassword = await bcrypt.hash(password, salt);
+
+  // ? since we need to know what passwords are being used I put them in the username
+  return {
+    username: password,
+    salt,
+    password: hashedPassword,
+    userId
   }
-  return logins;
 };
-
-export const UserData: User[] = generateUsersData();
-export const ContactData: Contact[] = generateContactsData(NUMBER_OF_CONTACTS);
-export const AddressData: Address[] = generateAddressesData(NUMBER_OF_ADDRESSES);
-export const PatientData: Patient[] = generatePatientsData(NUMBER_OF_PATIENTS);
-export const LikedDoctorData: LikedDoctor[] = generateLikedDoctorsData(NUMBER_OF_LIKED_DOCTORS);
-
-const { doctorServices, doctorServiceMap } = generateDoctorServicesData(NUMBER_OF_DOCTOR_SERVICES);
-export const DoctorServiceData: DoctorService[] = doctorServices;
-
-export const DoctorData: Doctor[] = generateDoctorsData(NUMBER_OF_DOCTORS);
-export const DoctorStatsData: DoctorStats[] = generateDoctorStatsData(NUMBER_OF_DOCTOR_STATS);
-export const RatingData: Rating[] = generateRatingsData(NUMBER_OF_RATINGS);
-
-const { openingHours, doctorOpeningHoursMap } = generateOpeningHoursData(NUMBER_OF_DOCTORS);
-export const OpeningHoursData: OpeningHours[] = openingHours;
-
-export const OpeningHoursExceptionData: OpeningHoursException[] = generateOpeningHoursExceptionsData(
-  NUMBER_OF_OPENING_HOURS_EXCEPTIONS,
-  doctorOpeningHoursMap,
-);
-
-export const AppointmentData: Appointment[] = generateAppointmentsData(
-  NUMBER_OF_APPOINTMENTS,
-  doctorServiceMap,
-  doctorOpeningHoursMap,
-);
-
-export const LoginData: Login[] = generateLoginData(NUMBER_OF_USERS, ContactData);

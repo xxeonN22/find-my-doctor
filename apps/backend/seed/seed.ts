@@ -1,19 +1,29 @@
+import { UserType } from "@prisma/client";
 import {
-  UserData,
-  ContactData,
-  AddressData,
-  PatientData,
-  LikedDoctorData,
-  DoctorData,
-  DoctorServiceData,
-  DoctorStatsData,
-  RatingData,
-  OpeningHoursData,
-  OpeningHoursExceptionData,
-  AppointmentData,
-  LoginData,
+  NUMBER_OF_PATIENTS,
+  NUMBER_OF_DOCTORS,
+  generateAddressData,
+  generateContactData,
+  NUMBER_OF_DOCTOR_SERVICES,
+  generateDoctorServiceData,
+  generateOpeningHoursData,
+  NUMBER_OF_OPENING_HOURS_EXCEPTIONS,
+  generateOpeningHoursExceptionsData,
+  generateLoginData,
+  generateAppointmentsData,
+  MAX_APPOINTMENTS,
+  generateRatingsData,
+  PATIENT_MAX_CONTACTS,
+  PATIENT_MAX_ADDRESSES,
+  creatRandomLength,
+  DOCTOR_MAX_CONTACTS,
+  DOCTOR_MAX_ADDRESSES
 } from "./data";
 import prisma from "@/client";
+import { faker } from "@faker-js/faker/locale/cs_CZ";
+import { DoctorFocus } from "./types";
+
+faker.seed(1);
 
 async function main() {
   await prisma.$transaction([
@@ -33,174 +43,219 @@ async function main() {
   ]);
 
   try {
-    const createUsers = UserData.map((userData) =>
-      prisma.user.create({
-        data: {
-          userType: userData.userType,
-          name: userData.name,
-          surname: userData.surname,
-          isGuest: userData.isGuest,
+    const createGuests = Array.from({length: NUMBER_OF_PATIENTS}, () => prisma.user.create({
+      data: {
+        userType: UserType.PATIENT,
+        name: faker.person.firstName(),
+        surname: faker.person.lastName(),
+        isGuest: true,
+        patient: {
+          create: {}
+        }
+      }
+    }))
+
+    const createPatients = Array.from({length: NUMBER_OF_PATIENTS}, () => prisma.user.create({
+      data: {
+        userType: UserType.PATIENT,
+        name: faker.person.firstName(),
+        surname: faker.person.lastName(),
+        isGuest: false,
+        patient: {
+          create: {}
+        }
+      }
+    }))
+
+    const createDoctors = Array.from({length: NUMBER_OF_DOCTORS}, () => prisma.user.create({
+      data: {
+        userType: UserType.DOCTOR,
+        name: faker.person.firstName(),
+        surname: faker.person.lastName(),
+        isGuest: false,
+        doctor: {
+          create: {
+            degreeBefore: "MUDr.",
+            degreeAfter: faker.number.int({min: 0, max: 5}) > 3 ? "Ph.D." : undefined,
+            focus: faker.helpers.arrayElement(Object.values(DoctorFocus)),
+            stats: {
+              create: {}
+            }
+          }
+        }
+      }
+    }));
+
+    await prisma.$transaction([...createGuests, ...createPatients, ...createDoctors]);
+
+    console.log("Users created!");
+
+    const patients = await prisma.patient.findMany({
+      where: {
+        user: {
+          isGuest: false
+        }
+      },
+      orderBy: {
+        id: "asc"
+      }
+    });
+
+    const doctors = await prisma.doctor.findMany({
+      orderBy: {
+        id: "asc"
+      }
+    })
+    
+    await prisma.$transaction(async tx => {
+      for (const patient of patients) {
+        for (const _ of Array.from(creatRandomLength(PATIENT_MAX_CONTACTS))) {
+          await tx.contact.create({
+            data: generateContactData(patient.userId)
+          })
+        }
+  
+        const login = await generateLoginData(patient.userId);
+        await tx.login.create({
+          data: login
+        })
+  
+        for (const _ of Array.from(creatRandomLength(PATIENT_MAX_ADDRESSES))) {
+          await tx.address.create({
+            data: generateAddressData(patient.userId)
+          })
+        }
+        
+        for (const doctor of doctors) {
+          if (faker.number.int({max: 3})) {
+            await tx.likedDoctor.create({
+              data: {
+                patientId: patient.id,
+                doctorId: doctor.id
+            }})
+          }
+        }
+      }
+
+      for (const doctor of doctors) {
+        for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_CONTACTS))) {
+          return await tx.contact.create({
+            data: generateContactData(doctor.userId)
+          })
+        }
+
+        const login = await generateLoginData(doctor.userId);
+        await tx.login.create({
+          data: login
+        })
+
+        for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_ADDRESSES))) {
+          await tx.address.create({
+            data: generateAddressData(doctor.userId)
+          })
+        }
+
+        for (const _ of Array.from(creatRandomLength(NUMBER_OF_DOCTOR_SERVICES))) {
+          console.log("weeeeef")
+          await tx.doctorService.create({
+            data: generateDoctorServiceData(doctor.id)
+          })
+        }
+
+        await tx.openingHours.createMany({
+          data: generateOpeningHoursData(doctor.id)
+        })
+
+        for (const _ of Array.from(creatRandomLength(NUMBER_OF_OPENING_HOURS_EXCEPTIONS))) {
+          await tx.openingHoursException.create({
+            data: generateOpeningHoursExceptionsData(doctor.id)
+          })
+        }
+      }
+    });
+
+    console.log("Created user data for logged in users!");
+
+    const guestPatients = await prisma.patient.findMany({
+      where: {
+        user: {
+          isGuest: true
+        }
+      },
+      orderBy: {
+        id: "asc"
+      }
+    });
+
+    const doctorsWithInfo = await prisma.doctor.findMany({
+      include: {
+        service: true,
+        openingHours: true
+      },
+      orderBy: {
+        id: "asc"
+      }
+    })
+
+    await prisma.$transaction(async tx => {
+      for (const patient of patients) {
+        for (const doctor of doctorsWithInfo) {
+          const data = generateAppointmentsData(faker.number.int({max: MAX_APPOINTMENTS}), doctor, patient.id);
+          if (data.length === 0) {
+            continue;
+          }
+
+          await tx.appointment.createMany({
+            data: data
+          })
+        }
+      }
+
+      for (const patient of guestPatients) {
+        for (const doctor of doctorsWithInfo) {
+          const data = generateAppointmentsData(faker.number.int({max: 1}), doctor, patient.id);
+  
+          await tx.appointment.createMany({
+            data: data
+          })
+        }
+      }
+
+      const appointments = await tx.appointment.findMany({
+        where: {
+          met: true
         },
-      }),
-    );
+        orderBy: {
+          startTime: "asc"
+        }
+      });
 
-    await prisma.$transaction(createUsers);
+      for (const appointment of appointments) {
+        await tx.rating.create({
+          data: generateRatingsData(appointment.doctorId, appointment.patientId)
+        })
+      }
 
-    const createPatients = PatientData.map((patientData) =>
-      prisma.patient.create({
-        data: {
-          userId: patientData.userId.id,
-        },
-      }),
-    );
-
-    const createDoctors = DoctorData.map((doctorData) =>
-      prisma.doctor.create({
-        data: {
-          degreeBefore: doctorData.degreeBefore,
-          focus: doctorData.focus,
-          userId: doctorData.userId.id,
-        },
-      }),
-    );
-
-    await prisma.$transaction([...createPatients, ...createDoctors]);
-
-    const updateUsers = UserData.map((userData) =>
-      prisma.user.update({
-        where: { id: userData.id },
-        data: {
-          patient: userData.patient ? { connect: { id: userData.patient.id } } : undefined,
-          doctor: userData.doctor ? { connect: { id: userData.doctor.id } } : undefined,
-        },
-      }),
-    );
-
-    await prisma.$transaction(updateUsers);
-
-    const createContacts = ContactData.map((contactData) =>
-      prisma.contact.create({
-        data: {
-          kind: contactData.kind,
-          description: contactData.description,
-          userId: contactData.userId.id,
-        },
-      }),
-    );
-
-    const createAddresses = AddressData.map((addressData) =>
-      prisma.address.create({
-        data: {
-          state: addressData.state,
-          city: addressData.city,
-          street: addressData.street,
-          zip: addressData.zip,
-          isMain: addressData.isMain,
-          info: addressData.info,
-          userId: addressData.userId.id,
-        },
-      }),
-    );
-
-    const createLikedDoctors = LikedDoctorData.map((likedDoctorData) =>
-      prisma.likedDoctor.create({
-        data: {
-          doctorId: likedDoctorData.doctorId.id,
-          patientId: likedDoctorData.patientId.id,
-        },
-      }),
-    );
-
-    const createDoctorServices = DoctorServiceData.map((doctorServiceData) =>
-      prisma.doctorService.create({
-        data: {
-          serviceName: doctorServiceData.name,
-          duration: doctorServiceData.duration,
-          description: doctorServiceData.description,
-          doctorId: doctorServiceData.doctorId.id,
-        },
-      }),
-    );
-
-    const createDoctorStats = DoctorStatsData.map((doctorStatsData) =>
-      prisma.doctorStats.create({
-        data: {
-          rating: doctorStatsData.rating,
-          doctorId: doctorStatsData.doctorId.id,
-        },
-      }),
-    );
-
-    const createRatings = RatingData.map((ratingData) =>
-      prisma.rating.create({
-        data: {
-          rating: ratingData.rating,
-          text: ratingData.text,
-          doctorId: ratingData.doctorId.id,
-          patientId: ratingData.patientId.id,
-        },
-      }),
-    );
-
-    const createOpeningHours = OpeningHoursData.map((openingHoursData) =>
-      prisma.openingHours.create({
-        data: {
-          day: openingHoursData.day,
-          from: openingHoursData.from,
-          to: openingHoursData.to,
-          doctorId: openingHoursData.doctorId.id,
-        },
-      }),
-    );
-
-    const createOpeningHoursExceptions = OpeningHoursExceptionData.map((openingHoursExceptionData) =>
-      prisma.openingHoursException.create({
-        data: {
-          date: openingHoursExceptionData.date,
-          from: openingHoursExceptionData.from,
-          to: openingHoursExceptionData.to,
-          doctorId: openingHoursExceptionData.doctorId.id,
-        },
-      }),
-    );
-
-    const createAppointments = AppointmentData.map((appointmentData) =>
-      prisma.appointment.create({
-        data: {
-          startTime: appointmentData.startTime,
-          endTime: appointmentData.endTime,
-          met: appointmentData.met,
-          notes: appointmentData.notes,
-          doctorId: appointmentData.doctorId.id,
-          patientId: appointmentData.patientId.id,
-          serviceId: appointmentData.serviceId.id,
-        },
-      }),
-    );
-
-    const createLogins = LoginData.map((loginData) =>
-      prisma.login.create({
-        data: {
-          username: loginData.username,
-          password: loginData.password,
-          salt: loginData.salt,
-          userId: loginData.userId.id,
-        },
-      }),
-    );
-
-    await prisma.$transaction([
-      ...createContacts,
-      ...createAddresses,
-      ...createLikedDoctors,
-      ...createDoctorServices,
-      ...createDoctorStats,
-      ...createRatings,
-      ...createOpeningHours,
-      ...createOpeningHoursExceptions,
-      ...createAppointments,
-      ...createLogins,
-    ]);
+      for (const doctor of doctors) {
+        const aggregation = await tx.rating.aggregate({
+          _avg: {
+            rating: true
+          },
+          where: {
+            doctorId: doctor.id
+          }
+        });
+  
+        await tx.doctorStats.update({
+          where: {
+            doctorId: doctor.id
+          },
+          data: {
+            rating: aggregation._avg.rating ?? 0
+          }
+        })
+      }
+    });
 
     console.log("Seeding completed successfully.");
   } catch (error) {

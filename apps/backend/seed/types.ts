@@ -1,4 +1,5 @@
-import { ContactKind, Day } from "@/types/enum";
+import { ContactKind } from "@/types/enum";
+import { Doctor, DoctorService, OpeningHours } from "@prisma/client";
 
 export enum DoctorFocus {
   Kardiolog = "Kardiolog",
@@ -39,111 +40,30 @@ export enum Service {
   NutricnePoradenstvo = "Nutricne Poradenstvo",
 }
 
-type IdReference = {
-  id: number;
-};
-
-export type User = {
-  id: number;
-  userType: "PATIENT" | "DOCTOR";
-  name: string;
-  surname: string;
-  isGuest: boolean;
-  patient?: IdReference;
-  doctor?: IdReference;
-};
-
-export type Contact = {
-  id: number;
-  kind: ContactKind;
-  description?: string;
-  userId: IdReference;
-};
-
-export type Login = {
-  id: number;
-  username: string;
-  password: string;
-  salt: string;
-  userId: IdReference;
-};
-
-export type Address = {
-  id: number;
-  state: string;
-  city: string;
-  street: string;
-  zip: string;
-  isMain: boolean;
-  info?: string;
-  userId: IdReference;
-};
-
-export type Patient = {
-  id: number;
-  userId: IdReference;
-};
-
-export type LikedDoctor = {
-  id: number;
-  doctorId: IdReference;
-  patientId: IdReference;
-};
-
-export type Doctor = {
-  id: number;
-  degreeBefore: string;
-  degreeAfter?: string;
-  focus: string;
-  stats: IdReference;
-  userId: IdReference;
-};
-
-export type DoctorService = {
-  id: number;
-  name: string;
-  duration: number;
-  description?: string;
-  doctorId: IdReference;
-};
-
-export type DoctorStats = {
-  id: number;
+export type RatingCreate = {
   rating: number;
-  doctorId: IdReference;
+  text?: string;
+  doctorId: number;
+  patientId: number;
 };
 
-export type Rating = {
-  id: number;
-  rating: number;
-  text: string;
-  doctorId: IdReference;
-  patientId: IdReference;
-};
-
-export type OpeningHours = {
-  id: number;
-  day: Day;
-  from: string;
-  to: string;
-  doctorId: IdReference;
-};
-
-export type OpeningHoursException = {
-  id: number;
-  date: Date;
-  from: string;
-  to: string;
-  doctorId: IdReference;
-};
-
-export type Appointment = {
-  id: number;
+export type AppointmentCreate = {
   startTime: Date;
   endTime: Date;
   met: boolean;
   notes?: string;
-  doctorId: IdReference;
-  patientId: IdReference;
-  serviceId: IdReference;
-};
+  doctorId: number;
+  patientId: number;
+  serviceId: number;
+}
+
+export type DoctorWithInfo = Doctor & {
+  openingHours: OpeningHours[],
+  service: DoctorService[]
+}
+
+export type DoctorServiceCreate = Pick<DoctorService, "doctorId" | "description" | "duration" | "serviceName">
+
+export type CreateLength = {
+  length: number
+}

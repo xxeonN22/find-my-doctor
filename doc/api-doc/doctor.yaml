@@ -120,16 +120,16 @@ components:
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/HoursRequired'
+        - $ref: '#/components/schemas/TimeSlot'
 
     OpeningHoursPriv:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: '#/components/schemas/OpeningHours'
+        - $ref: '#/components/schemas/TimeSlotRequired'
 
     OpeningHoursException:
       allOf:
-        - $ref: '#/components/schemas/Hours'
+        - $ref: '#/components/schemas/TimeSlot'
         - type: object
           properties:
             date:
@@ -141,7 +141,7 @@ components:
     OpeningHoursExceptionRequired:
       allOf:
         - $ref: '#/components/schemas/OpeningHoursException'
-        - $ref: '#/components/schemas/HoursRequired'
+        - $ref: '#/components/schemas/TimeSlotRequired'
 
     OpeningHoursExceptionPriv:
       allOf:

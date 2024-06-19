@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { Day, SortByAppointments, SortByRating } from "@/types/enum";
-import { hoursSchema } from "@/doctor/types/zod";
 import { SortBySearch, SortByService } from "@/doctor/types/enum";
 
 export const deleteRequestSchema = z.object({
@@ -61,8 +60,8 @@ export const createOpeningHoursRequestSchema = z.object({
   body: z.array(
     z.object({
       day: z.nativeEnum(Day),
-      from: hoursSchema,
-      to: hoursSchema,
+      from: z.coerce.date(),
+      to: z.coerce.date(),
     }),
   ),
 });
@@ -72,8 +71,8 @@ export const updateOpeningHoursRequestSchema = z.object({
     z.object({
       ...idSchema,
       day: z.nativeEnum(Day),
-      from: hoursSchema,
-      to: hoursSchema,
+      from: z.coerce.date(),
+      to: z.coerce.date(),
     }),
   ),
 });
@@ -90,8 +89,8 @@ export const createOpeningHoursExcRequestSchema = z.object({
   body: z.array(
     z.object({
       date: z.coerce.date(),
-      from: hoursSchema.optional(),
-      to: hoursSchema.optional(),
+      from: z.coerce.date().optional(),
+      to: z.coerce.date().optional(),
     }),
   ),
 });
@@ -101,8 +100,8 @@ export const updateOpeningHoursExcRequestSchema = z.object({
     z.object({
       ...idSchema,
       date: z.coerce.date(),
-      from: hoursSchema.optional(),
-      to: hoursSchema.optional(),
+      from: z.coerce.date().optional(),
+      to: z.coerce.date().optional(),
     }),
   ),
 });
