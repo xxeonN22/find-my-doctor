@@ -10,8 +10,8 @@ const Examinations = () => {
   return (
     <div>
       <CardContainer className="p-10 flex flex-col gap-5 items-center">
-        {mockUpAbsents.map(() => (
-          <ExamCard exam="Odber krvi" duration="10" />
+        {mockUpAbsents.map((data) => (
+          <ExamCard key={data} exam="Odber krvi" duration="10" />
         ))}
         <div>
           <Modal trigger={<Button>Pridať vyšetrenie</Button>}>

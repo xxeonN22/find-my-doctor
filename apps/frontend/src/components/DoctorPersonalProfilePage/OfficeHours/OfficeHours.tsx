@@ -17,8 +17,8 @@ const OfficeHours = () => {
           <AccordionItem value="absents">
             <AccordionTrigger>Termíny neprítomnosti</AccordionTrigger>
             <AccordionContent className="flex flex-col items-center gap-5">
-              {mockUpAbsents.map(() => (
-                <AbsentCard startDate="1.1.2024" endDate="1.8.2024" />
+              {mockUpAbsents.map((data) => (
+                <AbsentCard key={data} startDate="1.1.2024" endDate="1.8.2024" />
               ))}
               <div>
                 <Modal trigger={<Button>Pridať termín</Button>}>
