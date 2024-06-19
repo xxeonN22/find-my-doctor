@@ -1,9 +1,8 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { IdArrayResult } from "@/types/generic";
-import { AppointmentCreate } from "./types/data";
+import { AppointmentCreate, AppointmentReadManyResult } from "./types/data";
 
-export const createMany = async (data: AppointmentCreate, patientId: number): IdArrayResult => {
+export const createMany = async (data: AppointmentCreate, patientId: number): AppointmentReadManyResult => {
   try {
     return Result.ok(
       await prisma.appointment.createManyAndReturn({
@@ -11,6 +10,14 @@ export const createMany = async (data: AppointmentCreate, patientId: number): Id
           patientId,
           ...appointment,
         })),
+        include: {
+          service: true,
+          doctor: {
+            include: {
+              user: true,
+            },
+          },
+        },
         skipDuplicates: true,
       }),
     );

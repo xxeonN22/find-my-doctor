@@ -1,6 +1,6 @@
 import { Doctor, Rating, User } from "@prisma/client";
 import { DbResult } from "@/types/generic";
-import { SortByRating } from "@/patient/types/data";
+import { PrismaSortByRating } from "@/patient/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
 export type RatingRead = Rating & {
@@ -26,6 +26,8 @@ export type RatingUpdate = {
 };
 
 export type RatingReadParams = {
-  sort: SortByRating;
+  sort: {
+    orderBy?: PrismaSortByRating;
+  };
   pagination?: PrismaPagination;
 };

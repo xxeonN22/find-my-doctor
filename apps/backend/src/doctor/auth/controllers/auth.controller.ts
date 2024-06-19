@@ -59,7 +59,7 @@ const readDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(201).send(doctor);
+  res.status(200).send(doctor);
 };
 
 const updateDoctor = async (req: Request, res: Response) => {
@@ -85,7 +85,7 @@ const updateDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(201).send(doctor);
+  res.status(200).send(doctor);
 };
 
 const deleteDoctor = async (req: Request, res: Response) => {
@@ -111,6 +111,8 @@ const deleteDoctor = async (req: Request, res: Response) => {
     handleRepositoryErrors(result.error, res);
     return;
   }
+
+  req.session.userId = undefined;
 
   res.status(200).send(doctor);
 };

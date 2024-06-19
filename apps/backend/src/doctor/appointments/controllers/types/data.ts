@@ -1,6 +1,6 @@
 import { ReadPaginated } from "@/types/generic";
-import { AppointmentIdLess, ServiceInfo } from "@/doctor/types/data";
-import { Username } from "@/types/data";
+import { ServiceInfo } from "@/doctor/types/data";
+import { AppointmentIdLess, Username } from "@/types/data";
 
 type AppointmentResponse = AppointmentIdLess & {
   service: ServiceInfo;

@@ -41,3 +41,7 @@ export type PatientCreate = {
     };
   };
 };
+
+export type PatientByIdResult = DbResult<Patient>;
+
+export type PatientUpdateResult = DbResult<Pick<User, "name" | "surname">>;

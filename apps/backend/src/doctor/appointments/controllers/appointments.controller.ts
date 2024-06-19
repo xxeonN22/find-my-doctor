@@ -1,13 +1,16 @@
 import type { Request, Response } from "express";
+import { UserType } from "@prisma/client";
 import {
   CredentialsError,
   NotFoundError,
   authenticateUser,
   buildReadPagination,
+  buildSortByAppointment,
   calculatePagination,
   checkPagination,
   handleRepositoryErrors,
   parseRequest,
+  buildTimeFilter,
 } from "@/utils/utils";
 import { doctorAppointmentsRepository } from "../repositories";
 import {
@@ -17,7 +20,6 @@ import {
   updateAppointmentsRequestSchema,
 } from "@/doctor/validation/validationSchemas";
 import { AppointmentFilter, TimeslotFilter } from "../repositories/types/data";
-import { buildSortByAppointment, buildTimeFilter } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { SortOrder } from "@/types/enum";
 import { AppointmentManyResponse, TimeslotManyResponse } from "./types/data";
@@ -56,7 +58,7 @@ const readAllAppointment = async (req: Request, res: Response) => {
 
   const params = {
     sort: {
-      orderBy: buildSortByAppointment(request.query),
+      orderBy: buildSortByAppointment(request.query, UserType.DOCTOR),
     },
     pagination: calculatePagination(readPagination),
   };

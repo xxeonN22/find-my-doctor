@@ -37,9 +37,21 @@ export const userLoginUpdate = async (req: Request, res: Response) => {
 
   const user = await authenticateUser(req, request.body.password);
   if (!user) {
-    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
+
+  res.status(200).send();
+};
+
+export const userLogout = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  req.session.userId = undefined;
 
   res.status(200).send();
 };

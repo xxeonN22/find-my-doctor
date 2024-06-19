@@ -23,3 +23,24 @@ export const read = async (patientId: number): PatientReadResult => {
     return Result.err(err as Error);
   }
 };
+
+export const readByUserId = async (userId: number): PatientReadResult => {
+  try {
+    return Result.ok(
+      await prisma.patient.findFirstOrThrow({
+        where: {
+          userId,
+        },
+        include: {
+          user: {
+            include: {
+              login: true,
+            },
+          },
+        },
+      }),
+    );
+  } catch (err) {
+    return Result.err(err as Error);
+  }
+};
