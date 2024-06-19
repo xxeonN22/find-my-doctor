@@ -112,7 +112,7 @@ const deletePatient = async (req: Request, res: Response) => {
   res.status(200).send();
 };
 
-export const doctorAuthController = {
+export const patientAuthController = {
   registerPatient,
   readPatient,
   updatePatient,

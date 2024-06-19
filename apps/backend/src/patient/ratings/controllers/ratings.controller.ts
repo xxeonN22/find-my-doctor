@@ -201,7 +201,7 @@ const deleteRating = async (req: Request, res: Response) => {
   res.status(200).send();
 };
 
-export const doctorRatingsController = {
+export const patientRatingsController = {
   createRating,
   readRatings,
   readRating,
