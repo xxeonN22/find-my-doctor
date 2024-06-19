@@ -35,7 +35,9 @@ const OfficeHours = () => {
           </AccordionItem>
         </Accordion>
         <OfficeHoursForm
-          aboveFormChildren={<h1>Upravte svoje ordinačné hodiny a následne zmenu potvrdte</h1>}
+          aboveFormChildren={
+            <h1 className="mb-5 text-gray-400">Upravte svoje ordinačné hodiny a následne zmenu potvrdte</h1>
+          }
           underFormChildren={
             <div className="mt-5">
               <Button>Potvrdiť zmeny</Button>

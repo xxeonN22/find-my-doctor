@@ -4,8 +4,8 @@ import { Input } from "@/components/ui/input";
 
 function DayInputs({ day }: { day: string }): React.JSX.Element {
   return (
-    <div className="flex gap-10">
-      <h2>{day}</h2>
+    <div className="flex gap-12">
+      <h2 className="w-10">{day}</h2>
       <FormField
         name={`${day}start`}
         render={({ field }) => (

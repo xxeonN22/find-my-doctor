@@ -27,7 +27,7 @@ function OfficeHoursForm({ aboveFormChildren, underFormChildren }: OfficeHoursIn
     <div className="flex flex-col items-center">
       {aboveFormChildren}
       <Form {...form}>
-        <div className="sm:grid sm:grid-cols-1 gap-5 row-gap-2 justify-items-center">
+        <div className="flex flex-col gap-2">
           <DayInputs day="Pondelok" />
           <DayInputs day="Utorok" />
           <DayInputs day="Streda" />

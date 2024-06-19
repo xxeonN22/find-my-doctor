@@ -7,7 +7,7 @@ const AccountInfo = () => (
   <div>
     <CardContainer className="p-10">
       <DoctorInfoForm
-        aboveFormChildren={<h1 className="mb-5">Upravte svoje osobné údaje a následne zmenu potvrďte</h1>}
+        aboveFormChildren={<h1 className="mb-5 text-gray-400">Upravte svoje osobné údaje a následne zmenu potvrďte</h1>}
         underFormChildren={
           <div className="mt-5">
             <Button>Potvrdiť zmeny</Button>
