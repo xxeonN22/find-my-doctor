@@ -7,7 +7,7 @@ function DayInputs({ day }: { day: string }): React.JSX.Element {
     <div className="flex gap-10">
       <h2>{day}</h2>
       <FormField
-        name="title"
+        name={`${day}start`}
         render={({ field }) => (
           <FormItem>
             <FormLabel>Začiatok prac. doby</FormLabel>
@@ -20,7 +20,7 @@ function DayInputs({ day }: { day: string }): React.JSX.Element {
       />
 
       <FormField
-        name="title"
+        name={`${day}end`}
         render={({ field }) => (
           <FormItem>
             <FormLabel>Koniec prac. doby</FormLabel>
