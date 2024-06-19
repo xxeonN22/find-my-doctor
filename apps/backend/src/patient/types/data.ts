@@ -1,33 +1,14 @@
 import { Sort } from "@/types/data";
 
-export type SortByDoctor = {
-  orderBy?: {
-    doctor?: {
-      user?: {
-        name?: Sort;
-        surname?: Sort;
-      };
+export type PrismaSortByRating = {
+  doctor?: {
+    user?: {
+      name?: Sort;
+      surname?: Sort;
     };
-    service?: {
-      serviceName?: Sort;
+    stats?: {
+      rating?: Sort;
     };
-    startTime?: Sort;
-    endTime?: Sort;
-    createdAt?: Sort;
   };
-};
-
-export type SortByRating = {
-  orderBy?: {
-    doctor?: {
-      user?: {
-        name?: Sort;
-        surname?: Sort;
-      };
-      stats?: {
-        rating?: Sort;
-      };
-    };
-    createdAt?: Sort;
-  };
+  createdAt?: Sort;
 };

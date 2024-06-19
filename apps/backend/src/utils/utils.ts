@@ -3,10 +3,12 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-import { User } from "@prisma/client";
+import { User, UserType } from "@prisma/client";
 import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
-import { HashedPassword } from "@/types/data";
+import { HashedPassword, PrismaSortByAppointment, SortByAppointmentParams, TimeFilterParams } from "@/types/data";
 import { userLoginRepository } from "@/user/login/repositories";
+import { DivideByDate, SortByAppointments, SortOrder } from "@/types/enum";
+import { StartTimeFilter } from "@/doctor/appointments/repositories/types/data";
 
 const SALT_ROUNDS = 10;
 export const DEFAULT_LIMIT = 10;
@@ -197,4 +199,80 @@ export const authenticateUser = async (req: Request, password: Optional<string>)
   }
 
   return user.value;
+};
+
+type TimeDay = {
+  start: Date;
+  end: Date;
+};
+
+const getStartEndOfDay = (date: Date): TimeDay => {
+  const start = new Date(date);
+  start.setHours(0, 0, 0, 0);
+
+  const end = new Date(date);
+  end.setHours(23, 59, 59, 99);
+
+  return { start, end };
+};
+
+export const buildTimeFilter = (data: TimeFilterParams): StartTimeFilter => {
+  if (data.date === undefined) {
+    return undefined;
+  }
+
+  if (data.divide) {
+    if (data.divide === DivideByDate.BEFORE) {
+      return {
+        startTime: {
+          lt: data.date,
+        },
+      };
+    }
+
+    return {
+      startTime: {
+        gt: data.date,
+      },
+    };
+  }
+
+  const timeDay = getStartEndOfDay(data.date);
+  return {
+    startTime: {
+      gt: timeDay.start,
+      lt: timeDay.end,
+    },
+  };
+};
+
+export const buildSortByAppointment = (data: SortByAppointmentParams, userType: UserType): PrismaSortByAppointment => {
+  const order = data.order ?? SortOrder.desc;
+  if (data.sort === undefined) {
+    return {
+      startTime: order,
+    };
+  }
+
+  if (data.sort === SortByAppointments.name || data.sort === SortByAppointments.surname) {
+    return {
+      [userType.toLowerCase()]: {
+        user: {
+          [data.sort]: order,
+        },
+      },
+    };
+  }
+
+  if (data.sort === SortByAppointments.serviceName) {
+    return {
+      service: {
+        [data.sort]: order,
+      },
+    };
+  }
+
+  return {
+    [data.sort]: order,
+  };
 };

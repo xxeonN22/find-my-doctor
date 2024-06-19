@@ -1,12 +1,3 @@
-export enum SortByAppointments {
-  name = "name",
-  surname = "surname",
-  serviceName = "serviceName",
-  startTime = "startTime",
-  endTime = "endTime",
-  createdAt = "createdAt",
-}
-
 export enum SortByService {
   serviceName = "serviceName",
   createdAt = "createdAt",

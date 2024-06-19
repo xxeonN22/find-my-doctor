@@ -54,7 +54,7 @@ const readContacts = async (req: Request, res: Response) => {
 
   const user = await authenticateUser(req, undefined);
   if (!user) {
-    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
 
@@ -98,7 +98,7 @@ const updateContacts = async (req: Request, res: Response) => {
 
   const user = await authenticateUser(req, undefined);
   if (!user) {
-    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
 
@@ -138,7 +138,7 @@ const deleteContacts = async (req: Request, res: Response) => {
 
   const userId = await authenticateUser(req, undefined);
   if (!userId) {
-    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
 

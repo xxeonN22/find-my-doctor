@@ -2,7 +2,9 @@ import { z } from "zod";
 import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { SortByRating } from "@/types/enum";
 
-export const deleteRequestSchema = idArrSchema;
+export const deleteRequestSchema = z.object({
+  query: idArrSchema,
+});
 
 export const registerPatientRequestSchema = z.object({
   body: z.object({
@@ -78,7 +80,7 @@ export const readRatingsRequestSchema = z.object({
   }),
 });
 
-export const createRatingsRequestSchema = z.object({
+export const createRatingRequestSchema = z.object({
   body: z.object({
     doctorId: z.coerce.number().positive(),
     rating: z.coerce.number().positive().max(5),
@@ -86,7 +88,7 @@ export const createRatingsRequestSchema = z.object({
   }),
 });
 
-export const updateRatingsRequestSchema = z.object({
+export const updateRatingRequestSchema = z.object({
   params: z.object({
     id: z.coerce.number().positive(),
   }),

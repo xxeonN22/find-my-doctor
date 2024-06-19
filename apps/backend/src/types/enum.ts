@@ -34,3 +34,12 @@ export enum UserType {
   doctor = "doctor",
   patient = "patient",
 }
+
+export enum SortByAppointments {
+  name = "name",
+  surname = "surname",
+  serviceName = "serviceName",
+  startTime = "startTime",
+  endTime = "endTime",
+  createdAt = "createdAt",
+}

@@ -1,7 +1,6 @@
 import { Appointment, DoctorService } from "@prisma/client";
 import { DbResult } from "@/types/generic";
-import { FilterByIds, PatientName } from "@/types/data";
-import { PrismaSortByPatient, SortByStartTime } from "@/doctor/types/data";
+import { FilterByIds, PatientName, PrismaSortByAppointment, SortByStartTime } from "@/types/data";
 import { PrismaPagination } from "@/utils/utils";
 
 export type AppointmentService = {
@@ -44,7 +43,7 @@ export type Filter = AppointmentFilter | TimeslotFilter;
 
 export type AppointmentReadParams = {
   sort: {
-    orderBy?: PrismaSortByPatient | SortByStartTime;
+    orderBy?: PrismaSortByAppointment | SortByStartTime;
   };
   pagination?: PrismaPagination;
 };

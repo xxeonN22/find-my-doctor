@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
-import { Day, SortByRating } from "@/types/enum";
+import { Day, SortByAppointments, SortByRating } from "@/types/enum";
 import { hoursSchema } from "@/doctor/types/zod";
-import { SortByAppointments, SortBySearch, SortByService } from "@/doctor/types/enum";
+import { SortBySearch, SortByService } from "@/doctor/types/enum";
 
 export const deleteRequestSchema = z.object({
   query: idArrSchema,
