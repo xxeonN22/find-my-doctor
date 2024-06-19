@@ -127,14 +127,17 @@ components:
       properties:
         doctor:
           allOf:
-          - $ref: '#/components/schemas/DoctorId'
+          - $ref: '#/components/schemas/Id'
           - $ref: 'doctor.yaml#/components/schemas/DegreesRequired'
           - type: object
             properties:
+              focus:
+                type: string
               user:
                 $ref: 'general.yaml#/components/schemas/FullNameRequired'
             required:
             - user
+            - focus
       required:
       - doctor
 

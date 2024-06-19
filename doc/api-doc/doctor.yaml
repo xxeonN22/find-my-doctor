@@ -970,9 +970,9 @@ paths:
         description: Only fetch main address or fetch every address except the main
         schema:
           type: boolean
-      - $ref: '#/components/parameters/SortOrder'
-      - $ref: '#/components/parameters/Page'
-      - $ref: '#/components/parameters/Limit'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: 'general.yaml#/components/parameters/Page'
+      - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
           description: Returns requested addresses
