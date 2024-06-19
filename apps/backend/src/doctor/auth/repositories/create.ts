@@ -13,6 +13,9 @@ export const create = async (data: DoctorCreate): DoctorCreateResult => {
               ...data.user,
             },
           },
+          stats: {
+            create: {},
+          },
         },
       }),
     );

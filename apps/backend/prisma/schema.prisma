@@ -130,7 +130,7 @@ model DoctorService {
 model DoctorStats {
     id Int @id @default(autoincrement())
 
-    rating Int
+    rating Int @default(0)
 
     doctorId Int    @unique
     doctor   Doctor @relation(fields: [doctorId], references: [id])
