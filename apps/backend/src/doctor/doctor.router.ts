@@ -34,7 +34,7 @@ DoctorRouter.post("/services", doctorServicesController.createServices);
 DoctorRouter.put("/services", doctorServicesController.updateServices);
 DoctorRouter.delete("/services", doctorServicesController.deleteAppointments);
 
-DoctorRouter.get("/ratings", doctorRatingsController.readAllRatings);
+DoctorRouter.get("/ratings", doctorRatingsController.readRatings);
 
 DoctorRouter.get("/:id", doctorAuthController.readDoctorById);
 DoctorRouter.get("/:id/hours", doctorHoursController.readhoursByDoctorId);
@@ -43,5 +43,5 @@ DoctorRouter.get("/:id/timeslot", doctorAppointmentsController.readTimeslots);
 DoctorRouter.get("/:id/services", doctorServicesController.readServices);
 DoctorRouter.get("/:id/addresses", doctorPublicController.readAddresses);
 DoctorRouter.get("/:id/contacts", doctorPublicController.readContacts);
-DoctorRouter.get("/:id/ratings", doctorRatingsController.readAllRatings);
+DoctorRouter.get("/:id/ratings", doctorRatingsController.readRatingsByDoctorId);
 DoctorRouter.get("/:id/search", doctorPublicController.searchDoctors);

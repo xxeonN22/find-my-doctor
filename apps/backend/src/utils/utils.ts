@@ -87,7 +87,7 @@ export type PrismaPagination = {
 };
 
 export const calculatePagination = (pagination: ReadPaginated): PrismaPagination => ({
-  skip: (pagination.page - 1) * pagination.limit,
+  skip: Math.max(0, pagination.page - 1) * pagination.limit,
   take: pagination.limit,
 });
 

@@ -169,7 +169,18 @@ export const updateServicesRequestSchema = z.object({
 export const readRatingsRequestSchema = z.object({
   query: z.object({
     ...sortOrderSchema,
-    sort: z.nativeEnum(SortByRating),
+    sort: z.nativeEnum(SortByRating).optional(),
+    ...paginationSchema,
+  }),
+});
+
+export const readRatingsByDoctorIdRequestSchema = z.object({
+  params: z.object({
+    id: z.coerce.number().positive(),
+  }),
+  query: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating).optional(),
     ...paginationSchema,
   }),
 });
@@ -199,7 +210,7 @@ export const readServicesPubRequestSchema = z.object({
   }),
   query: z.object({
     ...sortOrderSchema,
-    sort: z.nativeEnum(SortByService),
+    sort: z.nativeEnum(SortByService).optional(),
     ...paginationSchema,
   }),
 });
