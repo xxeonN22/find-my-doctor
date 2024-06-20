@@ -118,18 +118,12 @@ const deleteDoctor = async (req: Request, res: Response) => {
 };
 
 const readDoctorById = async (req: Request, res: Response) => {
-  const request = parseRequest(paramIdRequestSchema, req, res);
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const user = await authenticateUser(req, undefined);
-  if (!user) {
-    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
-    return;
-  }
-
-  const doctor = await doctorAuthRepository.readDoctor(user.id);
+  const doctor = await doctorAuthRepository.readDoctor(request.params.id);
   if (doctor.isErr) {
     handleRepositoryErrors(doctor.error, res);
     return;
