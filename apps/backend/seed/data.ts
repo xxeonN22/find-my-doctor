@@ -22,20 +22,15 @@ faker.seed(0);
 
 const SALT_ROUNDS = 10;
 
-export const NUMBER_OF_USERS = 20;
-export const NUMBER_OF_CONTACTS = 20;
-export const NUMBER_OF_ADDRESSES = 20;
 export const NUMBER_OF_DOCTORS = 10;
 export const NUMBER_OF_PATIENTS = 10;
-export const NUMBER_OF_LIKED_DOCTORS = 10;
-export const NUMBER_OF_DOCTOR_SERVICES = 10;
-export const NUMBER_OF_DOCTOR_STATS = 5;
-export const NUMBER_OF_RATINGS = 20;
+export const NUMBER_OF_GUESTS = 4;
 export const NUMBER_OF_OPENING_HOURS_EXCEPTIONS = 10;
-export const MAX_APPOINTMENTS = 4;
 
+export const MAX_APPOINTMENTS = 2;
 export const PATIENT_MAX_CONTACTS = 2;
 export const PATIENT_MAX_ADDRESSES = 2;
+export const DOCTOR_MAX_SERVICES = 3;
 
 export const DOCTOR_MAX_CONTACTS = 3;
 export const DOCTOR_MAX_ADDRESSES = 4;
@@ -57,7 +52,7 @@ export const slovakCzechStreets = [
 
 export const creatRandomLength = (max: number): CreateLength => {
   return {
-    length: faker.number.int({max: PATIENT_MAX_CONTACTS})
+    length: faker.number.int({max})
   }
 }
 
@@ -87,7 +82,6 @@ const generatePhoneNumber = () => {
 export const generateContactData = (userId: number): Omit<Contact, "id"> => {
   const kind = faker.helpers.arrayElement(Object.values(ContactKind));
 
-
   return {
     kind,
     contact: kind === "EMAIL" ? faker.internet.email() : generatePhoneNumber(),
@@ -108,6 +102,7 @@ export const generateDoctorServiceData = (doctorId: number): DoctorServiceCreate
 };
 
 export const generateRatingsData = (doctorId: number, patientId: number): RatingCreate => {
+
     return {
       rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
       text: faker.number.int({max: 3}) ? faker.lorem.sentence() : undefined,
@@ -208,7 +203,7 @@ export const generateAppointmentsData = (
     return []
   }
 
-  for (let i = 0; i <= numberOfAppointments; i += 1) {
+  for (let i = 0; i < numberOfAppointments; i += 1) {
     const service = faker.helpers.arrayElement(doctor.service);
     const openingHours = faker.helpers.arrayElement(doctor.openingHours);
     const startTime = roundToNearest10Minutes(generateStartTime(openingHours.from));

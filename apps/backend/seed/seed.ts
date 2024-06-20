@@ -4,7 +4,6 @@ import {
   NUMBER_OF_DOCTORS,
   generateAddressData,
   generateContactData,
-  NUMBER_OF_DOCTOR_SERVICES,
   generateDoctorServiceData,
   generateOpeningHoursData,
   NUMBER_OF_OPENING_HOURS_EXCEPTIONS,
@@ -17,13 +16,15 @@ import {
   PATIENT_MAX_ADDRESSES,
   creatRandomLength,
   DOCTOR_MAX_CONTACTS,
-  DOCTOR_MAX_ADDRESSES
+  DOCTOR_MAX_ADDRESSES,
+  DOCTOR_MAX_SERVICES,
+  NUMBER_OF_GUESTS
 } from "./data";
 import prisma from "@/client";
 import { faker } from "@faker-js/faker/locale/cs_CZ";
 import { DoctorFocus } from "./types";
 
-faker.seed(1);
+faker.seed(22);
 
 async function main() {
   await prisma.$transaction([
@@ -43,50 +44,56 @@ async function main() {
   ]);
 
   try {
-    const createGuests = Array.from({length: NUMBER_OF_PATIENTS}, () => prisma.user.create({
-      data: {
-        userType: UserType.PATIENT,
-        name: faker.person.firstName(),
-        surname: faker.person.lastName(),
-        isGuest: true,
-        patient: {
-          create: {}
-        }
-      }
-    }))
-
-    const createPatients = Array.from({length: NUMBER_OF_PATIENTS}, () => prisma.user.create({
-      data: {
-        userType: UserType.PATIENT,
-        name: faker.person.firstName(),
-        surname: faker.person.lastName(),
-        isGuest: false,
-        patient: {
-          create: {}
-        }
-      }
-    }))
-
-    const createDoctors = Array.from({length: NUMBER_OF_DOCTORS}, () => prisma.user.create({
-      data: {
-        userType: UserType.DOCTOR,
-        name: faker.person.firstName(),
-        surname: faker.person.lastName(),
-        isGuest: false,
-        doctor: {
-          create: {
-            degreeBefore: "MUDr.",
-            degreeAfter: faker.number.int({min: 0, max: 5}) > 3 ? "Ph.D." : undefined,
-            focus: faker.helpers.arrayElement(Object.values(DoctorFocus)),
-            stats: {
+    await prisma.$transaction(async tx => {
+      for (const _ of Array.from({length: NUMBER_OF_GUESTS})) {
+        await tx.user.create({
+          data: {
+            userType: UserType.PATIENT,
+            name: faker.person.firstName(),
+            surname: faker.person.lastName(),
+            isGuest: true,
+            patient: {
               create: {}
             }
           }
-        }
+        })
       }
-    }));
 
-    await prisma.$transaction([...createGuests, ...createPatients, ...createDoctors]);
+      for (const _ of Array.from({length: NUMBER_OF_PATIENTS})) {
+        await tx.user.create({
+          data: {
+            userType: UserType.PATIENT,
+            name: faker.person.firstName(),
+            surname: faker.person.lastName(),
+            isGuest: false,
+            patient: {
+              create: {}
+            }
+          }
+        })
+      }
+
+      for (const _ of Array.from({length: NUMBER_OF_DOCTORS})) {
+        await tx.user.create({
+          data: {
+            userType: UserType.DOCTOR,
+            name: faker.person.firstName(),
+            surname: faker.person.lastName(),
+            isGuest: false,
+            doctor: {
+              create: {
+                degreeBefore: "MUDr.",
+                degreeAfter: faker.number.int({min: 0, max: 5}) > 3 ? "Ph.D." : null,
+                focus: faker.helpers.arrayElement(Object.values(DoctorFocus)),
+                stats: {
+                  create: {}
+                }
+              }
+            }
+          }
+        })
+      }
+    });
 
     console.log("Users created!");
 
@@ -126,8 +133,12 @@ async function main() {
           })
         }
         
+        if (faker.number.int({max: 5}) === 0) {
+          continue
+        }
+
         for (const doctor of doctors) {
-          if (faker.number.int({max: 3})) {
+          if (faker.number.int({max: 2})) {
             await tx.likedDoctor.create({
               data: {
                 patientId: patient.id,
@@ -139,7 +150,7 @@ async function main() {
 
       for (const doctor of doctors) {
         for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_CONTACTS))) {
-          return await tx.contact.create({
+          await tx.contact.create({
             data: generateContactData(doctor.userId)
           })
         }
@@ -155,8 +166,7 @@ async function main() {
           })
         }
 
-        for (const _ of Array.from(creatRandomLength(NUMBER_OF_DOCTOR_SERVICES))) {
-          console.log("weeeeef")
+        for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_SERVICES))) {
           await tx.doctorService.create({
             data: generateDoctorServiceData(doctor.id)
           })
@@ -199,6 +209,10 @@ async function main() {
 
     await prisma.$transaction(async tx => {
       for (const patient of patients) {
+        if (faker.number.int({max: 4}) === 0) {
+          continue
+        }
+
         for (const doctor of doctorsWithInfo) {
           const data = generateAppointmentsData(faker.number.int({max: MAX_APPOINTMENTS}), doctor, patient.id);
           if (data.length === 0) {
@@ -212,13 +226,16 @@ async function main() {
       }
 
       for (const patient of guestPatients) {
-        for (const doctor of doctorsWithInfo) {
-          const data = generateAppointmentsData(faker.number.int({max: 1}), doctor, patient.id);
-  
-          await tx.appointment.createMany({
-            data: data
-          })
-        }
+        await tx.contact.create({
+          data: generateContactData(patient.userId)
+        });
+
+        const doctor = faker.helpers.arrayElement(doctorsWithInfo);
+        const data = generateAppointmentsData(1, doctor, patient.id);
+
+        await tx.appointment.createMany({
+          data: data
+        })
       }
 
       const appointments = await tx.appointment.findMany({
@@ -231,6 +248,17 @@ async function main() {
       });
 
       for (const appointment of appointments) {
+        const rating = await tx.rating.findFirst({
+          where: {
+            patientId: appointment.patientId,
+            doctorId: appointment.doctorId
+          }
+        })
+  
+        if (rating) {
+          continue
+        }
+
         await tx.rating.create({
           data: generateRatingsData(appointment.doctorId, appointment.patientId)
         })
