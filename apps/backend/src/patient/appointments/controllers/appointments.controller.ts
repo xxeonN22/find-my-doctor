@@ -156,7 +156,7 @@ const deleteAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await patientAppointmentsRepository.removeMany(request.query);
+  const result = await patientAppointmentsRepository.removeMany(request.body);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

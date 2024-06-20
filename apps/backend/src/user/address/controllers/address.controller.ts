@@ -9,11 +9,11 @@ import {
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
-import { deleteRequestSchema } from "@/doctor/validation/validationSchemas";
 import { AddressCreate, AddressFilter } from "../repositories/types/data";
 import {
   createAddressRequestSchema,
-  readAddressRequestSchemas,
+  deleteRequestSchema,
+  readAddressRequestSchema,
   updateAddressRequestSchema,
 } from "@/user/validation/validationSchemas";
 import { SortOrder } from "@/types/enum";
@@ -47,7 +47,7 @@ const createAddresses = async (req: Request, res: Response) => {
 };
 
 const readAddresses = async (req: Request, res: Response) => {
-  const request = await parseRequest(readAddressRequestSchemas, req, res);
+  const request = await parseRequest(readAddressRequestSchema, req, res);
   if (request === null) {
     return;
   }
@@ -144,7 +144,7 @@ const deleteAddresses = async (req: Request, res: Response) => {
     return;
   }
 
-  const hours = await userAddressRepository.removeMany(request.query);
+  const hours = await userAddressRepository.removeMany(request.body);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;

@@ -9,13 +9,13 @@ import {
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
-import { deleteRequestSchema } from "@/doctor/validation/validationSchemas";
-import { ContactCreate } from "../repositories/types/data";
 import {
+  deleteRequestSchema,
   createContactRequestSchema,
   readContactRequestSchema,
   updateContactRequestSchema,
 } from "@/user/validation/validationSchemas";
+import { ContactCreate } from "../repositories/types/data";
 import { SortOrder } from "@/types/enum";
 import { ContactResponse } from "./types/data";
 
@@ -142,7 +142,7 @@ const deleteContacts = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await userContactRepository.removeMany(request.query);
+  const result = await userContactRepository.removeMany(request.body);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

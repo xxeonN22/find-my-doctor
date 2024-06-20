@@ -170,7 +170,7 @@ const deleteRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await patientRatingsRepository.removeMany(request.query);
+  const result = await patientRatingsRepository.removeMany(request.body);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

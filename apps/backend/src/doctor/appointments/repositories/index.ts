@@ -1,5 +1,5 @@
 import { count, read, readMany } from "./read";
-import { removeMany } from "./remove";
+import { removeMany, softRemoveMany } from "./remove";
 import { updateMany } from "./update";
 
 export const doctorAppointmentsRepository = {
@@ -8,4 +8,5 @@ export const doctorAppointmentsRepository = {
   count,
   updateMany,
   removeMany,
+  softRemoveMany,
 };

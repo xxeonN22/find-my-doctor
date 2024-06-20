@@ -188,7 +188,7 @@ const deleteHoursExceptions = async (req: Request, res: Response) => {
     return;
   }
 
-  const hours = await doctorHoursExcRepository.removeMany(request.query);
+  const hours = await doctorHoursExcRepository.removeMany(request.body);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;

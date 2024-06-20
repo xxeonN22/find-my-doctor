@@ -188,7 +188,7 @@ const deleteAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await doctorServicesRepository.removeMany(request.query);
+  const appointments = await doctorServicesRepository.removeMany(request.body);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

@@ -78,7 +78,7 @@ const deleteRating = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await doctorRatingsRepository.removeMany(request.query, userDoctor.value.doctor.id);
+  const appointments = await doctorRatingsRepository.removeMany(request.body, userDoctor.value.doctor.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

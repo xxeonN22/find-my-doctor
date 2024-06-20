@@ -3,7 +3,7 @@ import { divideSchema, idArrSchema, paginationSchema, sortOrderSchema } from "@/
 import { SortByRating } from "@/types/enum";
 
 export const deleteRequestSchema = z.object({
-  query: idArrSchema,
+  body: idArrSchema,
 });
 
 export const registerPatientRequestSchema = z.object({

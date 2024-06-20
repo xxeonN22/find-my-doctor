@@ -2,9 +2,11 @@ import { z } from "zod";
 import { idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { ContactKind, UserType } from "@/types/enum";
 
-export const deleteRequestSchema = idArrSchema;
+export const deleteRequestSchema = z.object({
+  body: idArrSchema,
+});
 
-export const readAddressRequestSchemas = z.object({
+export const readAddressRequestSchema = z.object({
   params: z.object({
     user: z.nativeEnum(UserType),
   }),
