@@ -4,7 +4,7 @@ import { Day, SortByAppointments, SortByRating } from "@/types/enum";
 import { SortBySearch, SortByService } from "@/doctor/types/enum";
 
 export const deleteRequestSchema = z.object({
-  query: idArrSchema,
+  body: idArrSchema,
 });
 
 export const registerDoctorRequestSchema = z.object({
@@ -128,6 +128,13 @@ export const updateAppointmentsRequestSchema = z.object({
       serviceId: z.coerce.number().positive().optional(),
     }),
   ),
+});
+
+export const deleteAppointmentsRequestSchema = z.object({
+  body: z.object({
+    ids: z.array(z.number()).optional(),
+    date: z.coerce.date().optional(),
+  }),
 });
 
 export const readServicesRequestSchema = z.object({

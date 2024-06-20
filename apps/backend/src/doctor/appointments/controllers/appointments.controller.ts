@@ -11,6 +11,7 @@ import {
   handleRepositoryErrors,
   parseRequest,
   buildTimeFilter,
+  BadRequestError,
 } from "@/utils/utils";
 import { doctorAppointmentsRepository } from "../repositories";
 import {
@@ -23,6 +24,7 @@ import { AppointmentFilter, TimeslotFilter } from "../repositories/types/data";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { SortOrder } from "@/types/enum";
 import { AppointmentManyResponse, TimeslotManyResponse } from "./types/data";
+import { buildAppointmentsDelete } from "@/doctor/utils/utils";
 
 const readAllAppointment = async (req: Request, res: Response) => {
   const request = await parseRequest(readAppointmentsRequestSchema, req, res);
@@ -173,7 +175,13 @@ const deleteAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await doctorAppointmentsRepository.removeMany(request.query);
+  const filter = buildAppointmentsDelete(request.body);
+  if (filter === undefined) {
+    handleRepositoryErrors(new BadRequestError("No parameters supplied"), res);
+    return;
+  }
+
+  const appointments = await doctorAppointmentsRepository.softRemoveMany(filter);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

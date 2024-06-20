@@ -306,6 +306,17 @@ components:
         - patient
         - service
 
+    AppointmentsDeleteRequest:
+      type: object
+      properties:
+        ids:  
+          type: array
+          items:
+            type: number
+        date:
+          type: string
+          format: date
+
 
     RatingResponse:
       allOf:
@@ -680,6 +691,7 @@ paths:
           description: Did not receive session Id, could not authenticate user
     delete:
       summary: Deletes appointments
+      description: Either use one or the other, otherwise `ids` will be preffered
       tags:
       - appointment
       - doctor
@@ -689,7 +701,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/IdArray'
+              $ref: '#/components/schemas/AppointmentsDeleteRequest'
       responses:
         "200":
           description: Successfuly deleted appointments

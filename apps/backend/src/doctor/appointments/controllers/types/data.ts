@@ -22,3 +22,8 @@ export type TimeslotResponse = {
 };
 
 export type TimeslotManyResponse = TimeslotResponse[];
+
+export type AppointmentDeleteRequest = {
+  ids?: number[];
+  date?: Date;
+};

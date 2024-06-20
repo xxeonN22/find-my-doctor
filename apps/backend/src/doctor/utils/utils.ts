@@ -4,6 +4,10 @@ import { SortBySearch } from "../types/enum";
 import { SortByRatingParams } from "@/types/data";
 import { PrismaSortBySearch } from "../public/repositories/types/data";
 import { ServiceSort } from "../services/repositories/types/data";
+import { AppointmentDelete } from "../appointments/repositories/types/data";
+import { AppointmentDeleteRequest } from "../appointments/controllers/types/data";
+import { getStartEndOfDay } from "@/utils/utils";
+import { Optional } from "@/types/generic";
 
 export const buildSortByRating = (data: SortByRatingParams): PrismaSortByRating => {
   const order = data.order ?? SortOrder.desc;
@@ -75,5 +79,28 @@ export const buildSortByServices = (data: SortByServiceParams): ServiceSort => {
 
   return {
     [data.sort]: order,
+  };
+};
+
+export const buildAppointmentsDelete = (data: AppointmentDeleteRequest): Optional<AppointmentDelete> => {
+  if (data.ids) {
+    return {
+      id: {
+        in: data.ids,
+      },
+    };
+  }
+
+  if (data.date === undefined) {
+    return undefined;
+  }
+
+  const startEnd = getStartEndOfDay(data.date);
+
+  return {
+    startTime: {
+      gt: startEnd.start,
+      lt: startEnd.end,
+    },
   };
 };

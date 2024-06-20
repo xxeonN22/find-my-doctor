@@ -206,7 +206,7 @@ type TimeDay = {
   end: Date;
 };
 
-const getStartEndOfDay = (date: Date): TimeDay => {
+export const getStartEndOfDay = (date: Date): TimeDay => {
   const start = new Date(date);
   start.setHours(0, 0, 0, 0);
 

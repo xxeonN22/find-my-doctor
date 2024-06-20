@@ -56,3 +56,16 @@ export type AppointmentUpdate = {
   notes?: string;
   serviceId?: number;
 }[];
+
+export type AppointmentDelete =
+  | {
+      id: {
+        in: number[];
+      };
+    }
+  | {
+      startTime: {
+        gt: Date;
+        lt: Date;
+      };
+    };
