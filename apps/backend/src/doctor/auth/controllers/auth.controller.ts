@@ -9,6 +9,7 @@ import {
   updateDoctorRequestSchema,
 } from "@/doctor/validation/validationSchemas";
 import { DoctorCreate, DoctorUpdate } from "../repositories/types/data";
+import { DoctorResult } from "./types/data";
 
 const registerDoctor = async (req: Request, res: Response) => {
   const request = await parseRequest(registerDoctorRequestSchema, req, res);
@@ -59,7 +60,7 @@ const readDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(200).send(doctor);
+  res.status(200).send(doctor.value);
 };
 
 const updateDoctor = async (req: Request, res: Response) => {
@@ -85,7 +86,7 @@ const updateDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(200).send(doctor);
+  res.status(200).send(doctor.value);
 };
 
 const deleteDoctor = async (req: Request, res: Response) => {
@@ -114,7 +115,7 @@ const deleteDoctor = async (req: Request, res: Response) => {
 
   req.session.userId = undefined;
 
-  res.status(200).send(doctor);
+  res.status(200).send(doctor.value);
 };
 
 const readDoctorById = async (req: Request, res: Response) => {
@@ -129,7 +130,9 @@ const readDoctorById = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(201).send(doctor);
+  const result: DoctorResult = doctor.value;
+
+  res.status(200).send(result);
 };
 
 export const doctorAuthController = {

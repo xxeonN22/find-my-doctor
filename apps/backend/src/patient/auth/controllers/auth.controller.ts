@@ -2,9 +2,12 @@ import { Request, Response } from "express";
 import { UserType } from "@prisma/client";
 import { patientAuthRepository } from "../repositories";
 import { CredentialsError, authenticateUser, handleRepositoryErrors, hashPassword, parseRequest } from "@/utils/utils";
-import { updateDoctorRequestSchema } from "@/doctor/validation/validationSchemas";
 import { PatientCreate, PatientUpdate } from "../repositories/types/data";
-import { deletePatientRequestSchema, registerPatientRequestSchema } from "@/patient/validation/validationSchemas";
+import {
+  deletePatientRequestSchema,
+  registerPatientRequestSchema,
+  updatePatientRequestSchema,
+} from "@/patient/validation/validationSchemas";
 
 const registerPatient = async (req: Request, res: Response) => {
   const request = await parseRequest(registerPatientRequestSchema, req, res);
@@ -59,7 +62,7 @@ const readPatient = async (req: Request, res: Response) => {
 };
 
 const updatePatient = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateDoctorRequestSchema, req, res);
+  const request = await parseRequest(updatePatientRequestSchema, req, res);
   if (request == null) {
     return;
   }
@@ -82,7 +85,7 @@ const updatePatient = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(201).send(patient.value);
+  res.status(200).send(patient.value);
 };
 
 const deletePatient = async (req: Request, res: Response) => {

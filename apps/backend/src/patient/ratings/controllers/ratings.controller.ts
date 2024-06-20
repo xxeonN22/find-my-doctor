@@ -15,11 +15,11 @@ import {
   deleteRequestSchema,
   readRatingsRequestSchema,
   updateRatingRequestSchema,
+  IdRequestSchema,
 } from "@/patient/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { RatingsResponse } from "./types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
-import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
 const createRating = async (req: Request, res: Response) => {
   const request = await parseRequest(createRatingRequestSchema, req, res);
@@ -51,7 +51,7 @@ const createRating = async (req: Request, res: Response) => {
   }
 
   const ratingsResponse: RatingsResponse = ratingResult.value;
-  res.status(200).send(ratingsResponse);
+  res.status(201).send(ratingsResponse);
 };
 
 const readRatings = async (req: Request, res: Response) => {
@@ -109,7 +109,7 @@ const readRatings = async (req: Request, res: Response) => {
 };
 
 const readRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(paramIdRequestSchema, req, res);
+  const request = await parseRequest(IdRequestSchema, req, res);
   if (request === null) {
     return;
   }
@@ -180,7 +180,7 @@ const deleteRatings = async (req: Request, res: Response) => {
 };
 
 const deleteRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(paramIdRequestSchema, req, res);
+  const request = await parseRequest(IdRequestSchema, req, res);
 
   if (request === null) {
     return;

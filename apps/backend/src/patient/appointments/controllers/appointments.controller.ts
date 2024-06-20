@@ -54,7 +54,7 @@ const createAppointment = async (req: Request, res: Response) => {
 
   const appointmentResponse: AppointmentResponse = appointments.value;
 
-  res.status(200).send(appointmentResponse);
+  res.status(201).send(appointmentResponse);
 };
 
 const readAppointments = async (req: Request, res: Response) => {
