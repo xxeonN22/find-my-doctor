@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { guestAppointmentsController } from "./appointments/controllers/appointments.controller";
 
-export const guestRouter = Router();
+export const GuestRouter = Router();
 
-guestRouter.get("/appointments", guestAppointmentsController.readAppointment);
+GuestRouter.get("/appointments", guestAppointmentsController.readAppointment);
 
-guestRouter.post("/appointments/:id", guestAppointmentsController.createAppointment);
+GuestRouter.post("/appointments/:id", guestAppointmentsController.createAppointment);

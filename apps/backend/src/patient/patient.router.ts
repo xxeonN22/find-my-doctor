@@ -3,25 +3,25 @@ import { patientAuthController } from "./auth/controllers/auth.controller";
 import { patientAppointmentsController } from "./appointments/controllers/appointments.controller";
 import { patientRatingsController } from "./ratings/controllers/ratings.controller";
 
-export const patientRouter = Router();
+export const PatientRouter = Router();
 
-patientRouter.get("/", patientAuthController.readPatient);
-patientRouter.put("/", patientAuthController.updatePatient);
-patientRouter.delete("/", patientAuthController.deletePatient);
+PatientRouter.get("/", patientAuthController.readPatient);
+PatientRouter.put("/", patientAuthController.updatePatient);
+PatientRouter.delete("/", patientAuthController.deletePatient);
 
-patientRouter.post("/register", patientAuthController.registerPatient);
+PatientRouter.post("/register", patientAuthController.registerPatient);
 
-patientRouter.get("/appointments", patientAppointmentsController.readAppointments);
-patientRouter.post("/appointments", patientAppointmentsController.createAppointment);
-patientRouter.delete("/appointments", patientAppointmentsController.deleteAppointments);
+PatientRouter.get("/appointments", patientAppointmentsController.readAppointments);
+PatientRouter.post("/appointments", patientAppointmentsController.createAppointment);
+PatientRouter.delete("/appointments", patientAppointmentsController.deleteAppointments);
 
-patientRouter.get("appointments/:id", patientAppointmentsController.readAppointment);
-patientRouter.delete("appointments/:id", patientAppointmentsController.deleteAppointment);
+PatientRouter.get("appointments/:id", patientAppointmentsController.readAppointment);
+PatientRouter.delete("appointments/:id", patientAppointmentsController.deleteAppointment);
 
-patientRouter.get("/ratings", patientRatingsController.readRatings);
-patientRouter.post("/ratings", patientRatingsController.createRating);
-patientRouter.delete("/ratings", patientRatingsController.deleteRatings);
+PatientRouter.get("/ratings", patientRatingsController.readRatings);
+PatientRouter.post("/ratings", patientRatingsController.createRating);
+PatientRouter.delete("/ratings", patientRatingsController.deleteRatings);
 
-patientRouter.get("/ratings/:id", patientRatingsController.readRatings);
-patientRouter.put("/ratings/:id", patientRatingsController.updateRating);
-patientRouter.delete("/ratings/:id", patientRatingsController.deleteRating);
+PatientRouter.get("/ratings/:id", patientRatingsController.readRatings);
+PatientRouter.put("/ratings/:id", patientRatingsController.updateRating);
+PatientRouter.delete("/ratings/:id", patientRatingsController.deleteRating);

@@ -2,6 +2,9 @@ import cors from "cors";
 import express, { type Express, json, urlencoded } from "express";
 import session from "express-session";
 import { DoctorRouter } from "./doctor/doctor.router";
+import { PatientRouter } from "./patient/patient.router";
+import { UserRouter } from "./user/user.router";
+import { GuestRouter } from "./guest/guest.router";
 
 export const createServer = (): Express => {
   const app = express();
@@ -26,6 +29,9 @@ export const createServer = (): Express => {
   );
 
   app.use("/doctor", DoctorRouter);
+  app.use("/patient", PatientRouter);
+  app.use("/user", UserRouter);
+  app.use("/guest", GuestRouter);
 
   app.use((_req, res) => {
     res.status(404).send("Not found");
