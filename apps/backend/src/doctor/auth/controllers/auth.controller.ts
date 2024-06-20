@@ -123,7 +123,7 @@ const readDoctorById = async (req: Request, res: Response) => {
     return;
   }
 
-  const doctor = await doctorAuthRepository.readDoctor(request.params.id);
+  const doctor = await doctorAuthRepository.read(request.params.id);
   if (doctor.isErr) {
     handleRepositoryErrors(doctor.error, res);
     return;
