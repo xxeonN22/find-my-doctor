@@ -30,8 +30,8 @@ export const createServer = (): Express => {
 
   app.use("/doctor", DoctorRouter);
   app.use("/patient", PatientRouter);
-  app.use("/user", UserRouter);
   app.use("/guest", GuestRouter);
+  app.use("/", UserRouter);
 
   app.use((_req, res) => {
     res.status(404).send("Not found");
