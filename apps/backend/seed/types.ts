@@ -55,15 +55,15 @@ export type AppointmentCreate = {
   doctorId: number;
   patientId: number;
   serviceId: number;
-}
+};
 
 export type DoctorWithInfo = Doctor & {
-  openingHours: OpeningHours[],
-  service: DoctorService[]
-}
+  openingHours: OpeningHours[];
+  service: DoctorService[];
+};
 
-export type DoctorServiceCreate = Pick<DoctorService, "doctorId" | "description" | "duration" | "serviceName">
+export type DoctorServiceCreate = Pick<DoctorService, "doctorId" | "description" | "duration" | "serviceName">;
 
 export type CreateLength = {
-  length: number
-}
+  length: number;
+};

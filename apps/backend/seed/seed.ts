@@ -18,7 +18,7 @@ import {
   DOCTOR_MAX_CONTACTS,
   DOCTOR_MAX_ADDRESSES,
   DOCTOR_MAX_SERVICES,
-  NUMBER_OF_GUESTS
+  NUMBER_OF_GUESTS,
 } from "./data";
 import prisma from "@/client";
 import { faker } from "@faker-js/faker/locale/cs_CZ";
@@ -44,8 +44,8 @@ async function main() {
   ]);
 
   try {
-    await prisma.$transaction(async tx => {
-      for (const _ of Array.from({length: NUMBER_OF_GUESTS})) {
+    await prisma.$transaction(async (tx) => {
+      for (const _ of Array.from({ length: NUMBER_OF_GUESTS })) {
         await tx.user.create({
           data: {
             userType: UserType.PATIENT,
@@ -53,13 +53,13 @@ async function main() {
             surname: faker.person.lastName(),
             isGuest: true,
             patient: {
-              create: {}
-            }
-          }
-        })
+              create: {},
+            },
+          },
+        });
       }
 
-      for (const _ of Array.from({length: NUMBER_OF_PATIENTS})) {
+      for (const _ of Array.from({ length: NUMBER_OF_PATIENTS })) {
         await tx.user.create({
           data: {
             userType: UserType.PATIENT,
@@ -67,13 +67,13 @@ async function main() {
             surname: faker.person.lastName(),
             isGuest: false,
             patient: {
-              create: {}
-            }
-          }
-        })
+              create: {},
+            },
+          },
+        });
       }
 
-      for (const _ of Array.from({length: NUMBER_OF_DOCTORS})) {
+      for (const _ of Array.from({ length: NUMBER_OF_DOCTORS })) {
         await tx.user.create({
           data: {
             userType: UserType.DOCTOR,
@@ -83,15 +83,15 @@ async function main() {
             doctor: {
               create: {
                 degreeBefore: "MUDr.",
-                degreeAfter: faker.number.int({min: 0, max: 5}) > 3 ? "Ph.D." : null,
+                degreeAfter: faker.number.int({ min: 0, max: 5 }) > 3 ? "Ph.D." : null,
                 focus: faker.helpers.arrayElement(Object.values(DoctorFocus)),
                 stats: {
-                  create: {}
-                }
-              }
-            }
-          }
-        })
+                  create: {},
+                },
+              },
+            },
+          },
+        });
       }
     });
 
@@ -100,50 +100,51 @@ async function main() {
     const patients = await prisma.patient.findMany({
       where: {
         user: {
-          isGuest: false
-        }
+          isGuest: false,
+        },
       },
       orderBy: {
-        id: "asc"
-      }
+        id: "asc",
+      },
     });
 
     const doctors = await prisma.doctor.findMany({
       orderBy: {
-        id: "asc"
-      }
-    })
-    
-    await prisma.$transaction(async tx => {
+        id: "asc",
+      },
+    });
+
+    await prisma.$transaction(async (tx) => {
       for (const patient of patients) {
         for (const _ of Array.from(creatRandomLength(PATIENT_MAX_CONTACTS))) {
           await tx.contact.create({
-            data: generateContactData(patient.userId)
-          })
+            data: generateContactData(patient.userId),
+          });
         }
-  
+
         const login = await generateLoginData(patient.userId);
         await tx.login.create({
-          data: login
-        })
-  
+          data: login,
+        });
+
         for (const _ of Array.from(creatRandomLength(PATIENT_MAX_ADDRESSES))) {
           await tx.address.create({
-            data: generateAddressData(patient.userId)
-          })
+            data: generateAddressData(patient.userId),
+          });
         }
-        
-        if (faker.number.int({max: 5}) === 0) {
-          continue
+
+        if (faker.number.int({ max: 5 }) === 0) {
+          continue;
         }
 
         for (const doctor of doctors) {
-          if (faker.number.int({max: 2})) {
+          if (faker.number.int({ max: 2 })) {
             await tx.likedDoctor.create({
               data: {
                 patientId: patient.id,
-                doctorId: doctor.id
-            }})
+                doctorId: doctor.id,
+              },
+            });
           }
         }
       }
@@ -151,35 +152,35 @@ async function main() {
       for (const doctor of doctors) {
         for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_CONTACTS))) {
           await tx.contact.create({
-            data: generateContactData(doctor.userId)
-          })
+            data: generateContactData(doctor.userId),
+          });
         }
 
         const login = await generateLoginData(doctor.userId);
         await tx.login.create({
-          data: login
-        })
+          data: login,
+        });
 
         for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_ADDRESSES))) {
           await tx.address.create({
-            data: generateAddressData(doctor.userId)
-          })
+            data: generateAddressData(doctor.userId),
+          });
         }
 
         for (const _ of Array.from(creatRandomLength(DOCTOR_MAX_SERVICES))) {
           await tx.doctorService.create({
-            data: generateDoctorServiceData(doctor.id)
-          })
+            data: generateDoctorServiceData(doctor.id),
+          });
         }
 
         await tx.openingHours.createMany({
-          data: generateOpeningHoursData(doctor.id)
-        })
+          data: generateOpeningHoursData(doctor.id),
+        });
 
         for (const _ of Array.from(creatRandomLength(NUMBER_OF_OPENING_HOURS_EXCEPTIONS))) {
           await tx.openingHoursException.create({
-            data: generateOpeningHoursExceptionsData(doctor.id)
-          })
+            data: generateOpeningHoursExceptionsData(doctor.id),
+          });
         }
       }
     });
@@ -189,99 +190,99 @@ async function main() {
     const guestPatients = await prisma.patient.findMany({
       where: {
         user: {
-          isGuest: true
-        }
+          isGuest: true,
+        },
       },
       orderBy: {
-        id: "asc"
-      }
+        id: "asc",
+      },
     });
 
     const doctorsWithInfo = await prisma.doctor.findMany({
       include: {
         service: true,
-        openingHours: true
+        openingHours: true,
       },
       orderBy: {
-        id: "asc"
-      }
-    })
+        id: "asc",
+      },
+    });
 
-    await prisma.$transaction(async tx => {
+    await prisma.$transaction(async (tx) => {
       for (const patient of patients) {
-        if (faker.number.int({max: 4}) === 0) {
-          continue
+        if (faker.number.int({ max: 4 }) === 0) {
+          continue;
         }
 
         for (const doctor of doctorsWithInfo) {
-          const data = generateAppointmentsData(faker.number.int({max: MAX_APPOINTMENTS}), doctor, patient.id);
+          const data = generateAppointmentsData(faker.number.int({ max: MAX_APPOINTMENTS }), doctor, patient.id);
           if (data.length === 0) {
             continue;
           }
 
           await tx.appointment.createMany({
-            data: data
-          })
+            data: data,
+          });
         }
       }
 
       for (const patient of guestPatients) {
         await tx.contact.create({
-          data: generateContactData(patient.userId)
+          data: generateContactData(patient.userId),
         });
 
         const doctor = faker.helpers.arrayElement(doctorsWithInfo);
         const data = generateAppointmentsData(1, doctor, patient.id);
 
         await tx.appointment.createMany({
-          data: data
-        })
+          data: data,
+        });
       }
 
       const appointments = await tx.appointment.findMany({
         where: {
-          met: true
+          met: true,
         },
         orderBy: {
-          startTime: "asc"
-        }
+          startTime: "asc",
+        },
       });
 
       for (const appointment of appointments) {
         const rating = await tx.rating.findFirst({
           where: {
             patientId: appointment.patientId,
-            doctorId: appointment.doctorId
-          }
-        })
-  
+            doctorId: appointment.doctorId,
+          },
+        });
+
         if (rating) {
-          continue
+          continue;
         }
 
         await tx.rating.create({
-          data: generateRatingsData(appointment.doctorId, appointment.patientId)
-        })
+          data: generateRatingsData(appointment.doctorId, appointment.patientId),
+        });
       }
 
       for (const doctor of doctors) {
         const aggregation = await tx.rating.aggregate({
           _avg: {
-            rating: true
+            rating: true,
           },
           where: {
-            doctorId: doctor.id
-          }
+            doctorId: doctor.id,
+          },
         });
-  
+
         await tx.doctorStats.update({
           where: {
-            doctorId: doctor.id
+            doctorId: doctor.id,
           },
           data: {
-            rating: aggregation._avg.rating ?? 0
-          }
-        })
+            rating: aggregation._avg.rating ?? 0,
+          },
+        });
       }
     });
 

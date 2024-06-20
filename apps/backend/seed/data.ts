@@ -1,22 +1,8 @@
 import { faker } from "@faker-js/faker/locale/cs_CZ";
-import {
-  Contact,
-  Address,
-  OpeningHours,
-  OpeningHoursException,
-  Login,
-} from "@prisma/client";
+import { Contact, Address, OpeningHours, OpeningHoursException, Login } from "@prisma/client";
 import { ContactKind, Day } from "@/types/enum";
-import {
-  AppointmentCreate,
-  CreateLength,
-  DoctorServiceCreate,
-  DoctorWithInfo,
-  RatingCreate,
-  Service,
-} from "./types"
+import { AppointmentCreate, CreateLength, DoctorServiceCreate, DoctorWithInfo, RatingCreate, Service } from "./types";
 import bcrypt from "bcrypt";
-
 
 faker.seed(0);
 
@@ -52,9 +38,9 @@ export const slovakCzechStreets = [
 
 export const creatRandomLength = (max: number): CreateLength => {
   return {
-    length: faker.number.int({max})
-  }
-}
+    length: faker.number.int({ max }),
+  };
+};
 
 export const generateAddressData = (userId: number): Omit<Address, "id"> => {
   return {
@@ -63,21 +49,19 @@ export const generateAddressData = (userId: number): Omit<Address, "id"> => {
     street: `${faker.helpers.arrayElement(slovakCzechStreets)} ${faker.number.int({ min: 1, max: 100 })}`,
     zip: faker.location.zipCode(),
     isMain: true,
-    info: faker.number.int({min: 0, max: 3}) ? faker.lorem.sentence() : null,
-    userId
-  }
+    info: faker.number.int({ min: 0, max: 3 }) ? faker.lorem.sentence() : null,
+    userId,
+  };
 };
 
 const generatePhoneNumber = () => {
-    const phoneRegExpCzech = "+420 [0-9]{3} [0-9]{3} [0-9]{3}";
-    const phoneRegExpSlovak = "+421 [0-9]{3} [0-9]{3} [0-9]{3}";
+  const phoneRegExpCzech = "+420 [0-9]{3} [0-9]{3} [0-9]{3}";
+  const phoneRegExpSlovak = "+421 [0-9]{3} [0-9]{3} [0-9]{3}";
 
-    const chosenPattern = faker.helpers.arrayElement([phoneRegExpCzech, phoneRegExpSlovak]);
+  const chosenPattern = faker.helpers.arrayElement([phoneRegExpCzech, phoneRegExpSlovak]);
 
-    return faker.helpers.fromRegExp(chosenPattern);
-  };
-
-
+  return faker.helpers.fromRegExp(chosenPattern);
+};
 
 export const generateContactData = (userId: number): Omit<Contact, "id"> => {
   const kind = faker.helpers.arrayElement(Object.values(ContactKind));
@@ -85,30 +69,29 @@ export const generateContactData = (userId: number): Omit<Contact, "id"> => {
   return {
     kind,
     contact: kind === "EMAIL" ? faker.internet.email() : generatePhoneNumber(),
-    description: faker.number.int({min: 0, max: 3}) ? faker.lorem.sentence() : null,
+    description: faker.number.int({ min: 0, max: 3 }) ? faker.lorem.sentence() : null,
     userId,
-  }  
-}
+  };
+};
 
 export const generateDoctorServiceData = (doctorId: number): DoctorServiceCreate => {
   const durations = [10, 20, 30, 40, 50, 60];
 
   return {
-      serviceName: faker.helpers.arrayElement(Object.values(Service)),
-      duration: faker.helpers.arrayElement(durations),
-      description: faker.lorem.sentence(),
-      doctorId
-  }
+    serviceName: faker.helpers.arrayElement(Object.values(Service)),
+    duration: faker.helpers.arrayElement(durations),
+    description: faker.lorem.sentence(),
+    doctorId,
+  };
 };
 
 export const generateRatingsData = (doctorId: number, patientId: number): RatingCreate => {
-
-    return {
-      rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
-      text: faker.number.int({max: 3}) ? faker.lorem.sentence() : undefined,
-      doctorId,
-      patientId
-    }
+  return {
+    rating: faker.number.float({ min: 1, max: 5, multipleOf: 0.1 }),
+    text: faker.number.int({ max: 3 }) ? faker.lorem.sentence() : undefined,
+    doctorId,
+    patientId,
+  };
 };
 
 const generateRandomTime = (startHour: number, endHour: number): Date => {
@@ -123,7 +106,7 @@ const generateRandomTime = (startHour: number, endHour: number): Date => {
 
 export const generateOpeningHoursData = (doctorId: number): Omit<OpeningHours, "id">[] => {
   const numberOfDays = faker.number.int({ min: 1, max: 7 });
-  
+
   let days = Object.values(Day);
   days = faker.helpers.shuffle(days).slice(0, numberOfDays);
 
@@ -139,19 +122,19 @@ export const generateOpeningHoursData = (doctorId: number): Omit<OpeningHours, "
 
 export const generateOpeningHoursExceptionsData = (doctorId: number): Omit<OpeningHoursException, "id"> => {
   const date = faker.date.future();
-  const from = faker.number.int({min: 6, max: 16});
-  const to = Math.max(faker.number.int({min: 9, max: 19}), from + 3); 
+  const from = faker.number.int({ min: 6, max: 16 });
+  const to = Math.max(faker.number.int({ min: 9, max: 19 }), from + 3);
 
   let hours: Pick<OpeningHoursException, "from" | "to"> = {
     from: null,
-    to: null
+    to: null,
   };
 
-  if (faker.number.int({max: 3})) {
+  if (faker.number.int({ max: 3 })) {
     hours = {
       from: new Date(date),
-      to: new Date(date)
-    }
+      to: new Date(date),
+    };
 
     if (hours.from && hours.to) {
       hours.from.setHours(from);
@@ -163,7 +146,7 @@ export const generateOpeningHoursExceptionsData = (doctorId: number): Omit<Openi
     date,
     ...hours,
     doctorId,
-  }
+  };
 };
 
 const roundToNearest10Minutes = (date: Date): Date => {
@@ -196,11 +179,11 @@ const adjustEndTime = (startTime: Date, duration: number): Date => {
 export const generateAppointmentsData = (
   numberOfAppointments: number,
   doctor: DoctorWithInfo,
-  patientId: number
+  patientId: number,
 ): AppointmentCreate[] => {
   let appointments: AppointmentCreate[] = [];
   if (doctor.service.length === 0 || doctor.openingHours.length === 0) {
-    return []
+    return [];
   }
 
   for (let i = 0; i < numberOfAppointments; i += 1) {
@@ -210,8 +193,8 @@ export const generateAppointmentsData = (
     const duration = service.duration;
     const endTime = adjustEndTime(startTime, duration);
 
-    const isPast = faker.number.int({max: 2}) === 0;
-    const startDate = isPast ? faker.date.past() : faker.date.future(); 
+    const isPast = faker.number.int({ max: 2 }) === 0;
+    const startDate = isPast ? faker.date.past() : faker.date.future();
 
     startTime.setDate(startDate.getDate());
 
@@ -224,7 +207,7 @@ export const generateAppointmentsData = (
         doctorId: doctor.id,
         patientId,
         serviceId: service.id,
-      })
+      });
     }
   }
 
@@ -242,6 +225,6 @@ export const generateLoginData = async (userId: number): Promise<Omit<Login, "id
     username: password,
     salt,
     password: hashedPassword,
-    userId
-  }
+    userId,
+  };
 };
