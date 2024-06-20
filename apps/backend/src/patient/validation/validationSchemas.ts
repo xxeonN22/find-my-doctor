@@ -56,17 +56,15 @@ export const IdRequestSchema = z.object({
   }),
 });
 
-export const createAppointmentsRequestSchema = z.object({
-  body: z.array(
-    z.object({
-      doctorId: z.coerce.number().positive(),
-      serviceId: z.coerce.number().positive(),
-      startTime: z.coerce.date(),
-      endTime: z.coerce.date(),
-      met: z.coerce.boolean().optional(),
-      notes: z.string().min(3).max(255).optional(),
-    }),
-  ),
+export const createAppointmentRequestSchema = z.object({
+  body: z.object({
+    doctorId: z.coerce.number().positive(),
+    serviceId: z.coerce.number().positive(),
+    startTime: z.coerce.date(),
+    endTime: z.coerce.date(),
+    met: z.coerce.boolean().optional(),
+    notes: z.string().min(3).max(255).optional(),
+  }),
 });
 
 export const readRatingsRequestSchema = z.object({

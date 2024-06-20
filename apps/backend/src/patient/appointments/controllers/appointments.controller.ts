@@ -16,15 +16,15 @@ import { patientAppointmentsRepository } from "../repositories";
 import {
   deleteRequestSchema,
   readAppointmentsRequestSchema,
-  createAppointmentsRequestSchema,
+  createAppointmentRequestSchema,
 } from "@/patient/validation/validationSchemas";
 import { AppointmentCreate, AppointmentFilter } from "../repositories/types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 import { AppointmentManyResponse, AppointmentResponse } from "./types/data";
 import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
-const createAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(createAppointmentsRequestSchema, req, res);
+const createAppointment = async (req: Request, res: Response) => {
+  const request = await parseRequest(createAppointmentRequestSchema, req, res);
   if (request === null) {
     return;
   }
@@ -41,20 +41,20 @@ const createAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const data: AppointmentCreate = request.body.map((body) => ({
-    ...body,
-    met: body.met ?? false,
-  }));
+  const data: AppointmentCreate = {
+    ...request.body,
+    met: request.body.met ?? false,
+  };
 
-  const appointments = await patientAppointmentsRepository.createMany(data, patient.value.id);
+  const appointments = await patientAppointmentsRepository.create(data, patient.value.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;
   }
 
-  const appointmentsResponse: AppointmentManyResponse = appointments.value;
+  const appointmentResponse: AppointmentResponse = appointments.value;
 
-  res.status(200).send(appointmentsResponse);
+  res.status(200).send(appointmentResponse);
 };
 
 const readAppointments = async (req: Request, res: Response) => {
@@ -133,7 +133,7 @@ const readAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await patientAppointmentsRepository.read(patient.value.id);
+  const appointments = await patientAppointmentsRepository.read(request.params.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;
@@ -187,7 +187,7 @@ const deleteAppointment = async (req: Request, res: Response) => {
 };
 
 export const patientAppointmentsController = {
-  createAppointments,
+  createAppointment,
   readAppointments,
   readAppointment,
   deleteAppointments,

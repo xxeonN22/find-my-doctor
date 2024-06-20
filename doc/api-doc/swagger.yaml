@@ -34,6 +34,12 @@ paths:
   /patient/ratings/{id}:
     $ref: 'patient.yaml#/paths/ratings_id'
 
+  ##### GUEST
+  /guest/appointments:
+    $ref: 'patient.yaml#/paths/guest~1appointments'
+  /guest/appointments/{id}:
+    $ref: 'patient.yaml#/paths/guest~1appointments_id'
+
   ##### DOCTOR PERSONAL PAGE
   /doctor/register:
     $ref: 'doctor.yaml#/paths/register'

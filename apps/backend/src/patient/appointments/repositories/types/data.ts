@@ -10,7 +10,7 @@ export type AppointmentCreate = {
   endTime: Date;
   met: boolean;
   notes?: string;
-}[];
+};
 
 export type AppointmentService = {
   service: {

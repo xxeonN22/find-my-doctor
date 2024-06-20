@@ -46,6 +46,30 @@ components:
           required:
           - startTime
           - endTime
+    
+    AppointmentCreateAsGuest:
+      allOf:
+        - type: object
+          properties:
+            doctorId:
+              type: number
+            serviceId:
+              type: number
+            contacts:
+              type: array
+              items:
+                $ref: 'general.yaml#/components/schemas/ContactRequired'
+            patient:
+              $ref: 'general.yaml#/components/schemas/FullNameRequired'
+          required:
+          - doctorId
+          - serviceId
+          - contacts
+        - $ref: 'general.yaml#/components/schemas/Appointment'
+        - type: object
+          required:
+          - startTime
+          - endTime
 
     AppointmentResponse:
       allOf:
@@ -57,6 +81,26 @@ components:
               $ref: 'doctor.yaml#/components/schemas/DoctorServiceResponse'
           required:
           - service
+        - $ref: 'general.yaml#/components/schemas/DoctorName'
+
+    AppointmentResponseAsGuest:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/AppointmentResponse'
+        - type: object
+          properties:
+            service:
+              $ref: 'doctor.yaml#/components/schemas/DoctorServiceResponse'
+            patient:
+              type: object
+              properties:
+                user:
+                  $ref: 'general.yaml#/components/schemas/FullNameRequired'
+              required:
+              - user
+          required:
+          - service
+          - patient
         - $ref: 'general.yaml#/components/schemas/DoctorName'
 
 
@@ -76,6 +120,7 @@ components:
         - $ref: 'general.yaml#/components/schemas/Rating'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
         - $ref: 'general.yaml#/components/schemas/DoctorName'
+
 
 paths:
   register:
@@ -205,18 +250,14 @@ paths:
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/AppointmentCreate'
+              $ref: '#/components/schemas/AppointmentCreate'
       responses:
         "201":
           description: Appointment successfuly created
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AppointmentResponse'
+                $ref: '#/components/schemas/AppointmentResponse'
         "400":
           description: Bad request
         "401":
@@ -503,3 +544,41 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Doctors with some Ids not found, the rest were deleted
+  guest/appointments:
+    post:
+      summary: Creates appointment with doctor as a guest
+      tags:
+        - patient
+        - appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreateAsGuest'
+      responses:
+        "201":
+          description: Appointment successfuly created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentResponseAsGuest'
+        "400":
+          description: Bad request
+  guest/appointments_id:
+    get:
+      summary: Fetches appointment by id
+      tags:
+        - patient
+        - appointment
+      responses:
+        "200":
+          description: Returns appointment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentResponseAsGuest'
+        "400":
+          description: Bad request
+        "404":
+          description: Appointment with this Id not found

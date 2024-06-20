@@ -12,7 +12,7 @@ patientRouter.delete("/", patientAuthController.deletePatient);
 patientRouter.post("/register", patientAuthController.registerPatient);
 
 patientRouter.get("/appointments", patientAppointmentsController.readAppointments);
-patientRouter.post("/appointments", patientAppointmentsController.createAppointments);
+patientRouter.post("/appointments", patientAppointmentsController.createAppointment);
 patientRouter.delete("/appointments", patientAppointmentsController.deleteAppointments);
 
 patientRouter.get("appointments/:id", patientAppointmentsController.readAppointment);
