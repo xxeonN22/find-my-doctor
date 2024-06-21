@@ -1,8 +1,7 @@
 import type { Request, Response } from "express";
-import { handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import { deleteProps, handleRepositoryErrors, keepProps, parseRequest } from "@/utils/utils";
 import { IdRequestSchema, createAppointmentRequestSchema } from "@/guest/validation/validationSchemas";
 import { AppointmentCreate } from "../repositories/types/data";
-import { AppointmentResponse } from "./types/data";
 import { guestAppointmentsRepository } from "../repositories";
 
 const createAppointment = async (req: Request, res: Response) => {
@@ -29,9 +28,12 @@ const createAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointmentResponse: AppointmentResponse = appointment.value;
+  deleteProps(appointment.value.service, ["doctorId"]);
+  keepProps(appointment.value.patient.user, ["name", "surname"]);
+  deleteProps(appointment.value.doctor, ["userId"]);
+  keepProps(appointment.value.doctor.user, ["name", "surname"]);
 
-  res.status(201).send(appointmentResponse);
+  res.status(201).send(appointment.value);
 };
 
 const readAppointment = async (req: Request, res: Response) => {
@@ -48,9 +50,12 @@ const readAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointmentResponse: AppointmentResponse = appointment.value;
+  deleteProps(appointment.value.service, ["doctorId"]);
+  keepProps(appointment.value.patient.user, ["name", "surname"]);
+  deleteProps(appointment.value.doctor, ["userId"]);
+  keepProps(appointment.value.doctor.user, ["name", "surname"]);
 
-  res.status(200).send(appointmentResponse);
+  res.status(200).send(appointment.value);
 };
 
 export const guestAppointmentsController = {

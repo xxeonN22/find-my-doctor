@@ -6,7 +6,9 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
+  keepProps,
   parseRequest,
 } from "@/utils/utils";
 import { patientRatingsRepository } from "../repositories";
@@ -18,7 +20,6 @@ import {
   IdRequestSchema,
 } from "@/patient/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
-import { RatingsResponse } from "./types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 
 const createRating = async (req: Request, res: Response) => {
@@ -44,14 +45,11 @@ const createRating = async (req: Request, res: Response) => {
     return;
   }
 
-  const ratingResult = await patientRatingsRepository.read(rating.value.id);
-  if (ratingResult.isErr) {
-    handleRepositoryErrors(ratingResult.error, res);
-    return;
-  }
+  deleteProps(rating.value, ["doctorId", "patientId"]);
+  deleteProps(rating.value.doctor, ["userId"]);
+  keepProps(rating.value.doctor.user, ["name", "surname"]);
 
-  const ratingsResponse: RatingsResponse = ratingResult.value;
-  res.status(201).send(ratingsResponse);
+  res.status(201).send(rating.value);
 };
 
 const readRatings = async (req: Request, res: Response) => {
@@ -101,9 +99,14 @@ const readRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const ratingsResponse: RatingsResponse[] = ratings.value;
+  ratings.value.forEach((rating) => {
+    deleteProps(rating, ["doctorId", "patientId"]);
+    deleteProps(rating.doctor, ["userId"]);
+    keepProps(rating.doctor.user, ["name", "surname"]);
+  });
+
   res.status(200).send({
-    ratings: ratingsResponse,
+    ratings: ratings.value,
     pagination: resultPagination,
   });
 };
@@ -126,8 +129,11 @@ const readRating = async (req: Request, res: Response) => {
     return;
   }
 
-  const ratingResponse: RatingsResponse = rating.value;
-  res.status(200).send(ratingResponse);
+  deleteProps(rating.value, ["doctorId", "patientId"]);
+  deleteProps(rating.value.doctor, ["userId"]);
+  keepProps(rating.value.doctor.user, ["name", "surname"]);
+
+  res.status(200).send(rating.value);
 };
 
 const updateRating = async (req: Request, res: Response) => {
@@ -148,6 +154,10 @@ const updateRating = async (req: Request, res: Response) => {
     handleRepositoryErrors(rating.error, res);
     return;
   }
+
+  deleteProps(rating.value, ["doctorId", "patientId"]);
+  deleteProps(rating.value.doctor, ["userId"]);
+  keepProps(rating.value.doctor.user, ["name", "surname"]);
 
   res.status(200).send(rating.value);
 };

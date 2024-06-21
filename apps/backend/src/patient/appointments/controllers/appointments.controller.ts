@@ -11,6 +11,8 @@ import {
   handleRepositoryErrors,
   parseRequest,
   buildTimeFilter,
+  deleteProps,
+  keepProps,
 } from "@/utils/utils";
 import { patientAppointmentsRepository } from "../repositories";
 import {
@@ -20,7 +22,6 @@ import {
 } from "@/patient/validation/validationSchemas";
 import { AppointmentCreate, AppointmentFilter } from "../repositories/types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
-import { AppointmentManyResponse, AppointmentResponse } from "./types/data";
 import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
 const createAppointment = async (req: Request, res: Response) => {
@@ -46,15 +47,18 @@ const createAppointment = async (req: Request, res: Response) => {
     met: request.body.met ?? false,
   };
 
-  const appointments = await patientAppointmentsRepository.create(data, patient.value.id);
-  if (appointments.isErr) {
-    handleRepositoryErrors(appointments.error, res);
+  const appointment = await patientAppointmentsRepository.create(data, patient.value.id);
+  if (appointment.isErr) {
+    handleRepositoryErrors(appointment.error, res);
     return;
   }
 
-  const appointmentResponse: AppointmentResponse = appointments.value;
+  deleteProps(appointment.value, ["doctorId", "patientId", "serviceId"]);
+  deleteProps(appointment.value.service, ["doctorId"]);
+  deleteProps(appointment.value.doctor, ["userId"]);
+  keepProps(appointment.value.doctor.user, ["name", "surname"]);
 
-  res.status(201).send(appointmentResponse);
+  res.status(201).send(appointment.value);
 };
 
 const readAppointments = async (req: Request, res: Response) => {
@@ -107,10 +111,15 @@ const readAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointmentsResponse: AppointmentManyResponse = appointments.value;
+  appointments.value.forEach((appointment) => {
+    deleteProps(appointment, ["doctorId", "patientId", "serviceId"]);
+    deleteProps(appointment.service, ["doctorId"]);
+    deleteProps(appointment.doctor, ["userId"]);
+    keepProps(appointment.doctor.user, ["name", "surname"]);
+  });
 
   res.status(200).send({
-    appointments: appointmentsResponse,
+    appointments: appointments.value,
     pagination: resultPagination,
   });
 };
@@ -133,15 +142,18 @@ const readAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await patientAppointmentsRepository.read(request.params.id);
-  if (appointments.isErr) {
-    handleRepositoryErrors(appointments.error, res);
+  const appointment = await patientAppointmentsRepository.read(request.params.id);
+  if (appointment.isErr) {
+    handleRepositoryErrors(appointment.error, res);
     return;
   }
 
-  const appointmentsResponse: AppointmentResponse = appointments.value;
+  deleteProps(appointment.value, ["doctorId", "patientId", "serviceId"]);
+  deleteProps(appointment.value.service, ["doctorId"]);
+  deleteProps(appointment.value.doctor, ["userId"]);
+  keepProps(appointment.value.doctor.user, ["name", "surname"]);
 
-  res.status(200).send(appointmentsResponse);
+  res.status(200).send(appointment.value);
 };
 
 const deleteAppointments = async (req: Request, res: Response) => {

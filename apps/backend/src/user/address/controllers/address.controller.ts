@@ -6,6 +6,7 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
@@ -17,7 +18,6 @@ import {
   updateAddressRequestSchema,
 } from "@/user/validation/validationSchemas";
 import { SortOrder } from "@/types/enum";
-import { AddressResponse } from "./types/data";
 
 const createAddresses = async (req: Request, res: Response) => {
   const request = await parseRequest(createAddressRequestSchema, req, res);
@@ -42,6 +42,10 @@ const createAddresses = async (req: Request, res: Response) => {
     handleRepositoryErrors(addresses.error, res);
     return;
   }
+
+  addresses.value.forEach((address) => {
+    deleteProps(address, ["userId"]);
+  });
 
   res.status(201).send(addresses.value);
 };
@@ -85,9 +89,12 @@ const readAddresses = async (req: Request, res: Response) => {
     return;
   }
 
-  const addressesResponse: AddressResponse = addresses.value;
+  addresses.value.forEach((address) => {
+    deleteProps(address, ["userId"]);
+  });
+
   res.status(200).send({
-    addresses: addressesResponse,
+    addresses: addresses.value,
     pagination: resultPagination,
   });
 };
@@ -128,6 +135,10 @@ const updateAddresses = async (req: Request, res: Response) => {
     handleRepositoryErrors(addresses.error, res);
     return;
   }
+
+  addresses.value.forEach((address) => {
+    deleteProps(address, ["userId"]);
+  });
 
   res.status(200).send(addresses.value);
 };

@@ -6,6 +6,7 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
@@ -17,7 +18,6 @@ import {
 } from "@/user/validation/validationSchemas";
 import { ContactCreate } from "../repositories/types/data";
 import { SortOrder } from "@/types/enum";
-import { ContactResponse } from "./types/data";
 
 const createContacts = async (req: Request, res: Response) => {
   const request = await parseRequest(createContactRequestSchema, req, res);
@@ -42,6 +42,10 @@ const createContacts = async (req: Request, res: Response) => {
     handleRepositoryErrors(contacts.error, res);
     return;
   }
+
+  contacts.value.forEach((contact) => {
+    deleteProps(contact, ["userId"]);
+  });
 
   res.status(201).send(contacts.value);
 };
@@ -83,9 +87,12 @@ const readContacts = async (req: Request, res: Response) => {
     return;
   }
 
-  const contactResponse: ContactResponse = contacts.value;
+  contacts.value.forEach((contact) => {
+    deleteProps(contact, ["userId"]);
+  });
+
   res.status(200).send({
-    addresses: contactResponse,
+    addresses: contacts.value,
     pagination: resultPagination,
   });
 };
@@ -126,6 +133,10 @@ const updateContacts = async (req: Request, res: Response) => {
     handleRepositoryErrors(contacts.error, res);
     return;
   }
+
+  contacts.value.forEach((contact) => {
+    deleteProps(contact, ["userId"]);
+  });
 
   res.status(200).send(contacts.value);
 };

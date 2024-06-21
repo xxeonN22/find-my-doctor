@@ -1,9 +1,9 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { RatingCreate, RatingResult } from "./types/data";
+import { RatingCreate, RatingReadResult } from "./types/data";
 import { recalculateRating } from "@/doctor/stats/repositories/utils";
 
-export const create = async (data: RatingCreate, patientId: number): RatingResult => {
+export const create = async (data: RatingCreate, patientId: number): RatingReadResult => {
   try {
     return Result.ok(
       await prisma.$transaction(async (tx) => {
@@ -11,6 +11,13 @@ export const create = async (data: RatingCreate, patientId: number): RatingResul
           data: {
             patientId,
             ...data,
+          },
+          include: {
+            doctor: {
+              include: {
+                user: true,
+              },
+            },
           },
         });
 

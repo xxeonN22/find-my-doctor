@@ -1,7 +1,14 @@
 import { Request, Response } from "express";
 import { UserType } from "@prisma/client";
 import { patientAuthRepository } from "../repositories";
-import { CredentialsError, authenticateUser, handleRepositoryErrors, hashPassword, parseRequest } from "@/utils/utils";
+import {
+  CredentialsError,
+  authenticateUser,
+  handleRepositoryErrors,
+  hashPassword,
+  keepProps,
+  parseRequest,
+} from "@/utils/utils";
 import { PatientCreate, PatientUpdate } from "../repositories/types/data";
 import {
   deletePatientRequestSchema,
@@ -84,6 +91,8 @@ const updatePatient = async (req: Request, res: Response) => {
     handleRepositoryErrors(patient.error, res);
     return;
   }
+
+  keepProps(patient.value, ["name", "surname"]);
 
   res.status(200).send(patient.value);
 };
