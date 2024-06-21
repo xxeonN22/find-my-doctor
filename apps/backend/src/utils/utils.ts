@@ -140,9 +140,9 @@ export const checkPagination = async <T>(
   }
 
   const total = Math.ceil(count.value / limit);
-  let page = pagination.page ?? 0;
-  if (page < 0 || page > total) {
-    page = 0;
+  let page = pagination.page ?? 1;
+  if (page < 1 || page > total) {
+    page = 1;
   }
 
   return {
@@ -275,4 +275,22 @@ export const buildSortByAppointment = (data: SortByAppointmentParams, userType: 
   return {
     [data.sort]: order,
   };
+};
+
+export const deleteProps = <T extends Object>(data: T, propsToDelete: string[]) => {
+  Object.keys(data).forEach((prop) => {
+    if (propsToDelete.includes(prop)) {
+      // eslint-disable-next-line no-param-reassign
+      delete (data as { [key: string]: any })[prop];
+    }
+  });
+};
+
+export const keepProps = <T extends Object>(data: T, propsToKeep: string[]) => {
+  Object.keys(data).forEach((prop) => {
+    if (propsToKeep.includes(prop) === false) {
+      // eslint-disable-next-line no-param-reassign
+      delete (data as { [key: string]: any })[prop];
+    }
+  });
 };
