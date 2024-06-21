@@ -1,6 +1,13 @@
 import { Request, Response } from "express";
 import { doctorHoursRepository } from "../repositories";
-import { CredentialsError, NotFoundError, authenticateUser, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import {
+  CredentialsError,
+  NotFoundError,
+  authenticateUser,
+  deleteProps,
+  handleRepositoryErrors,
+  parseRequest,
+} from "@/utils/utils";
 import {
   createOpeningHoursRequestSchema,
   deleteRequestSchema,
@@ -22,26 +29,34 @@ const readHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const hours = await doctorHoursRepository.readMany(userDoctor.value.doctor.id);
+  const hours = await doctorHoursRepository.readMany({ doctorId: userDoctor.value.doctor.id });
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
   }
 
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId"]);
+  });
+
   res.status(200).send(hours.value);
 };
 
-const readhoursByDoctorId = async (req: Request, res: Response) => {
+const readHoursByDoctorId = async (req: Request, res: Response) => {
   const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const hours = await doctorHoursRepository.readMany(request.params.id);
+  const hours = await doctorHoursRepository.readMany({ doctorId: request.params.id });
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
   }
+
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["id", "doctorId"]);
+  });
 
   res.status(200).send(hours.value);
 };
@@ -70,6 +85,10 @@ const createHours = async (req: Request, res: Response) => {
     return;
   }
 
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId"]);
+  });
+
   res.status(201).send(hours.value);
 };
 
@@ -91,11 +110,26 @@ const updateHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const hours = await doctorHoursRepository.updateMany(request.body);
+  const result = await doctorHoursRepository.updateMany(request.body);
+  if (result.isErr) {
+    handleRepositoryErrors(result.error, res);
+    return;
+  }
+
+  const filter = {
+    id: {
+      in: request.body.map((body) => body.id),
+    },
+  };
+  const hours = await doctorHoursRepository.readMany(filter);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
   }
+
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId"]);
+  });
 
   res.status(200).send(hours.value);
 };
@@ -129,7 +163,7 @@ const deleteHours = async (req: Request, res: Response) => {
 
 export const doctorHoursController = {
   readHours,
-  readhoursByDoctorId,
+  readHoursByDoctorId,
   createHours,
   updateHours,
   deleteHours,

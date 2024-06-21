@@ -8,7 +8,9 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
+  keepProps,
   parseRequest,
 } from "@/utils/utils";
 import { SearchFilter } from "../repositories/types/data";
@@ -66,18 +68,23 @@ const searchDoctors = async (req: Request, res: Response) => {
     return;
   }
 
-  const doctorsResponse: SearchResponse = doctors.value.map((doctor) => ({
-    ...doctor,
-    user: {
-      ...doctor.user,
-      address: {
-        ...doctor.user.address[0],
+  const doctorsResponse: SearchResponse = doctors.value.map((doctor) => {
+    const doc = structuredClone(doctor);
+    deleteProps(doc, ["userId", "user"]);
+    const user = structuredClone(doctor.user);
+    keepProps(user, ["name", "surname"]);
+
+    return {
+      ...doc,
+      user: {
+        ...user,
+        address: doctor.user.address.length > 0 ? doctor.user.address[0] : undefined,
       },
-    },
-  }));
+    };
+  });
 
   res.status(200).send({
-    appointments: doctorsResponse,
+    doctors: doctorsResponse,
     pagination: resultPagination,
   });
 };
@@ -121,6 +128,10 @@ const readAddresses = async (req: Request, res: Response) => {
     handleRepositoryErrors(addresses.error, res);
     return;
   }
+
+  addresses.value.forEach((address) => {
+    deleteProps(address, ["id", "userId"]);
+  });
 
   const addressesResponse: AddressResponse = addresses.value;
   res.status(200).send({
@@ -166,6 +177,10 @@ const readContacts = async (req: Request, res: Response) => {
     handleRepositoryErrors(contacts.error, res);
     return;
   }
+
+  contacts.value.forEach((contact) => {
+    deleteProps(contact, ["id", "userId"]);
+  });
 
   const contactResponse: ContactResponse = contacts.value;
   res.status(200).send({

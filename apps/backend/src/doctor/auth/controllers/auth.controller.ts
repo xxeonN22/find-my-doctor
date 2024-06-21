@@ -1,7 +1,15 @@
 import { Request, Response } from "express";
 import { UserType } from "@prisma/client";
 import { doctorAuthRepository } from "../repositories";
-import { CredentialsError, authenticateUser, handleRepositoryErrors, hashPassword, parseRequest } from "@/utils/utils";
+import {
+  CredentialsError,
+  authenticateUser,
+  deleteProps,
+  handleRepositoryErrors,
+  hashPassword,
+  keepProps,
+  parseRequest,
+} from "@/utils/utils";
 import {
   deleteDoctorRequestSchema,
   paramIdRequestSchema,
@@ -9,7 +17,6 @@ import {
   updateDoctorRequestSchema,
 } from "@/doctor/validation/validationSchemas";
 import { DoctorCreate, DoctorUpdate } from "../repositories/types/data";
-import { DoctorResult } from "./types/data";
 
 const registerDoctor = async (req: Request, res: Response) => {
   const request = await parseRequest(registerDoctorRequestSchema, req, res);
@@ -47,6 +54,25 @@ const registerDoctor = async (req: Request, res: Response) => {
   res.status(201).send();
 };
 
+const readDoctorById = async (req: Request, res: Response) => {
+  const request = await parseRequest(paramIdRequestSchema, req, res);
+  if (request === null) {
+    return;
+  }
+
+  const doctor = await doctorAuthRepository.read(request.params.id);
+  if (doctor.isErr) {
+    handleRepositoryErrors(doctor.error, res);
+    return;
+  }
+
+  deleteProps(doctor.value, ["userId"]);
+  keepProps(doctor.value.user, ["name", "surname"]);
+  keepProps(doctor.value.stats, ["rating"]);
+
+  res.status(200).send(doctor.value);
+};
+
 const readDoctor = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
   if (!user) {
@@ -54,11 +80,15 @@ const readDoctor = async (req: Request, res: Response) => {
     return;
   }
 
-  const doctor = await doctorAuthRepository.readDoctor(user.id);
+  const doctor = await doctorAuthRepository.readDoctorByUserId(user.id);
   if (doctor.isErr) {
     handleRepositoryErrors(doctor.error, res);
     return;
   }
+
+  deleteProps(doctor.value, ["userId"]);
+  keepProps(doctor.value.user, ["name", "surname"]);
+  keepProps(doctor.value.stats, ["rating"]);
 
   res.status(200).send(doctor.value);
 };
@@ -85,6 +115,9 @@ const updateDoctor = async (req: Request, res: Response) => {
     handleRepositoryErrors(doctor.error, res);
     return;
   }
+
+  deleteProps(doctor.value, ["userId"]);
+  keepProps(doctor.value.user, ["name", "surname"]);
 
   res.status(200).send(doctor.value);
 };
@@ -116,23 +149,6 @@ const deleteDoctor = async (req: Request, res: Response) => {
   req.session.userId = undefined;
 
   res.status(200).send(doctor.value);
-};
-
-const readDoctorById = async (req: Request, res: Response) => {
-  const request = await parseRequest(paramIdRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
-  const doctor = await doctorAuthRepository.read(request.params.id);
-  if (doctor.isErr) {
-    handleRepositoryErrors(doctor.error, res);
-    return;
-  }
-
-  const result: DoctorResult = doctor.value;
-
-  res.status(200).send(result);
 };
 
 export const doctorAuthController = {

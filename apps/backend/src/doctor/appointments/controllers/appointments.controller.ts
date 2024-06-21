@@ -12,6 +12,8 @@ import {
   parseRequest,
   buildTimeFilter,
   BadRequestError,
+  deleteProps,
+  keepProps,
 } from "@/utils/utils";
 import { doctorAppointmentsRepository } from "../repositories";
 import {
@@ -23,10 +25,9 @@ import {
 import { AppointmentFilter, TimeslotFilter } from "../repositories/types/data";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { SortOrder } from "@/types/enum";
-import { AppointmentManyResponse, TimeslotManyResponse } from "./types/data";
 import { buildAppointmentsDelete } from "@/doctor/utils/utils";
 
-const readAllAppointment = async (req: Request, res: Response) => {
+const readAppointments = async (req: Request, res: Response) => {
   const request = await parseRequest(readAppointmentsRequestSchema, req, res);
   if (request === null) {
     return;
@@ -71,10 +72,15 @@ const readAllAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointmentsResponse: AppointmentManyResponse = appointments.value;
+  appointments.value.forEach((appointment) => {
+    deleteProps(appointment, ["serviceId", "doctorId", "patientId"]);
+    deleteProps(appointment.service, ["doctorId"]);
+    keepProps(appointment.patient, ["user"]);
+    keepProps(appointment.patient.user, ["name", "surname"]);
+  });
 
   res.status(200).send({
-    appointments: appointmentsResponse,
+    appointments,
     pagination: resultPagination,
   });
 };
@@ -116,9 +122,11 @@ const readTimeslots = async (req: Request, res: Response) => {
     return;
   }
 
-  const timeslotsResponse: TimeslotManyResponse = timeslots.value;
+  timeslots.value.forEach((timeslot) => {
+    keepProps(timeslot, ["starTime", "endTime"]);
+  });
 
-  res.status(200).send(timeslotsResponse);
+  res.status(200).send(timeslots);
 };
 
 const updateAppointments = async (req: Request, res: Response) => {
@@ -160,6 +168,13 @@ const updateAppointments = async (req: Request, res: Response) => {
     return;
   }
 
+  appointments.value.forEach((appointment) => {
+    deleteProps(appointment, ["serviceId", "doctorId", "patientId"]);
+    deleteProps(appointment.service, ["doctorId"]);
+    keepProps(appointment.patient, ["user"]);
+    keepProps(appointment.patient.user, ["name", "surname"]);
+  });
+
   res.status(200).send(appointments.value);
 };
 
@@ -191,7 +206,7 @@ const deleteAppointments = async (req: Request, res: Response) => {
 };
 
 export const doctorAppointmentsController = {
-  readAllAppointment,
+  readAppointments,
   readTimeslots,
   updateAppointments,
   deleteAppointments,

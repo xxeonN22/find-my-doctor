@@ -1,58 +1,22 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { SearchResult, SearchFilter, SearchReadParams, Search } from "./types/data";
+import { SearchResult, SearchFilter, SearchReadParams } from "./types/data";
 import { CountResult } from "@/types/generic";
 
 export const readDoctors = async (filter: SearchFilter, params: SearchReadParams): SearchResult => {
   try {
     return Result.ok(
-      await prisma.$transaction(async (tx) => {
-        const doctors = await tx.doctor.findMany({
-          where: filter,
-          include: {
-            user: true,
+      await prisma.doctor.findMany({
+        where: filter,
+        include: {
+          user: {
+            include: {
+              address: true,
+            },
           },
-          ...params.sort,
-          ...params.pagination,
-        });
-
-        const result: Search[] = [];
-        await doctors.forEach(async (doctor) => {
-          let address = await tx.address.findFirst({
-            where: {
-              userId: doctor.userId,
-              isMain: true,
-            },
-          });
-
-          if (address) {
-            result.push({
-              ...doctor,
-              user: {
-                ...doctor.user,
-                address: Array.of(address),
-              },
-            });
-
-            return;
-          }
-
-          address = await tx.address.findFirst({
-            where: {
-              userId: doctor.userId,
-            },
-          });
-
-          result.push({
-            ...doctor,
-            user: {
-              ...doctor.user,
-              address: address ? Array.of(address) : [],
-            },
-          });
-        });
-
-        return result;
+        },
+        ...params.sort,
+        ...params.pagination,
       }),
     );
   } catch (err) {

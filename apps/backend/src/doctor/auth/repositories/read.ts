@@ -14,11 +14,8 @@ export const read = async (doctorId: number): DoctorResult => {
           id: doctorId,
         },
         include: {
-          user: {
-            include: {
-              login: true,
-            },
-          },
+          user: true,
+          stats: true,
         },
       }),
     );
@@ -38,7 +35,29 @@ export const readDoctor = async (userId: number): ReadDoctorResult => {
           id: userId,
         },
         include: {
-          doctor: true,
+          doctor: {
+            include: {
+              stats: true,
+            },
+          },
+        },
+      }),
+    );
+  } catch (err) {
+    return Result.err(err as Error);
+  }
+};
+
+export const readDoctorByUserId = async (userId: number): DoctorResult => {
+  try {
+    return Result.ok(
+      await prisma.doctor.findFirstOrThrow({
+        where: {
+          userId,
+        },
+        include: {
+          user: true,
+          stats: true,
         },
       }),
     );

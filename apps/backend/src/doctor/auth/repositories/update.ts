@@ -1,7 +1,6 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { DoctorUpdate } from "./types/data";
-import { GenericResult } from "@/types/generic";
+import { DoctorUpdate, DoctorUpdateResult } from "./types/data";
 
 /**
  * In single operation updates Doctor and User
@@ -10,23 +9,26 @@ import { GenericResult } from "@/types/generic";
  * @param userId User id
  * @returns Result.ok if succeeded, Result.err
  */
-export const update = async (data: DoctorUpdate, userId: number): GenericResult => {
+export const update = async (data: DoctorUpdate, userId: number): DoctorUpdateResult => {
   try {
-    await prisma.doctor.update({
-      where: {
-        userId,
-      },
-      data: {
-        ...data.doctor,
-        user: {
-          update: {
-            data: data.user,
+    return Result.ok(
+      await prisma.doctor.update({
+        where: {
+          userId,
+        },
+        data: {
+          ...data.doctor,
+          user: {
+            update: {
+              data: data.user,
+            },
           },
         },
-      },
-    });
-
-    return Result.ok(true);
+        include: {
+          user: true,
+        },
+      }),
+    );
   } catch (err) {
     return Result.err(err as Error);
   }

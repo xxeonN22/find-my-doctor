@@ -1,6 +1,12 @@
 import { OpeningHours } from "@prisma/client";
 import { DbResult } from "@/types/generic";
-import { Id } from "@/types/data";
+import { FilterByIds, Id } from "@/types/data";
+
+export type ReadFilter =
+  | {
+      doctorId: number;
+    }
+  | FilterByIds;
 
 export type HoursCreate = Omit<OpeningHours, "doctorId" | "id">;
 

@@ -6,6 +6,7 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
@@ -19,7 +20,6 @@ import {
 } from "@/doctor/validation/validationSchemas";
 import { buildSortByServices } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
-import { ServiceResponse } from "./types/data";
 
 const createServices = async (req: Request, res: Response) => {
   const request = await parseRequest(createServicesRequestSchema, req, res);
@@ -49,6 +49,10 @@ const createServices = async (req: Request, res: Response) => {
     handleRepositoryErrors(services.error, res);
     return;
   }
+
+  services.value.forEach((service) => {
+    deleteProps(service, ["doctorId"]);
+  });
 
   res.status(201).send(services.value);
 };
@@ -92,10 +96,12 @@ const readServices = async (req: Request, res: Response) => {
     return;
   }
 
-  const servicesResponse: ServiceResponse = services.value;
+  services.value.forEach((service) => {
+    deleteProps(service, ["doctorId"]);
+  });
 
   res.status(200).send({
-    appointments: servicesResponse,
+    appointments: services.value,
     pagination: resultPagination,
   });
 };
@@ -127,10 +133,12 @@ const readServicesPublic = async (req: Request, res: Response) => {
     return;
   }
 
-  const servicesResponse: ServiceResponse = services.value;
+  services.value.forEach((service) => {
+    deleteProps(service, ["doctorId"]);
+  });
 
   res.status(200).send({
-    appointments: servicesResponse,
+    appointments: services.value,
     pagination: resultPagination,
   });
 };
@@ -172,6 +180,10 @@ const updateServices = async (req: Request, res: Response) => {
     handleRepositoryErrors(services.error, res);
     return;
   }
+
+  services.value.forEach((service) => {
+    deleteProps(service, ["doctorId"]);
+  });
 
   res.status(200).send(services.value);
 };

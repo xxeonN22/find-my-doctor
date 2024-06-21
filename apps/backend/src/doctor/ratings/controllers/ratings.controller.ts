@@ -6,6 +6,7 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
@@ -17,7 +18,6 @@ import {
 } from "@/doctor/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
-import { RatingsResponse } from "./types/data";
 
 const readRatings = async (req: Request, res: Response) => {
   const request = await parseRequest(readRatingsRequestSchema, req, res);
@@ -57,9 +57,12 @@ const readRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const ratingsResponse: RatingsResponse = ratings.value;
+  ratings.value.forEach((rating) => {
+    deleteProps(rating, ["doctorId", "patientId"]);
+  });
+
   res.status(200).send({
-    ratings: ratingsResponse,
+    ratings: ratings.value,
     pagination: resultPagination,
   });
 };
@@ -91,9 +94,12 @@ const readRatingsByDoctorId = async (req: Request, res: Response) => {
     return;
   }
 
-  const ratingsResponse: RatingsResponse = ratings.value;
+  ratings.value.forEach((rating) => {
+    deleteProps(rating, ["doctorId", "patientId"]);
+  });
+
   res.status(200).send({
-    ratings: ratingsResponse,
+    ratings: ratings.value,
     pagination: resultPagination,
   });
 };

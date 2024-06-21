@@ -7,6 +7,7 @@ import {
   buildReadPagination,
   calculatePagination,
   checkPagination,
+  deleteProps,
   handleRepositoryErrors,
   parseRequest,
 } from "@/utils/utils";
@@ -19,7 +20,6 @@ import {
 } from "@/doctor/validation/validationSchemas";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { HoursExcFilter } from "../repositories/types/data";
-import { HoursExcResult } from "./types/data";
 
 const createHoursExceptions = async (req: Request, res: Response) => {
   const request = await parseRequest(createOpeningHoursExcRequestSchema, req, res);
@@ -50,6 +50,10 @@ const createHoursExceptions = async (req: Request, res: Response) => {
     handleRepositoryErrors(hours.error, res);
     return;
   }
+
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId"]);
+  });
 
   res.status(201).send(hours.value);
 };
@@ -101,9 +105,12 @@ const readHoursExceptions = async (req: Request, res: Response) => {
     return;
   }
 
-  const hoursResult: HoursExcResult = hours.value;
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId"]);
+  });
+
   res.status(200).send({
-    exceptions: hoursResult,
+    exceptions: hours.value,
     pagination: resultPagination,
   });
 };
@@ -115,8 +122,12 @@ const readHoursExcByDoctorId = async (req: Request, res: Response) => {
   }
 
   const doctorId = request.params.id;
+  const resultPagination = await checkPagination(doctorHoursExcRepository.count, { doctorId }, request.query, res);
+  if (resultPagination === undefined) {
+    return;
+  }
 
-  const pagination = buildReadPagination(request.query);
+  const readPagination = buildReadPagination(request.query);
 
   const params = {
     sort: {
@@ -124,7 +135,7 @@ const readHoursExcByDoctorId = async (req: Request, res: Response) => {
         date: request.query.order,
       },
     },
-    pagination: calculatePagination(pagination),
+    pagination: calculatePagination(readPagination),
   };
 
   const hours = await doctorHoursExcRepository.readMany({ doctorId }, params);
@@ -133,7 +144,14 @@ const readHoursExcByDoctorId = async (req: Request, res: Response) => {
     return;
   }
 
-  res.status(200).send(hours.value);
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId", "id"]);
+  });
+
+  res.status(200).send({
+    exceptions: hours.value,
+    pagination: resultPagination,
+  });
 };
 
 const updateHoursExceptions = async (req: Request, res: Response) => {
@@ -161,11 +179,26 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
     to: body.to ?? null,
   }));
 
-  const hours = await doctorHoursExcRepository.updateMany(data);
+  const result = await doctorHoursExcRepository.updateMany(data);
+  if (result.isErr) {
+    handleRepositoryErrors(result.error, res);
+    return;
+  }
+
+  const filter = {
+    id: {
+      in: request.body.map((body) => body.id),
+    },
+  };
+  const hours = await doctorHoursExcRepository.readMany(filter, {});
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
   }
+
+  hours.value.forEach((hour) => {
+    deleteProps(hour, ["doctorId", "id"]);
+  });
 
   res.status(200).send(hours.value);
 };

@@ -102,12 +102,10 @@ components:
       properties:
         from:
           type: string
-          format: '^\d{2}:\d{2}$'
-          example: '06:00'
+          format: date-time
         to:
           type: string
-          format: '^\d{2}:\d{2}$'
-          example: '13:00'
+          format: date-time
     
     HoursRequired:
       allOf:
@@ -120,16 +118,17 @@ components:
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/TimeSlot'
+        - $ref: '#/components/schemas/Hours'
 
     OpeningHoursPriv:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/DayRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursException:
       allOf:
-        - $ref: '#/components/schemas/TimeSlot'
+        - $ref: '#/components/schemas/Hours'
         - type: object
           properties:
             date:
@@ -141,7 +140,7 @@ components:
     OpeningHoursExceptionRequired:
       allOf:
         - $ref: '#/components/schemas/OpeningHoursException'
-        - $ref: '#/components/schemas/TimeSlotRequired'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursExceptionPriv:
       allOf:
@@ -174,6 +173,13 @@ components:
               type: string
             user:
               $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+            stats:
+              type: object
+              properties:
+                rating:
+                  type: number
+              required:
+              - rating
           required:
           - focus
           - user
@@ -219,13 +225,32 @@ components:
             user:
               allOf:
               - $ref: 'general.yaml#/components/schemas/FullNameRequired'
-              - type: object
-                properties:
-                  address:
-                    $ref: 'general.yaml#/components/schemas/AddressRequired'
           required:
           - user
           - focus
+    
+
+    DoctorSearchResponse:
+      allOf:
+      - $ref: 'general.yaml#/components/schemas/Id'
+      - $ref: '#/components/schemas/DegreesRequired'
+      - type: object
+        properties:
+          focus:
+            type: string
+          user:
+            allOf:
+            - $ref: 'general.yaml#/components/schemas/FullNameRequired'
+            - type: object
+              properties:
+                address:
+                  type: array
+                  items:
+                    $ref: 'general.yaml#/components/schemas/AddressRequired'
+        required:
+        - user
+        - focus
+
 
     DoctorAddress:
       allOf:
@@ -242,10 +267,15 @@ components:
         - $ref: '#/components/schemas/DoctorPublic'
         - type: object
           properties:
-            rating:
-              type: number
+            stats:
+              type: object
+              properties:
+                rating:
+                  type: number
+              required:
+              - rating
           required:
-            - rating
+          - stats
 
     DoctorService:
       type: object
@@ -596,6 +626,12 @@ paths:
       responses:
         "200":
           description: Successfuly updated opening hours
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
         "400":
           description: Bad request
         "401":
@@ -1124,7 +1160,7 @@ paths:
                   doctors:
                     type: array
                     items:
-                      $ref: '#/components/schemas/DoctorPublic'
+                      $ref: '#/components/schemas/DoctorSearchResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
