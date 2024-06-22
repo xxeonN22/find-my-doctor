@@ -30,16 +30,27 @@ export const userLogin = async (req: Request, res: Response) => {
 };
 
 export const userLoginUpdate = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined || user.login === null) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
   const request = await parseRequest(updateLoginRequestSchema, req, res);
   if (!request) {
     return;
   }
 
-  const user = await authenticateUser(req, request.body.password);
-  if (!user) {
+  if (!(await checkPassword(user.login, request.body.password))) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
+
+  const data = {
+    password: request.body.newPassword,
+    username: request.body.newUsername,
+  };
+  await userLoginRepository.update(data, user.id);
 
   res.status(200).send();
 };

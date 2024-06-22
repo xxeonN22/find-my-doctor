@@ -20,8 +20,8 @@ export type LoginUpdateData = LoginUpdate & PasswordOptional;
 
 export type LoginUpdateResult = DbResult<Omit<Login, "id" | "userId">>;
 
-export type UserLoginResult = DbResult<
-  User & {
-    login: Login | null;
-  }
->;
+export type UserLogin = User & {
+  login: Login | null;
+};
+
+export type UserLoginResult = DbResult<UserLogin>;

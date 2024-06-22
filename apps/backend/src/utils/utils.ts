@@ -3,12 +3,13 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-import { User, UserType } from "@prisma/client";
+import { UserType } from "@prisma/client";
 import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
 import { HashedPassword, PrismaSortByAppointment, SortByAppointmentParams, TimeFilterParams } from "@/types/data";
 import { userLoginRepository } from "@/user/login/repositories";
 import { DivideByDate, SortByAppointments, SortOrder } from "@/types/enum";
 import { StartTimeFilter } from "@/doctor/appointments/repositories/types/data";
+import { UserLogin } from "@/user/login/repositories/types/data";
 
 const SALT_ROUNDS = 10;
 export const DEFAULT_LIMIT = 10;
@@ -177,7 +178,7 @@ export const buildReadPagination = (data: PaginationParams): ReadPaginated => {
  * @param password
  * @returns User if successful authenticated, undefined otherwise
  */
-export const authenticateUser = async (req: Request, password: Optional<string>): Promise<Optional<User>> => {
+export const authenticateUser = async (req: Request, password: Optional<string>): Promise<Optional<UserLogin>> => {
   if (!req.session.userId) {
     return undefined;
   }
