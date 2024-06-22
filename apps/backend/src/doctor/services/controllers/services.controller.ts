@@ -22,11 +22,6 @@ import { buildSortByServices } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 
 const createServices = async (req: Request, res: Response) => {
-  const request = await parseRequest(createServicesRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -36,6 +31,11 @@ const createServices = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(createServicesRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -58,11 +58,6 @@ const createServices = async (req: Request, res: Response) => {
 };
 
 const readServices = async (req: Request, res: Response) => {
-  const request = await parseRequest(readServicesRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -72,6 +67,11 @@ const readServices = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readServicesRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -144,12 +144,6 @@ const readServicesPublic = async (req: Request, res: Response) => {
 };
 
 const updateServices = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateServicesRequestSchema, req, res);
-
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -159,6 +153,11 @@ const updateServices = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(updateServicesRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -189,14 +188,13 @@ const updateServices = async (req: Request, res: Response) => {
 };
 
 const deleteAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-
-  if (request === null) {
+  if (!(await authenticateUser(req, undefined))) {
+    handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
 
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

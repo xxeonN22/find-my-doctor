@@ -62,11 +62,6 @@ const readHoursByDoctorId = async (req: Request, res: Response) => {
 };
 
 const createHours = async (req: Request, res: Response) => {
-  const request = await parseRequest(createOpeningHoursRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -76,6 +71,11 @@ const createHours = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(createOpeningHoursRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -93,11 +93,6 @@ const createHours = async (req: Request, res: Response) => {
 };
 
 const updateHours = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateOpeningHoursRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -107,6 +102,11 @@ const updateHours = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(updateOpeningHoursRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -135,11 +135,6 @@ const updateHours = async (req: Request, res: Response) => {
 };
 
 const deleteHours = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -149,6 +144,11 @@ const deleteHours = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

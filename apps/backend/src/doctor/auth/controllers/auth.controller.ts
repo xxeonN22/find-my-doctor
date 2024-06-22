@@ -68,7 +68,9 @@ const readDoctorById = async (req: Request, res: Response) => {
 
   deleteProps(doctor.value, ["userId"]);
   keepProps(doctor.value.user, ["name", "surname"]);
-  keepProps(doctor.value.stats, ["rating"]);
+  if (doctor.value.stats) {
+    keepProps(doctor.value.stats, ["rating"]);
+  }
 
   res.status(200).send(doctor.value);
 };
@@ -88,7 +90,9 @@ const readDoctor = async (req: Request, res: Response) => {
 
   deleteProps(doctor.value, ["userId"]);
   keepProps(doctor.value.user, ["name", "surname"]);
-  keepProps(doctor.value.stats, ["rating"]);
+  if (doctor.value.stats) {
+    keepProps(doctor.value.stats, ["rating"]);
+  }
 
   res.status(200).send(doctor.value);
 };

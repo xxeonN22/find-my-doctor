@@ -23,19 +23,20 @@ import { buildSortByRating } from "@/doctor/utils/utils";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 
 const createRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(createRatingRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
     return;
   }
+
   const patient = await patientAuthRepository.readByUserId(user.id);
   if (patient.isErr) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(createRatingRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -53,19 +54,20 @@ const createRating = async (req: Request, res: Response) => {
 };
 
 const readRatings = async (req: Request, res: Response) => {
-  const request = await parseRequest(readRatingsRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
     return;
   }
+
   const patient = await patientAuthRepository.readByUserId(user.id);
   if (patient.isErr) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readRatingsRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -112,14 +114,14 @@ const readRatings = async (req: Request, res: Response) => {
 };
 
 const readRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(IdRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
+    return;
+  }
+
+  const request = await parseRequest(IdRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -137,15 +139,14 @@ const readRating = async (req: Request, res: Response) => {
 };
 
 const updateRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateRatingRequestSchema, req, res);
-
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
+    return;
+  }
+
+  const request = await parseRequest(updateRatingRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -163,20 +164,20 @@ const updateRating = async (req: Request, res: Response) => {
 };
 
 const deleteRatings = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
     return;
   }
+
   const patient = await patientAuthRepository.readByUserId(user.id);
   if (patient.isErr) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

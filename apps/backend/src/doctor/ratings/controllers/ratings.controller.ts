@@ -20,19 +20,20 @@ import { buildSortByRating } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
 
 const readRatings = async (req: Request, res: Response) => {
-  const request = await parseRequest(readRatingsRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
+
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readRatingsRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -105,12 +106,6 @@ const readRatingsByDoctorId = async (req: Request, res: Response) => {
 };
 
 const deleteRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -119,6 +114,11 @@ const deleteRating = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

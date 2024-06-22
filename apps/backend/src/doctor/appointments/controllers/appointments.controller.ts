@@ -28,11 +28,6 @@ import { SortOrder } from "@/types/enum";
 import { buildAppointmentsDelete } from "@/doctor/utils/utils";
 
 const readAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(readAppointmentsRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -42,6 +37,11 @@ const readAppointments = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readAppointmentsRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -130,14 +130,13 @@ const readTimeslots = async (req: Request, res: Response) => {
 };
 
 const updateAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
-
-  if (request === null) {
+  if (!(await authenticateUser(req, undefined))) {
+    handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
 
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
+  const request = await parseRequest(updateAppointmentsRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -179,14 +178,13 @@ const updateAppointments = async (req: Request, res: Response) => {
 };
 
 const deleteAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-
-  if (request === null) {
+  if (!(await authenticateUser(req, undefined))) {
+    handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
 
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

@@ -20,14 +20,14 @@ import {
 import { SortOrder } from "@/types/enum";
 
 const createAddresses = async (req: Request, res: Response) => {
-  const request = await parseRequest(createAddressRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  const request = await parseRequest(createAddressRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -51,14 +51,14 @@ const createAddresses = async (req: Request, res: Response) => {
 };
 
 const readAddresses = async (req: Request, res: Response) => {
-  const request = await parseRequest(readAddressRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  const request = await parseRequest(readAddressRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -100,14 +100,14 @@ const readAddresses = async (req: Request, res: Response) => {
 };
 
 const updateAddresses = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateAddressRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  const request = await parseRequest(updateAddressRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -144,14 +144,14 @@ const updateAddresses = async (req: Request, res: Response) => {
 };
 
 const deleteAddresses = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const userId = await authenticateUser(req, undefined);
   if (!userId) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 

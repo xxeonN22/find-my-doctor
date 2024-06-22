@@ -22,11 +22,6 @@ import { doctorAuthRepository } from "@/doctor/auth/repositories";
 import { HoursExcFilter } from "../repositories/types/data";
 
 const createHoursExceptions = async (req: Request, res: Response) => {
-  const request = await parseRequest(createOpeningHoursExcRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -36,6 +31,11 @@ const createHoursExceptions = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(createOpeningHoursExcRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -59,11 +59,6 @@ const createHoursExceptions = async (req: Request, res: Response) => {
 };
 
 const readHoursExceptions = async (req: Request, res: Response) => {
-  const request = await parseRequest(readHoursExcPrivRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -73,6 +68,11 @@ const readHoursExceptions = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readHoursExcPrivRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -155,11 +155,6 @@ const readHoursExcByDoctorId = async (req: Request, res: Response) => {
 };
 
 const updateHoursExceptions = async (req: Request, res: Response) => {
-  const request = await parseRequest(updateOpeningHoursExcRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -169,6 +164,11 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(updateOpeningHoursExcRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -204,11 +204,6 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
 };
 
 const deleteHoursExceptions = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -218,6 +213,11 @@ const deleteHoursExceptions = async (req: Request, res: Response) => {
   const userDoctor = await doctorAuthRepository.readDoctor(user.id);
   if (userDoctor.isErr || userDoctor.value.doctor === null) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
