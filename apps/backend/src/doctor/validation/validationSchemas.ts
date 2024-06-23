@@ -125,14 +125,14 @@ export const updateAppointmentsRequestSchema = z.object({
       endTime: z.date().optional(),
       met: z.boolean().optional(),
       notes: z.string().min(3).max(255).optional(),
-      serviceId: z.coerce.number().positive().optional(),
+      serviceId: z.coerce.number().int().positive().optional(),
     }),
   ),
 });
 
 export const deleteAppointmentsRequestSchema = z.object({
   body: z.object({
-    ids: z.array(z.number()).optional(),
+    ids: z.array(z.number().int()).optional(),
     date: z.coerce.date().optional(),
   }),
 });
@@ -149,7 +149,7 @@ export const createServicesRequestSchema = z.object({
   body: z.array(
     z.object({
       serviceName: z.string().min(1).max(255),
-      duration: z.coerce.number().positive().max(1440),
+      duration: z.coerce.number().int().positive().max(1440),
       description: z.string().min(1).max(255).optional(),
     }),
   ),
@@ -158,9 +158,9 @@ export const createServicesRequestSchema = z.object({
 export const updateServicesRequestSchema = z.object({
   body: z.array(
     z.object({
-      id: z.coerce.number().positive(),
+      id: z.coerce.number().int().positive(),
       serviceName: z.string().min(1).max(255).optional(),
-      duration: z.coerce.number().positive().max(1440).optional(),
+      duration: z.coerce.number().int().positive().max(1440).optional(),
       description: z.string().min(1).max(255).optional(),
     }),
   ),
@@ -176,7 +176,7 @@ export const readRatingsRequestSchema = z.object({
 
 export const readRatingsByDoctorIdRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     ...sortOrderSchema,
@@ -187,7 +187,7 @@ export const readRatingsByDoctorIdRequestSchema = z.object({
 
 export const readHoursExcPubRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     ...sortOrderSchema,
@@ -197,7 +197,7 @@ export const readHoursExcPubRequestSchema = z.object({
 
 export const readTimeslotsRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     date: z.coerce.date(),
@@ -206,7 +206,7 @@ export const readTimeslotsRequestSchema = z.object({
 
 export const readServicesPubRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     ...sortOrderSchema,
@@ -243,7 +243,7 @@ export const searchRequestSchema = z.object({
 
 export const readAddressRequestSchemas = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     main: z.coerce.boolean().optional(),
@@ -254,7 +254,7 @@ export const readAddressRequestSchemas = z.object({
 
 export const readContactRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
   query: z.object({
     ...sortOrderSchema,

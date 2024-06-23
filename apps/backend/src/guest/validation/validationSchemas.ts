@@ -3,14 +3,14 @@ import { ContactKind } from "@prisma/client";
 
 export const IdRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().positive(),
+    id: z.coerce.number().int().positive(),
   }),
 });
 
 export const createAppointmentRequestSchema = z.object({
   body: z.object({
-    doctorId: z.coerce.number().positive(),
-    serviceId: z.coerce.number().positive(),
+    doctorId: z.coerce.number().int().positive(),
+    serviceId: z.coerce.number().int().positive(),
     contacts: z.array(
       z.object({
         kind: z.nativeEnum(ContactKind),
