@@ -72,10 +72,25 @@ components:
             $ref: 'general.yaml#/components/schemas/Login'
           user:
             $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+          address:
+            allOf:
+            - $ref: 'general.yaml#/components/schemas/Address'
+            - type: object
+              required:
+              - state
+              - city
+              - street
+              - zip
+          contacts:
+            type: array
+            items:
+              $ref: 'general.yaml#/components/schemas/ContactRequired'
         required:
         - login
         - focus
         - user
+        - address
+        - contacts
 
 
     TimeSlot:

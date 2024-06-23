@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ContactKind } from "@prisma/client";
 import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { Day, SortByAppointments, SortByRating } from "@/types/enum";
 import { SortBySearch, SortByService } from "@/doctor/types/enum";
@@ -22,6 +23,21 @@ export const registerDoctorRequestSchema = z.object({
       username: z.string().min(3).max(255),
       password: z.string().min(5).max(255),
     }),
+    address: z.object({
+      state: z.string().min(1).max(255),
+      city: z.string().min(1).max(255),
+      street: z.string().min(1).max(255),
+      zip: z.string().min(4).max(16),
+      isMain: z.coerce.boolean(),
+      info: z.string().min(3).max(255).optional(),
+    }),
+    contacts: z.array(
+      z.object({
+        kind: z.nativeEnum(ContactKind),
+        contact: z.string().min(3).max(128),
+        description: z.string().min(3).max(255).optional(),
+      }),
+    ),
   }),
 });
 

@@ -41,6 +41,14 @@ const registerDoctor = async (req: Request, res: Response) => {
         },
       },
     },
+    address: {
+      ...request.body.address,
+      info: request.body.address.info ?? null,
+    },
+    contacts: request.body.contacts.map((contact) => ({
+      ...contact,
+      description: contact.description ?? null,
+    })),
   };
 
   const doctor = await doctorAuthRepository.create(data);
