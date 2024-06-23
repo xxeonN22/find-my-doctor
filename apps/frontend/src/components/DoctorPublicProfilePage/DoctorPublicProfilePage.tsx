@@ -15,6 +15,7 @@ import Modal from "@/components/Modal/Modal";
 const DoctorPublicProfilePage = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [openUnregistered, setOpenUnregistered] = useState(false);
+  const [selectedTime, setSelectedTime] = useState("");
   const doctorInfo = {
     title: "Mudr.",
     name: "Martin Novák",
@@ -96,7 +97,7 @@ const DoctorPublicProfilePage = () => {
         </Select>
         <BasicDatePicker className="w-80" date={date} setDate={(newDate) => setDate(newDate)} />
       </div>
-      <TimeWindowSelect />
+      <TimeWindowSelect selectedTime={selectedTime} setSelectedTime={setSelectedTime} />
       <div className="flex justify-center">
         <Button onClick={handleReservation}>Vytvoriť rezerváciu</Button>
       </div>

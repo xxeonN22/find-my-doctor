@@ -1,13 +1,23 @@
-import React from "react";
+import React, { Dispatch, SetStateAction } from "react";
+import { Button } from "../ui/button";
 
-const TimeWindowSelect = () => {
+interface TimeWindowsProps {
+  selectedTime: string;
+  setSelectedTime: Dispatch<SetStateAction<string>>;
+}
+
+const TimeWindowSelect = ({ selectedTime, setSelectedTime }: TimeWindowsProps) => {
   const fakeData = ["7:00", "7:30", "8:00", "9:00"];
   return (
     <div className="flex gap-10 flex-wrap justify-center">
       {fakeData.map((data) => (
-        <div className="flex w-20 h-10 bg-blue-100 rounded-sm justify-center items-center cursor-pointer" key={data}>
+        <Button
+          onClick={() => setSelectedTime(data)}
+          className={`flex w-20 h-10 text-white rounded-sm justify-center items-center cursor-pointer ${selectedTime === data ? "bg-primary" : "bg-red-300"}`}
+          key={data}
+        >
           <p>{data}</p>
-        </div>
+        </Button>
       ))}
     </div>
   );
