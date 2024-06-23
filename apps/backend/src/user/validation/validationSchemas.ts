@@ -81,3 +81,16 @@ export const updateLoginRequestSchema = z.object({
     newUsername: z.string().min(3).max(255).optional(),
   }),
 });
+
+export const profilePictureRequestSchema = z.object({
+  file: z.any(),
+  params: z.object({
+    userId: z.coerce.number().positive(),
+  }),
+});
+
+export const readProfilePitureRequestSchema = z.object({
+  params: z.object({
+    userId: z.coerce.number().positive(),
+  }),
+});
