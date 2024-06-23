@@ -60,14 +60,14 @@ export const readAppointmentsRequestSchema = z.object({
 
 export const IdRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().int().positive(),
+    id: z.coerce.number().int().nonnegative(),
   }),
 });
 
 export const createAppointmentRequestSchema = z.object({
   body: z.object({
-    doctorId: z.coerce.number().int().positive(),
-    serviceId: z.coerce.number().int().positive(),
+    doctorId: z.coerce.number().int().nonnegative(),
+    serviceId: z.coerce.number().int().nonnegative(),
     startTime: z.coerce.date(),
     endTime: z.coerce.date(),
     met: z.coerce.boolean().optional(),
@@ -88,18 +88,18 @@ export const readRatingsRequestSchema = z.object({
 
 export const createRatingRequestSchema = z.object({
   body: z.object({
-    doctorId: z.coerce.number().int().positive(),
-    rating: z.coerce.number().int().int().positive().max(5),
+    doctorId: z.coerce.number().int().nonnegative(),
+    rating: z.coerce.number().int().int().nonnegative().max(5),
     text: z.string().min(5).max(65536).optional(),
   }),
 });
 
 export const updateRatingRequestSchema = z.object({
   params: z.object({
-    id: z.coerce.number().int().positive(),
+    id: z.coerce.number().int().nonnegative(),
   }),
   body: z.object({
-    rating: z.coerce.number().int().positive().max(5),
+    rating: z.coerce.number().int().nonnegative().max(5),
     text: z.string().min(5).max(65536).optional(),
   }),
 });

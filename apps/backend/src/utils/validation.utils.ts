@@ -6,7 +6,7 @@ export const sortOrderSchema = {
 };
 
 export const idSchema = {
-  id: z.coerce.number().int().positive(),
+  id: z.coerce.number().int().nonnegative(),
 };
 
 export const idArrSchema = z.object({
@@ -14,8 +14,8 @@ export const idArrSchema = z.object({
 });
 
 export const paginationSchema = {
-  page: z.coerce.number().int().positive().max(65536).optional(),
-  limit: z.coerce.number().int().positive().max(25).optional(),
+  page: z.coerce.number().int().nonnegative().max(65536).optional(),
+  limit: z.coerce.number().int().nonnegative().max(25).optional(),
 };
 
 export const divideSchema = {
