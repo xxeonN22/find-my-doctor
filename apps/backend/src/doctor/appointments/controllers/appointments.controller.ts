@@ -140,28 +140,7 @@ const updateAppointments = async (req: Request, res: Response) => {
     return;
   }
 
-  const updateResult = await doctorAppointmentsRepository.updateMany(request.body);
-  if (updateResult.isErr) {
-    handleRepositoryErrors(updateResult.error, res);
-    return;
-  }
-
-  const filter: AppointmentFilter = {
-    id: {
-      in: request.body.map((ids) => ids.id),
-    },
-    deletedAt: null,
-  };
-
-  const params = {
-    sort: {
-      orderBy: {
-        startTime: SortOrder.asc,
-      },
-    },
-  };
-
-  const appointments = await doctorAppointmentsRepository.readMany(filter, params);
+  const appointments = await doctorAppointmentsRepository.updateMany(request.body);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

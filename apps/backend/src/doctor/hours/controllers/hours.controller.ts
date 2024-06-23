@@ -110,18 +110,7 @@ const updateHours = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await doctorHoursRepository.updateMany(request.body);
-  if (result.isErr) {
-    handleRepositoryErrors(result.error, res);
-    return;
-  }
-
-  const filter = {
-    id: {
-      in: request.body.map((body) => body.id),
-    },
-  };
-  const hours = await doctorHoursRepository.readMany(filter);
+  const hours = await doctorHoursRepository.updateMany(request.body);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;

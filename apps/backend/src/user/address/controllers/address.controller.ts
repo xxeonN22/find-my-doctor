@@ -111,26 +111,7 @@ const updateAddresses = async (req: Request, res: Response) => {
     return;
   }
 
-  const updateResult = await userAddressRepository.updateMany(request.body);
-  if (updateResult.isErr) {
-    handleRepositoryErrors(updateResult.error, res);
-    return;
-  }
-
-  const params = {
-    sort: {
-      orderBy: {
-        id: SortOrder.asc,
-      },
-    },
-  };
-
-  const filter = {
-    id: {
-      in: request.body.map((body) => body.id),
-    },
-  };
-  const addresses = await userAddressRepository.readMany(params, filter);
+  const addresses = await userAddressRepository.updateMany(request.body);
   if (addresses.isErr) {
     handleRepositoryErrors(addresses.error, res);
     return;

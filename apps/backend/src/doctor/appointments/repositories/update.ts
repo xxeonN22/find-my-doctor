@@ -1,20 +1,29 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { GenericResult } from "@/types/generic";
-import { AppointmentUpdate } from "./types/data";
+import { AppointmentReadManyResult, AppointmentUpdate } from "./types/data";
 
-export const updateMany = async (data: AppointmentUpdate): GenericResult => {
+export const updateMany = async (data: AppointmentUpdate): AppointmentReadManyResult => {
   try {
-    await prisma.appointment.updateMany({
-      where: {
-        id: {
-          in: data.map((appointment) => appointment.id),
+    const transaction = data.map((appointment) =>
+      prisma.appointment.update({
+        where: {
+          id: appointment.id,
         },
-      },
-      data,
-    });
+        data: appointment,
+        include: {
+          service: true,
+          patient: {
+            include: {
+              user: true,
+            },
+          },
+        },
+      }),
+    );
 
-    return Result.ok(true);
+    const result = await prisma.$transaction(transaction);
+
+    return Result.ok(result);
   } catch (err) {
     return Result.err(err as Error);
   }

@@ -109,26 +109,7 @@ const updateContacts = async (req: Request, res: Response) => {
     return;
   }
 
-  const updateResult = await userContactRepository.updateMany(request.body);
-  if (updateResult.isErr) {
-    handleRepositoryErrors(updateResult.error, res);
-    return;
-  }
-
-  const params = {
-    sort: {
-      orderBy: {
-        id: SortOrder.asc,
-      },
-    },
-  };
-
-  const filter = {
-    id: {
-      in: request.body.map((body) => body.id),
-    },
-  };
-  const contacts = await userContactRepository.readMany(params, filter);
+  const contacts = await userContactRepository.updateMany(request.body);
   if (contacts.isErr) {
     handleRepositoryErrors(contacts.error, res);
     return;

@@ -179,18 +179,7 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
     to: body.to ?? null,
   }));
 
-  const result = await doctorHoursExcRepository.updateMany(data);
-  if (result.isErr) {
-    handleRepositoryErrors(result.error, res);
-    return;
-  }
-
-  const filter = {
-    id: {
-      in: request.body.map((body) => body.id),
-    },
-  };
-  const hours = await doctorHoursExcRepository.readMany(filter, {});
+  const hours = await doctorHoursExcRepository.updateMany(data);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
