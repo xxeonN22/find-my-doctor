@@ -81,7 +81,7 @@ export const readRatingsRequestSchema = z.object({
 export const createRatingRequestSchema = z.object({
   body: z.object({
     doctorId: z.coerce.number().positive(),
-    rating: z.coerce.number().positive().max(5),
+    rating: z.coerce.number().int().positive().max(5),
     text: z.string().min(5).max(65536).optional(),
   }),
 });
