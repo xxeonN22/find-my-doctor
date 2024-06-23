@@ -37,8 +37,8 @@ const DoctorPublicProfilePage = () => {
       <div className="flex justify-center">
         <DoctorInfo />
       </div>
-      <div className="flex max-sm:flex-col flex-grow">
-        <Accordion type="single" collapsible>
+      <div className="flex max-sm:flex-col items-stretch">
+        <Accordion className="flex-1" type="single" collapsible>
           <AccordionItem value="officeHours">
             <AccordionTrigger>Ordinačné hodiny</AccordionTrigger>
             <AccordionContent>
@@ -54,7 +54,7 @@ const DoctorPublicProfilePage = () => {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-        <Accordion type="single" collapsible>
+        <Accordion className="flex-1" type="single" collapsible>
           <AccordionItem value="rating">
             <AccordionTrigger className="flex-end">
               <div className="flex gap-5">
