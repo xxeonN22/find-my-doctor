@@ -24,3 +24,8 @@ export enum SortByRating {
   createdAt = "createdAt",
   rating = "rating",
 }
+
+export enum SortOrder {
+  asc = "asc",
+  desc = "desc",
+}
