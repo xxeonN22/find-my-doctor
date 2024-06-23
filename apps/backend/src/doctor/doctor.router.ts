@@ -42,7 +42,7 @@ DoctorRouter.get("/:id", doctorAuthController.readDoctorById);
 DoctorRouter.get("/:id/hours", doctorHoursController.readHoursByDoctorId);
 DoctorRouter.get("/:id/hours/exceptions", doctorHoursExcController.readHoursExcByDoctorId);
 DoctorRouter.get("/:id/timeslot", doctorAppointmentsController.readTimeslots);
-DoctorRouter.get("/:id/services", doctorServicesController.readServices);
+DoctorRouter.get("/:id/services", doctorServicesController.readServicesPublic);
 DoctorRouter.get("/:id/addresses", doctorPublicController.readAddresses);
 DoctorRouter.get("/:id/contacts", doctorPublicController.readContacts);
 DoctorRouter.get("/:id/ratings", doctorRatingsController.readRatingsByDoctorId);
