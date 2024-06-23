@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 name: pb138-find-my-doctor
 
@@ -7,7 +7,7 @@ services:
     container_name: frontend-container
     build:
       context: ./
-      dockerfile: apps/frontend/Dockerfile 
+      dockerfile: apps/frontend/Dockerfile
     restart: always
     ports:
       - "80:80"
@@ -26,14 +26,14 @@ services:
     restart: always
     env_file: .env
     ports:
-      - "${PORT}:${PORT}"
+      - "${BE_PORT}:${BE_PORT}"
     depends_on:
       - postgres
     networks:
       - pb138-find-my-doctor-network
 
   postgres:
-    container_name: pb138-find-my-doctor-database
+    container_name: ${POSTGRES_HOST}
     image: postgres
     restart: always
     environment:
@@ -48,6 +48,22 @@ services:
     networks:
       - pb138-find-my-doctor-network
 
+  minio:
+    container_name: ${MINIO_HOST}
+    image: quay.io/minio/minio
+    command: server /data --console-address ":9001"
+    restart: always
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD}"
+    volumes:
+      - pb138-minio-data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    networks:
+      - pb138-find-my-doctor-network
+
 networks:
   pb138-find-my-doctor-network:
     name: pb138-find-my-doctor-network
@@ -56,4 +72,6 @@ volumes:
   pb138-db-data:
     driver: local
   frontend-logs:
+    driver: local
+  pb138-minio-data:
     driver: local
