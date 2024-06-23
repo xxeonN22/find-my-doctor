@@ -1,7 +1,7 @@
 import { PrismaSortByRating, SortBySearchParams, SortByServiceParams } from "@/doctor/types/data";
 import { SortByRating, SortOrder } from "@/types/enum";
 import { SortBySearch } from "../types/enum";
-import { SortByRatingParams } from "@/types/data";
+import { Sort, SortByRatingParams } from "@/types/data";
 import { PrismaSortBySearch } from "../public/repositories/types/data";
 import { ServiceSort } from "../services/repositories/types/data";
 import { AppointmentDelete } from "../appointments/repositories/types/data";
@@ -10,7 +10,7 @@ import { getStartEndOfDay } from "@/utils/utils";
 import { Optional } from "@/types/generic";
 
 export const buildSortByRating = (data: SortByRatingParams): PrismaSortByRating => {
-  const order = data.order ?? SortOrder.desc;
+  const order = (data.order ?? SortOrder.desc) as Sort;
   if (data.sort === undefined) {
     return {
       createdAt: order,
@@ -41,7 +41,7 @@ export const buildSortByRating = (data: SortByRatingParams): PrismaSortByRating 
 };
 
 export const buildSortBySearch = (data: SortBySearchParams): PrismaSortBySearch => {
-  const order = data.order ?? SortOrder.desc;
+  const order = (data.order ?? SortOrder.desc) as Sort;
   if (data.sort === undefined) {
     return {
       stats: {
@@ -70,7 +70,7 @@ export const buildSortBySearch = (data: SortBySearchParams): PrismaSortBySearch 
 };
 
 export const buildSortByServices = (data: SortByServiceParams): ServiceSort => {
-  const order = data.order ?? SortOrder.desc;
+  const order = (data.order ?? SortOrder.desc) as Sort;
   if (data.sort === undefined) {
     return {
       createdAt: order,

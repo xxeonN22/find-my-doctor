@@ -1,9 +1,9 @@
-import { SortByRatingParams } from "@/types/data";
+import { Sort, SortByRatingParams } from "@/types/data";
 import { PrismaSortByRating } from "../types/data";
 import { SortByRating, SortOrder } from "@/types/enum";
 
 export const buildSortByRating = (data: SortByRatingParams): PrismaSortByRating => {
-  const order = data.order ?? SortOrder.desc;
+  const order = (data.order ?? SortOrder.desc) as Sort;
   if (data.sort === undefined) {
     return {
       createdAt: order,

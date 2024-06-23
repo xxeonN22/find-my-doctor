@@ -8,7 +8,7 @@ export type SearchFilter = {
     name?: string;
     surname?: string;
     address?: {
-      some: {
+      some?: {
         state?: string;
         city?: string;
         zip?: string;

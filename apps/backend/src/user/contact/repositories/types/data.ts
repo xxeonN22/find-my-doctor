@@ -1,7 +1,7 @@
 import { Contact, ContactKind } from "@prisma/client";
 import { DbResult } from "@/types/generic";
 import { PrismaPagination } from "@/utils/utils";
-import { Sort } from "@/types/data";
+import { FilterByIds, Sort } from "@/types/data";
 
 export type ContactCreate = Omit<Contact, "id">[];
 
@@ -25,10 +25,8 @@ export type ContactUpdate = {
   description?: string;
 }[];
 
-export type ContactFilter = {
-  id:
-    | number
-    | {
-        in: number[];
-      };
-};
+export type ContactFilter =
+  | {
+      userId: number;
+    }
+  | FilterByIds;

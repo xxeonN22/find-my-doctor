@@ -63,7 +63,7 @@ const readContacts = async (req: Request, res: Response) => {
   }
 
   const filter = {
-    id: user.id,
+    userId: user.id,
   };
   const resultPagination = await checkPagination(userContactRepository.count, filter, request.query, res);
   if (resultPagination === undefined) {
@@ -92,7 +92,7 @@ const readContacts = async (req: Request, res: Response) => {
   });
 
   res.status(200).send({
-    addresses: contacts.value,
+    contacts: contacts.value,
     pagination: resultPagination,
   });
 };

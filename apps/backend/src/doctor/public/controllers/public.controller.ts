@@ -16,7 +16,7 @@ import {
 import { SearchFilter } from "../repositories/types/data";
 import { doctorPublicRepository } from "../repositories";
 import { buildSortBySearch } from "@/doctor/utils/utils";
-import { SearchResponse } from "./types/data";
+import { DoctorAddressFilter, SearchResponse } from "./types/data";
 import { userAddressRepository } from "@/user/address/repositories";
 import { AddressFilter } from "@/user/address/repositories/types/data";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
@@ -32,16 +32,21 @@ const searchDoctors = async (req: Request, res: Response) => {
     return;
   }
 
+  let some: DoctorAddressFilter = {
+    state: request.query.state,
+    city: request.query.city,
+    zip: request.query.zip,
+  };
+  if (request.query.state === undefined && request.query.city === undefined && request.query.zip === undefined) {
+    some = undefined;
+  }
+
   const filter: SearchFilter = {
     user: {
       name: request.query.name,
       surname: request.query.surname,
       address: {
-        some: {
-          state: request.query.state,
-          city: request.query.city,
-          zip: request.query.zip,
-        },
+        some,
       },
       deletedAt: null,
     },
@@ -154,7 +159,7 @@ const readContacts = async (req: Request, res: Response) => {
   }
 
   const filter: ContactFilter = {
-    id: doctor.value.userId,
+    userId: doctor.value.userId,
   };
   const resultPagination = await checkPagination(userContactRepository.count, filter, request.query, res);
   if (resultPagination === undefined) {
@@ -184,7 +189,7 @@ const readContacts = async (req: Request, res: Response) => {
 
   const contactResponse: ContactResponse = contacts.value;
   res.status(200).send({
-    addresses: contactResponse,
+    contacts: contactResponse,
     pagination: resultPagination,
   });
 };

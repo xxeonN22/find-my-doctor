@@ -140,7 +140,7 @@ export const checkPagination = async <T>(
     return undefined;
   }
 
-  const total = Math.ceil(count.value / limit);
+  const total = Math.max(Math.ceil(count.value / limit), 1);
   let page = pagination.page ?? 1;
   if (page < 1 || page > total) {
     page = 1;

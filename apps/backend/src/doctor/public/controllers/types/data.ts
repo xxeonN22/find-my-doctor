@@ -5,3 +5,11 @@ export type SearchResponse = (Omit<Doctor, "userId"> & {
     address: Omit<Address, "id" | "userId"> | undefined;
   };
 })[];
+
+export type DoctorAddressFilter =
+  | {
+      state?: string;
+      city?: string;
+      zip?: string;
+    }
+  | undefined;
