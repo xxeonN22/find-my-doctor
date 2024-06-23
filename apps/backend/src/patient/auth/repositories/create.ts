@@ -26,6 +26,11 @@ export const create = async (data: PatientCreate): PatientCreateResult => {
           user: {
             create: {
               ...data.user,
+              contact: {
+                createMany: {
+                  data: data.contacts,
+                },
+              },
             },
           },
         },

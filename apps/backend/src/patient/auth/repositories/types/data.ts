@@ -1,4 +1,4 @@
-import { Login, Patient, User, UserType } from "@prisma/client";
+import { Contact, Login, Patient, User, UserType } from "@prisma/client";
 import { DbResult } from "@/types/generic";
 
 export type PatientCreateGuest = {
@@ -40,6 +40,7 @@ export type PatientCreate = {
       };
     };
   };
+  contacts: Omit<Contact, "id" | "userId">[];
 };
 
 export type PatientByIdResult = DbResult<Patient>;

@@ -4,6 +4,23 @@ tags:
 
 components:
   schemas:
+    Register:
+      type: object
+      properties:
+        login:
+          $ref: 'general.yaml#/components/schemas/Login'
+        user:
+          $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+        contacts:
+          type: array
+          items:
+            $ref: 'general.yaml#/components/schemas/ContactRequired'
+      required:
+      - login
+      - focus
+      - user
+      - contacts
+
     PatientUpdate:
       allOf:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
@@ -134,7 +151,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'general.yaml#/components/schemas/Register'
+              $ref: '#/components/schemas/Register'
       responses:
         "201":
           description: Doctor successfuly registered and session Id was created
