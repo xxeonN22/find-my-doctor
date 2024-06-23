@@ -42,7 +42,7 @@ export const buildSortByRating = (data: SortByRatingParams): PrismaSortByRating 
 
 export const buildSortBySearch = (data: SortBySearchParams): PrismaSortBySearch => {
   const order = (data.order ?? SortOrder.desc) as Sort;
-  if (data.sort === undefined) {
+  if (data.sort === undefined || data.sort === SortBySearch.rating) {
     return {
       stats: {
         rating: order,

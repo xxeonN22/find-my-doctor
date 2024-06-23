@@ -14,6 +14,7 @@ export const readDoctors = async (filter: SearchFilter, params: SearchReadParams
               address: true,
             },
           },
+          stats: true,
         },
         ...params.sort,
         ...params.pagination,

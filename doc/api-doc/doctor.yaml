@@ -247,9 +247,15 @@ components:
                   type: array
                   items:
                     $ref: 'general.yaml#/components/schemas/AddressRequired'
+          stats:
+            type: object
+            properties:
+              rating:
+                type: number
         required:
         - user
         - focus
+        - stats
 
 
     DoctorAddress:

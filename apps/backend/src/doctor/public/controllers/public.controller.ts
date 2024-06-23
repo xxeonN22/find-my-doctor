@@ -78,6 +78,9 @@ const searchDoctors = async (req: Request, res: Response) => {
     deleteProps(doc, ["userId", "user"]);
     const user = structuredClone(doctor.user);
     keepProps(user, ["name", "surname"]);
+    if (doc.stats) {
+      keepProps(doc.stats, ["rating"]);
+    }
 
     return {
       ...doc,

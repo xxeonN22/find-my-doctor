@@ -1,4 +1,4 @@
-import { Address, Doctor, User } from "@prisma/client";
+import { Address, Doctor, DoctorStats, User } from "@prisma/client";
 import { DbResult } from "@/types/generic";
 import { Sort } from "@/types/data";
 import { PrismaPagination } from "@/utils/utils";
@@ -41,5 +41,6 @@ export type Search = Doctor & {
   user: User & {
     address: Address[];
   };
+  stats: DoctorStats | null;
 };
 export type SearchResult = DbResult<Search[]>;
