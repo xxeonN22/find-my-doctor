@@ -1,9 +1,10 @@
 import React from "react";
 import MainContainer from "@/components/Layout/MainContainer";
+import DoctorPublicProfilePage from "@/components/DoctorPublicProfilePage/DoctorPublicProfilePage";
 
 const DoctorProfilePage = () => (
   <MainContainer>
-    <div>DoctorProfilePage</div>
+    <DoctorPublicProfilePage />
   </MainContainer>
 );
 
