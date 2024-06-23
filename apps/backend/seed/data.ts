@@ -87,7 +87,7 @@ export const generateDoctorServiceData = (doctorId: number): DoctorServiceCreate
 
 export const generateRatingsData = (doctorId: number, patientId: number): RatingCreate => {
   return {
-    rating: faker.number.int({ min: 1, max: 5}),
+    rating: faker.number.int({ min: 1, max: 5 }),
     text: faker.number.int({ max: 3 }) ? faker.lorem.sentence() : undefined,
     doctorId,
     patientId,
