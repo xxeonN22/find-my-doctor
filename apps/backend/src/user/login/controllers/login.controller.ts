@@ -1,7 +1,34 @@
 import { Request, Response } from "express";
 import { userLoginRepository } from "../repositories";
-import { CredentialsError, authenticateUser, checkPassword, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import {
+  CredentialsError,
+  authenticateUser,
+  checkPassword,
+  handleRepositoryErrors,
+  keepProps,
+  parseRequest,
+} from "@/utils/utils";
 import { loginRequestSchema, updateLoginRequestSchema } from "@/user/validation/validationSchemas";
+
+export const userRead = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined || user.login === null) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
+  const result = await userLoginRepository.readUserLogin(user.id);
+  if (result.isErr) {
+    handleRepositoryErrors(result.error, res);
+    return;
+  }
+
+  if (result.value.login) {
+    keepProps(result.value.login, ["username"]);
+  }
+
+  res.status(200).send(result.value.login);
+};
 
 export const userLogin = async (req: Request, res: Response) => {
   const request = await parseRequest(loginRequestSchema, req, res);
@@ -68,6 +95,7 @@ export const userLogout = async (req: Request, res: Response) => {
 };
 
 export const userLoginController = {
+  userRead,
   userLogin,
   userLoginUpdate,
 };

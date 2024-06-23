@@ -431,6 +431,21 @@ components:
 paths:
   ##### AUTH
   login:
+    get:
+      summary: Fetches `username` of logged in users
+      tags:
+      - auth
+      responses:
+        "201":
+          description: Returns username
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsernameRequired'
+        "400":
+          description: Bad request
+        "401":
+          description: Provided login credentials did not match any registered user
     post:
       summary: Login as `user` type, for example to log in as patient `/patient/login`
       tags:

@@ -5,6 +5,7 @@ import { userContactController } from "./contact/controllers/contact.controller"
 
 export const UserRouter = Router();
 
+UserRouter.get("/:user/login", userLoginController.userRead);
 UserRouter.post("/:user/login", userLoginController.userLogin);
 UserRouter.put("/:user/login", userLoginController.userLoginUpdate);
 
