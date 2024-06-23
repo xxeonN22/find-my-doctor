@@ -5,10 +5,12 @@ import {
   authenticateUser,
   checkPassword,
   handleRepositoryErrors,
+  hashPassword,
   keepProps,
   parseRequest,
 } from "@/utils/utils";
 import { loginRequestSchema, updateLoginRequestSchema } from "@/user/validation/validationSchemas";
+import { LoginUpdateData } from "../repositories/types/data";
 
 export const userRead = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -73,10 +75,16 @@ export const userLoginUpdate = async (req: Request, res: Response) => {
     return;
   }
 
-  const data = {
-    password: request.body.newPassword,
+  const data: LoginUpdateData = {
     username: request.body.newUsername,
   };
+
+  if (request.body.newPassword) {
+    const hashedPassword = await hashPassword(request.body.newPassword);
+    data.password = hashedPassword.password;
+    data.salt = hashedPassword.salt;
+  }
+
   await userLoginRepository.update(data, user.id);
 
   res.status(200).send();
