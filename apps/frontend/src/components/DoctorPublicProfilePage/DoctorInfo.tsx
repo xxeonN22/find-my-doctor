@@ -1,4 +1,5 @@
 import React from "react";
+import ContactInfo from "./ContactInfo";
 
 const DoctorInfo = () => {
   const doctorInfo = {
@@ -18,19 +19,12 @@ const DoctorInfo = () => {
           <h1>{`${doctorInfo.title} ${doctorInfo.name}`}</h1>
           <h2 className="text-gray-400">{doctorInfo.specialization}</h2>
         </div>
-        <div className="max-sm:hidden">
-          <ul>
-            <li>
-              <span className="text-gray-400">pracovisko:</span> {doctorInfo.site}
-            </li>
-            <li>
-              <span className="text-gray-400">emailová adresa:</span> {doctorInfo.email}
-            </li>
-            <li>
-              <span className="text-gray-400">telefonický kontakt:</span> {doctorInfo.phone}
-            </li>
-          </ul>
-        </div>
+        <ContactInfo
+          contactInfoClassName="max-sm:hidden"
+          address={doctorInfo.site}
+          email={doctorInfo.email}
+          phone={doctorInfo.phone}
+        />
       </div>
     </div>
   );
