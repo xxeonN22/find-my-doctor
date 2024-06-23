@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { StarFilledIcon } from "@radix-ui/react-icons";
+import UnregisteredPatientForm from "@/components/Forms/UnregisteredPatientForm";
 import DoctorInfo from "./DoctorInfo";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectGroup, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -7,11 +8,13 @@ import { BasicDatePicker } from "@/components/DatePickers/BasicDatePicker";
 import TimeWindowSelect from "./TimeWindowSelect";
 import { Button } from "@/components/ui/button";
 import ContactInfo from "./ContactInfo";
-import OfficeHoursForm from "../Forms/OfficeHoursForm/OfficeHoursForm";
+import OfficeHoursForm from "@/components/Forms/OfficeHoursForm/OfficeHoursForm";
 import Rating from "./Rating";
+import Modal from "@/components/Modal/Modal";
 
 const DoctorPublicProfilePage = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [openUnregistered, setOpenUnregistered] = useState(false);
   const doctorInfo = {
     title: "Mudr.",
     name: "Martin Novák",
@@ -27,13 +30,16 @@ const DoctorPublicProfilePage = () => {
 
   const handleReservation = () => {
     if (unregistered) {
-      return 1;
+      setOpenUnregistered(true);
     }
     return 0;
   };
 
   return (
     <div className="flex flex-col gap-10 ">
+      <Modal open={openUnregistered} onOpenChange={() => setOpenUnregistered(!openUnregistered)}>
+        <UnregisteredPatientForm closeModal={() => setOpenUnregistered(false)} />
+      </Modal>
       <div className="flex justify-center">
         <DoctorInfo />
       </div>
