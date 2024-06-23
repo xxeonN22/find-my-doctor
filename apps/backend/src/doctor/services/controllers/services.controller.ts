@@ -101,7 +101,7 @@ const readServices = async (req: Request, res: Response) => {
   });
 
   res.status(200).send({
-    appointments: services.value,
+    services: services.value,
     pagination: resultPagination,
   });
 };
@@ -138,7 +138,7 @@ const readServicesPublic = async (req: Request, res: Response) => {
   });
 
   res.status(200).send({
-    appointments: services.value,
+    services: services.value,
     pagination: resultPagination,
   });
 };
