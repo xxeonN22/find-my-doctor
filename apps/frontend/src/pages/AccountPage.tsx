@@ -4,7 +4,7 @@ import PatientProfilePage from "@/components/PatientProfilePage/PatientProfilePa
 import DoctorPersonalProfilePage from "@/components/DoctorPersonalProfilePage/DoctorPersonalProfilePage";
 
 const AccountPage = () => {
-  const typeOfUser = "PATIENT";
+  const typeOfUser = "Doctor";
   return (
     <MainContainer>{typeOfUser === "PATIENT" ? <PatientProfilePage /> : <DoctorPersonalProfilePage />}</MainContainer>
   );

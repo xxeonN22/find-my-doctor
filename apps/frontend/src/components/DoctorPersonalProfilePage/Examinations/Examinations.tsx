@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import CardContainer from "@/components/CardContainer/CardContainer";
 import ExamCard from "./ExamCard";
 import Modal from "@/components/Modal/Modal";
@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const Examinations = () => {
+  const [serviceOpen, setServiceOpen] = useState(false);
   const mockUpAbsents = ["1", "2", "3"];
   return (
     <div>
@@ -14,7 +15,7 @@ const Examinations = () => {
           <ExamCard key={data} exam="Odber krvi" duration="10" />
         ))}
         <div>
-          <Modal trigger={<Button>Pridať vyšetrenie</Button>}>
+          <Modal open={serviceOpen} onOpenChange={() => setServiceOpen(false)}>
             <p>Názov vyšetrenia</p>
             <Input />
             <p>Dĺžka vyšetrenia v minútach</p>
@@ -23,6 +24,7 @@ const Examinations = () => {
               <Button>Potvrdiť pridanie</Button>
             </div>
           </Modal>
+          <Button onClick={() => setServiceOpen(true)}>Pridať vyšetrenie</Button>
         </div>
       </CardContainer>
     </div>
