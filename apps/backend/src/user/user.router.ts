@@ -12,7 +12,7 @@ const upload = multer({ storage });
 
 UserRouter.post("/user/:userId/profile-picture", upload.single("file"), profilePictureController.uploadProfilePicture);
 UserRouter.post("/user/:userId/profile-picture", profilePictureController.uploadProfilePicture);
-UserRouter.get("/user/:userId/profile-picture", profilePictureController.getProfilePicture);
+UserRouter.get("/user/:userId/profile-picture/url", profilePictureController.getProfilePictureUrl);
 UserRouter.delete("/user/:userId/profile-picture", profilePictureController.deleteProfilePicture);
 
 UserRouter.get("/:user/login", userLoginController.userRead);

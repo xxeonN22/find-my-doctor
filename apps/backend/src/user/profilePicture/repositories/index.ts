@@ -1,9 +1,9 @@
 import { upload } from "./upload";
 import { remove } from "./remove";
-import { read } from "./read";
+import { getUrl } from "./read";
 
 export const profilePictureRepository = {
   upload,
   remove,
-  read,
+  getUrl,
 };

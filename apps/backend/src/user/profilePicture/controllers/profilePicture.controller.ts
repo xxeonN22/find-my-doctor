@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { profilePictureRepository } from "../repositories/index";
 import { CredentialsError, authenticateUser, handleRepositoryErrors, parseRequest } from "@/utils/utils";
-import { profilePictureRequestSchema, readProfilePitureRequestSchema } from "@/user/validation/validationSchemas";
+import { profilePictureRequestSchema, ProfilePitureUrlRequestSchema } from "@/user/validation/validationSchemas";
 
 const uploadProfilePicture = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -41,7 +41,7 @@ const deleteProfilePicture = async (req: Request, res: Response) => {
     return;
   }
 
-  const request = await parseRequest(readProfilePitureRequestSchema, req, res);
+  const request = await parseRequest(ProfilePitureUrlRequestSchema, req, res);
   if (request === null) {
     return;
   }
@@ -59,13 +59,13 @@ const deleteProfilePicture = async (req: Request, res: Response) => {
   res.status(200).send();
 };
 
-const getProfilePicture = async (req: Request, res: Response) => {
-  const request = await parseRequest(readProfilePitureRequestSchema, req, res);
+const getProfilePictureUrl = async (req: Request, res: Response) => {
+  const request = await parseRequest(ProfilePitureUrlRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const file = await profilePictureRepository.read(request.params.userId);
+  const file = await profilePictureRepository.getUrl(request.params.userId);
   if (file.isErr) {
     handleRepositoryErrors(file.error, res);
     return;
@@ -76,5 +76,5 @@ const getProfilePicture = async (req: Request, res: Response) => {
 export const profilePictureController = {
   uploadProfilePicture,
   deleteProfilePicture,
-  getProfilePicture,
+  getProfilePictureUrl,
 };

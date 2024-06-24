@@ -115,7 +115,7 @@ export const profilePictureRequestSchema = z.object({
   }),
 });
 
-export const readProfilePitureRequestSchema = z.object({
+export const ProfilePitureUrlRequestSchema = z.object({
   params: z.object({
     userId: z.coerce.number().nonnegative(),
   }),

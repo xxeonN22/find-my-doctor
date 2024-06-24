@@ -37,7 +37,7 @@ Step2: Navigate to the find-my-doctor
 cd find-my-doctor
 ```
 
-Step 3: Install Dependencies and **create .env file under apps/backend** similar to the .env.example file. Change the **POSTGRES_HOST** and **MINIO_HOST** variables' value to _localhost_ for local development.
+Step 3: Install Dependencies and **create .env file under apps/backend** similar to the .env.example file. Change **MINIO_HOST** variable's value to ip address of your computer.
 
 ```
 npm i
@@ -111,7 +111,7 @@ Step2: Navigate to the find-my-doctor
 cd find-my-doctor
 ```
 
-Step 3: Create a .env file in the project root and add the necessary environment variables as needed for production, similar to the .env.example file.
+Step 3: Create a .env file in the project root and add the necessary environment variables as needed for production, similar to the .env.example file. Change **MINIO_HOST** variable's value to ip address or domain of the server hosting the application.
 
 ```
 cp .env.example .env

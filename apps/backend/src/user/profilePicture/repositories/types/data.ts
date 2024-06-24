@@ -1,3 +1,3 @@
 import { DbResult } from "../../../../types/generic";
 
-export type ProfilePictureResult = DbResult<Buffer>;
+export type ProfilePictureResult = DbResult<string>;
