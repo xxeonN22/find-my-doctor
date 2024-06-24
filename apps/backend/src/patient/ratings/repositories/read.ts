@@ -1,7 +1,6 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-
-import { CountResult, GenericDoctorNameFilter } from "../../../types/generic";
+import prisma from "@/client";
+import { CountResult, GenericDoctorNameFilter } from "@/types/generic";
 import { RatingReadManyResult, RatingReadResult, RatingReadParams } from "./types/data";
 
 export const readMany = async (filter: GenericDoctorNameFilter, params: RatingReadParams): RatingReadManyResult => {
@@ -25,12 +24,13 @@ export const readMany = async (filter: GenericDoctorNameFilter, params: RatingRe
   }
 };
 
-export const read = async (id: number): RatingReadResult => {
+export const read = async (id: number, patientId: number): RatingReadResult => {
   try {
     return Result.ok(
       await prisma.rating.findFirstOrThrow({
         where: {
           id,
+          patientId,
         },
         include: {
           doctor: {

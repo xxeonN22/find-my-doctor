@@ -1,15 +1,12 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
+import { HoursResultMany, ReadFilter } from "./types/data";
 
-import { HoursResultMany } from "./types/data";
-
-export const readMany = async (doctorId: number): HoursResultMany => {
+export const readMany = async (filter: ReadFilter): HoursResultMany => {
   try {
     return Result.ok(
       await prisma.openingHours.findMany({
-        where: {
-          doctorId,
-        },
+        where: filter,
         orderBy: {
           day: "asc",
         },

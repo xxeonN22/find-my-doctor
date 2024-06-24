@@ -1,13 +1,16 @@
-import { Day, OpeningHours } from "@prisma/client";
-import { DbResult, Id } from "../../../../types/generic";
+import { OpeningHours } from "@prisma/client";
+import { DbResult } from "@/types/generic";
+import { FilterByIds, Id } from "@/types/data";
 
-export type HoursCreate = {
-  day: Day;
-  from: string;
-  to: string;
-};
+export type ReadFilter =
+  | {
+      doctorId: number;
+    }
+  | FilterByIds;
 
-export type HoursUpdate = Id & HoursCreate;
+export type HoursCreate = Omit<OpeningHours, "doctorId" | "id">;
+
+export type HoursUpdate = Omit<OpeningHours, "doctorId">;
 export type HoursUpdateMany = HoursUpdate[];
 
 export type HoursCreateMany = HoursCreate[];

@@ -1,6 +1,7 @@
 import { Address } from "@prisma/client";
-import { DbResult, Sort } from "../../../../types/generic";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { DbResult } from "@/types/generic";
+import { PrismaPagination } from "@/utils/utils";
+import { FilterByIds, Sort } from "@/types/data";
 
 export type AddressCreate = Omit<Address, "id">[];
 
@@ -17,9 +18,12 @@ export type AddressReadParams = {
   pagination?: PrismaPagination;
 };
 
-export type AddressFilter = {
-  isMain: boolean;
-};
+export type AddressFilter =
+  | {
+      userId: number;
+      isMain?: boolean;
+    }
+  | FilterByIds;
 
 export type AddressUpdate = {
   id: number;
@@ -28,5 +32,5 @@ export type AddressUpdate = {
   street?: string;
   zip?: string;
   isMain?: boolean;
-  info?: boolean;
+  info?: string;
 }[];

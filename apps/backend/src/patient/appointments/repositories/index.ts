@@ -1,9 +1,9 @@
-import { createMany } from "./create";
+import { create } from "./create";
 import { count, read, readMany } from "./read";
 import { remove, removeMany, softRemove, softRemoveMany } from "./remove";
 
 export const patientAppointmentsRepository = {
-  createMany,
+  create,
   readMany,
   read,
   count,

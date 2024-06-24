@@ -1,6 +1,6 @@
 import { Result } from "@badrap/result";
-import { GenericDeleteRequest, GenericResult } from "../../../types/generic";
-import prisma from "../../../client";
+import { GenericDeleteRequest, GenericResult } from "@/types/generic";
+import prisma from "@/client";
 
 /**
  * Does not actually remove the services from database

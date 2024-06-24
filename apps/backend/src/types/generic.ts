@@ -1,5 +1,6 @@
 import type { Result } from "@badrap/result";
 import { DivideByDate } from "./enum";
+import { Id, SortParams } from "./data";
 
 /* Use this generic type to type the return value of your repository calls */
 export type DbResult<T> = Promise<Result<T>>;
@@ -7,7 +8,6 @@ export type DbResult<T> = Promise<Result<T>>;
 export type Pagination = {
   page: number;
   total: number;
-  limit: number;
 };
 
 export type ReadPaginated = {
@@ -23,14 +23,10 @@ export type FullName = {
 };
 
 export type GenericDeleteRequest = {
-  ids: [number];
+  ids: number[];
 };
 
 export type GenericResult = DbResult<boolean>;
-
-export type Id = {
-  id: number;
-};
 
 export type IdResult = DbResult<Id>;
 export type IdArrayResult = DbResult<Id[]>;
@@ -50,12 +46,6 @@ export type GenericDateFilterParams = {
   divide?: DivideByDate;
 };
 
-export type Sort = "asc" | "desc";
-
-export type SortParams = {
-  sort: Sort;
-};
-
 export type GenericFilterParams = GenericPaginationParams &
   GenericDoctorFilterParams &
   GenericDateFilterParams &
@@ -72,26 +62,16 @@ export type GenericDoctorNameFilter = {
       surname?: string;
     } & FilterDeleted;
   };
+  patientId: number;
 };
 
-export type DoctorName = {
-  doctor: {
-    user: {
-      name: string;
-      surname: string;
-    };
-    degreeBefore: string;
-    degreeAfter: string | null;
-  };
+export type PaginationParams = {
+  page?: number;
+  limit?: number;
 };
 
-export type PatientName = {
-  patient: {
-    user: {
-      name: string;
-      surname: string;
-    };
-  };
-};
+export type Optional<T> = T | undefined;
 
 export type CountResult = DbResult<number>;
+
+export type CountCallback<T> = (filter: T) => CountResult;

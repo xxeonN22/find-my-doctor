@@ -1,31 +1,33 @@
-import { Doctor, Login, User, UserType } from "@prisma/client";
-import { DbResult } from "../../../../types/generic";
+import { Address, Contact, Doctor, DoctorStats, User, UserType } from "@prisma/client";
+import { DbResult } from "@/types/generic";
 
-export type DoctorResult = DbResult<
-  Doctor & {
-    user: User & {
-      login: Login | null;
-    };
-  }
->;
-
-export type DoctorUpdate = {
-  doctor: {
-    degreeBefore?: string;
-    degreeAfter?: string;
-    focus?: string;
-  };
-  user: {
-    name?: string;
-    surname?: string;
-  };
+export type DoctorRead = DoctorUpdateRes & {
+  stats: DoctorStats | null;
 };
 
-export type DoctorUpdateResult = DbResult<{
-  degreeBefore: string;
-  degreeAfter: string | null;
-  focus: string;
-}>;
+export type DoctorResult = DbResult<DoctorRead>;
+
+export type DoctorUpdate = {
+  doctor:
+    | {
+        degreeBefore?: string;
+        degreeAfter?: string;
+        focus?: string;
+      }
+    | undefined;
+  user:
+    | {
+        name?: string;
+        surname?: string;
+      }
+    | undefined;
+};
+
+export type DoctorUpdateRes = Doctor & {
+  user: User;
+};
+
+export type DoctorUpdateResult = DbResult<DoctorUpdateRes>;
 
 export type DoctorCreate = {
   doctor: Omit<Doctor, "id" | "userId">;
@@ -41,5 +43,13 @@ export type DoctorCreate = {
       };
     };
   };
+  address: Omit<Address, "id" | "userId" | "isMain">;
+  contacts: Omit<Contact, "id" | "userId">[];
 };
 export type DoctorCreateResult = DbResult<Omit<Doctor, "id">>;
+
+export type ReadDoctorResult = DbResult<
+  User & {
+    doctor: Doctor | null;
+  }
+>;

@@ -1,6 +1,5 @@
-import { count } from "console";
 import { createMany } from "./create";
-import { readMany } from "./read";
+import { readMany, count } from "./read";
 import { updateMany } from "./update";
 import { removeMany } from "./remove";
 

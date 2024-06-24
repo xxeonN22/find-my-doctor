@@ -1,5 +1,5 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { PatientCreateResult, PatientCreate, PatientCreateGuest } from "./types/data";
 
 export const createGuest = async (data: PatientCreateGuest): PatientCreateResult => {
@@ -26,6 +26,11 @@ export const create = async (data: PatientCreate): PatientCreateResult => {
           user: {
             create: {
               ...data.user,
+              contact: {
+                createMany: {
+                  data: data.contacts,
+                },
+              },
             },
           },
         },

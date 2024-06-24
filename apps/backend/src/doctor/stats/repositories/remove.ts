@@ -1,6 +1,6 @@
 import { Result } from "@badrap/result";
-import { GenericResult } from "../../../types/generic";
-import prisma from "../../../client";
+import { GenericResult } from "@/types/generic";
+import prisma from "@/client";
 
 export const remove = async (doctorId: number): GenericResult => {
   try {
