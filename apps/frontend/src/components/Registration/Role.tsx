@@ -2,8 +2,8 @@ import React, { useState } from "react";
 
 import { PersonIcon } from "@radix-ui/react-icons";
 
-import { Card } from "../ui/card";
-import { Button } from "../ui/button";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 function Role(): React.JSX.Element {
   const [patientSelected, setPatientSelected] = useState(true);

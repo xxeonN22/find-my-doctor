@@ -5,19 +5,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 
-import { Card } from "../ui/card";
-import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form";
-import { Input } from "../ui/input";
-import { Button } from "../ui/button";
+import { Card } from "@/components/ui/card";
+import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const formSchema = z.object({
-  username: z
-    .string({ message: "Toto pole je povinné" })
-    .min(3, { message: "Prihlasovacie meno musí mať aspoň 3 znaky" }),
-  password: z
-    .string({ message: "Toto pole je povinné" })
-    .min(8, { message: "Minimálna dĺžka hesla je 8 znakov" })
-    .max(40, { message: "Maximálna dĺžka hesla je 40 znakov" }),
+  username: z.string({ message: "Toto pole je povinné" }).min(1, { message: "Prihlasovacie meno je povinné" }),
+  password: z.string({ message: "Toto pole je povinné" }).min(1, { message: "Heslo je povinné" }),
 });
 
 function Login(): React.JSX.Element {
