@@ -734,10 +734,10 @@ paths:
         "200":
           description: Returns profile picture data
           content:
-            application/octet-stream:
+            application/json:
               schema:
                 type: string
-                format: binary
+                format: url
         "400":
           description: Bad request
     post:
