@@ -3,25 +3,61 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { isPostalCode, isMobilePhone, isEmail } from "validator";
+
 import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 
-import { Card } from "../ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form";
-import { Input } from "../ui/input";
-import { Button } from "../ui/button";
+import { Card } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
-const formSchema = z.object({
-  title: z.string().min(2).max(50),
-  name: z.string().min(5).max(256),
-  surename: z.string().min(5).max(256),
-  email: z.string().min(5).max(256),
-  contact: z.string().min(5).max(256),
-  city: z.string().min(5).max(256),
-  adress: z.string().min(5).max(256),
-  specialization: z.string().min(5).max(256),
-  password: z.string().min(5).max(256),
-});
+const formSchema = z
+  .object({
+    degreeBefore: z.string({ message: "Toto pole je povinné" }).min(1, "Titul je povinný"),
+    degreeAfter: z.string(),
+    name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné"),
+    surname: z.string({ message: "Toto pole je povinné" }).min(1, "Priezvisko je povinné"),
+    email: z
+      .string({ message: "Toto pole je povinné" })
+      .min(1, "Email je povinný")
+      .refine(isEmail, "Emailová adresa je neplatná"),
+    emailDescription: z.string(),
+    contact: z
+      .string({ message: "Toto pole je povinné" })
+      .min(1, "Telefón je povinný")
+      .refine(isMobilePhone, "Telefónne číslo je neplatné"),
+    contactDescription: z.string(),
+    state: z.string({ message: "Toto pole je povinné" }).min(1, "Štát je povinný"),
+    city: z.string({ message: "Toto pole je povinné" }).min(1, "Mesto je povinné"),
+    street: z.string({ message: "Toto pole je povinné" }).min(1, "Ulica je povinná"),
+    zip: z
+      .string({ message: "Toto pole je povinné" })
+      .min(1, "Zip kód je povinný")
+      .refine((val) => isPostalCode(val, "any"), {
+        message: "Zip kód je neplatný",
+      }),
+    adress: z.string({ message: "Toto pole je povinné" }).min(1, "Adresa je povinná"),
+    info: z.string(),
+    focus: z.string({ message: "Toto pole je povinné" }),
+    username: z
+      .string({ message: "Toto pole je povinné" })
+      .min(3, "Prihlasovacie meno musí mať aspoň 3 znaky")
+      .max(256),
+    password: z
+      .string({ message: "Toto pole je povinné" })
+      .min(8, "Heslo musí mať aspoň 8 znakov")
+      .max(40, "Heslo môže mať max 40 znakov"),
+    passwordConfirm: z
+      .string({ message: "Toto pole je povinné" })
+      .min(8, "Heslo musí mať aspoň 8 znakov")
+      .max(40, "Heslo môže mať max 40 znakov"),
+  })
+  .refine((data) => data.password === data.passwordConfirm, {
+    message: "Heslá sa nezhodujú",
+    path: ["passwordConfirm"],
+  });
 
 function DoctorForm(): React.JSX.Element {
   const [showPassword, setShowPassword] = useState(false);
@@ -29,14 +65,10 @@ function DoctorForm(): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      title: "Škola života",
-      name: "Jožo",
-      surename: "Jajbolíto",
-      email: "doktor.profesne@gmail.com",
-      contact: "+420 420 6969 123",
-      city: "Brno",
-      adress: "Veveří",
-      specialization: "Zubár",
+      info: "",
+      degreeAfter: "",
+      emailDescription: "",
+      contactDescription: "",
     },
   });
 
@@ -46,177 +78,253 @@ function DoctorForm(): React.JSX.Element {
 
   const inputStyleClass = "w-[365px] sm:w-60  border-gray-300";
 
-  // const onSubmit = (values: z.infer<typeof formSchema>) => values;
-  // console.log(values);
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const BErequestBody = {
+      doctor: { degreeBefore: values.degreeBefore, degreeAfter: values.degreeAfter, focus: values.focus },
+      login: { username: values.username, password: values.password },
+      user: { name: values.name, surname: values.surname },
+      adress: {
+        state: values.state,
+        city: values.city,
+        street: values.street,
+        zip: values.zip,
+        isMain: true,
+        info: values.info,
+      },
+      contacts: [
+        { kind: "PHONE", contact: values.contact, description: values.contactDescription },
+        { kind: "EMAIL", contact: values.email, description: values.emailDescription },
+      ],
+    };
+    return BErequestBody;
+  };
+
+  const fakeFocusFromBE = ["Zubár", "Krčný", "Nohový", "Alergológ"];
 
   return (
     <Card className="max-w-2xl min-w-min p-10 flex flex-col items-center gap-5 ml-auto mr-auto mt-10 mb-10 border-gray-300">
       <h1 className="text-xl font-semibold">Registrácia Lekára</h1>
       <h2 className="font-semibold text-gray-300">Osobné údaje</h2>
       <Form {...form}>
-        <div className="sm:grid sm:grid-cols-2 gap-5 row-gap-2 justify-items-center">
-          <FormField
-            name="title"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Titul</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="sm:grid sm:grid-cols-2 gap-5 row-gap-2 justify-items-center mb-10">
+            <FormField
+              name="degreeBefore"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Titul pred menom</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Meno</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="degreeAfter"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Titul za menom</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="surename"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Priezvisko</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Meno</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="surname"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Priezvisko</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="contact"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Kontakt</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="city"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Mesto</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="emailDescription"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Poznámka k emailu</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="adress"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Adresa</FormLabel>
-                <FormControl>
-                  <Input className={inputStyleClass} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="contact"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Kontakt</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="specialization"
-            render={() => (
-              <FormItem>
-                <FormLabel>Špecializácia</FormLabel>
-                <FormControl>
-                  <Select>
-                    <SelectTrigger className={inputStyleClass}>
-                      <SelectValue placeholder="Vyberte špecializáciu" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="light">Zubár</SelectItem>
-                      <SelectItem value="dark">Ušno nosno krčný</SelectItem>
-                      <SelectItem value="system">Pedológ</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="contactDescription"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Poznámka ku kontaktu</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Heslo</FormLabel>
-                <FormControl>
-                  <div className="flex items-center">
-                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="focus"
+              render={() => (
+                <FormItem>
+                  <FormLabel>Špecializácia</FormLabel>
+                  <FormControl>
+                    <Select>
+                      <SelectTrigger className={inputStyleClass}>
+                        <SelectValue placeholder="Vyberte špecializáciu" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {fakeFocusFromBE.map((focus) => (
+                          <SelectItem key={focus} value={focus}>
+                            {focus}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="passwordAgain"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Heslo znova</FormLabel>
-                <FormControl>
-                  <div className="flex items-center">
-                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="flex w-2xl gap-2 sm:gap-40">
-          <Button className="w-40" type="submit" onClick={() => null}>
-            Späť na výber
-          </Button>
+            <FormField
+              name="state"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Štát</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <Button className="w-42" type="submit" onClick={() => null}>
-            Zadať ordinačmé hodiny
-          </Button>
-        </div>
+            <FormField
+              name="city"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Mesto</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="street"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Ulica</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
+                      {showPassword ? (
+                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      ) : (
+                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      )}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="passwordConfirm"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Potvrdiť heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
+                      {showPassword ? (
+                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      ) : (
+                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      )}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="flex w-2xl gap-2 sm:gap-40">
+            <Button className="w-40" onClick={(e) => e.preventDefault()}>
+              Späť na výber
+            </Button>
+
+            <Button className="w-42" type="submit">
+              Dokončiť registráciu
+            </Button>
+          </div>
+        </form>
       </Form>
     </Card>
   );

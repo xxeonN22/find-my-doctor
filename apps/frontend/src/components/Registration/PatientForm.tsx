@@ -14,8 +14,8 @@ import { Button } from "@/components/ui/button";
 
 const formSchema = z
   .object({
-    name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné").max(50),
-    surname: z.string({ message: "Toto pole je povinné" }).min(1, "Priezvisko je povinné").max(50),
+    name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné"),
+    surname: z.string({ message: "Toto pole je povinné" }).min(1, "Priezvisko je povinné"),
     email: z
       .string({ message: "Toto pole je povinné" })
       .min(1, "Email je povinný")
@@ -29,7 +29,7 @@ const formSchema = z
     username: z
       .string({ message: "Toto pole je povinné" })
       .min(3, "Prihlasovacie meno musí mať aspoň 3 znaky")
-      .max(256),
+      .max(50, "Prihlasovacie meno môže mať max 50 znakov"),
     password: z
       .string({ message: "Toto pole je povinné" })
       .min(8, "Heslo musí mať aspoň 8 znakov")
@@ -40,7 +40,7 @@ const formSchema = z
       .max(40, "Heslo môže mať max 40 znakov"),
   })
   .refine((data) => data.password === data.passwordConfirm, {
-    message: "Passwords don't match",
+    message: "Heslá sa nezhodujú",
     path: ["passwordConfirm"],
   });
 
