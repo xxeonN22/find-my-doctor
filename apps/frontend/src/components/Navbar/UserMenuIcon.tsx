@@ -13,15 +13,15 @@ const UserMenuIcon = () => {
         {!isLoggedIn ? (
           <>
             <Link to="/login">
-              <DropdownMenuItem>Log in</DropdownMenuItem>
+              <DropdownMenuItem>Prihlásiť sa</DropdownMenuItem>
             </Link>
             <Link to="/register">
-              <DropdownMenuItem>Register</DropdownMenuItem>
+              <DropdownMenuItem>Registrovať sa</DropdownMenuItem>
             </Link>
           </>
         ) : (
           <Link to="/login">
-            <DropdownMenuItem>Log out</DropdownMenuItem>
+            <DropdownMenuItem>Odhlásiť sa</DropdownMenuItem>
           </Link>
         )}
       </DropdownMenuContent>
