@@ -109,7 +109,7 @@ const updateContacts = async (req: Request, res: Response) => {
     return;
   }
 
-  const contacts = await userContactRepository.updateMany(request.body);
+  const contacts = await userContactRepository.updateMany(request.body, user.id);
   if (contacts.isErr) {
     handleRepositoryErrors(contacts.error, res);
     return;
@@ -123,8 +123,8 @@ const updateContacts = async (req: Request, res: Response) => {
 };
 
 const deleteContacts = async (req: Request, res: Response) => {
-  const userId = await authenticateUser(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
@@ -134,7 +134,7 @@ const deleteContacts = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await userContactRepository.removeMany(request.body);
+  const result = await userContactRepository.removeMany(request.body, user.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

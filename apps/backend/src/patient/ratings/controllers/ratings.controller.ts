@@ -21,6 +21,7 @@ import {
 } from "@/patient/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { patientAuthRepository } from "@/patient/auth/repositories";
+import { GenericDoctorNameFilter } from "@/types/generic";
 
 const createRating = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -71,7 +72,7 @@ const readRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const filter = {
+  const filter: GenericDoctorNameFilter = {
     doctor: {
       user: {
         name: request.query.name,
@@ -79,6 +80,7 @@ const readRatings = async (req: Request, res: Response) => {
         deletedAt: null,
       },
     },
+    patientId: patient.value.id,
   };
 
   const resultPagination = await checkPagination(patientRatingsRepository.count, filter, request.query, res);
@@ -120,12 +122,18 @@ const readRating = async (req: Request, res: Response) => {
     return;
   }
 
+  const patient = await patientAuthRepository.readByUserId(user.id);
+  if (patient.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
   const request = await parseRequest(IdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const rating = await patientRatingsRepository.read(request.params.id);
+  const rating = await patientRatingsRepository.read(request.params.id, patient.value.id);
   if (rating.isErr) {
     handleRepositoryErrors(rating.error, res);
     return;
@@ -145,12 +153,18 @@ const updateRating = async (req: Request, res: Response) => {
     return;
   }
 
+  const patient = await patientAuthRepository.readByUserId(user.id);
+  if (patient.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
   const request = await parseRequest(updateRatingRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const rating = await patientRatingsRepository.update(request.body, request.params.id);
+  const rating = await patientRatingsRepository.update(request.body, request.params.id, patient.value.id);
   if (rating.isErr) {
     handleRepositoryErrors(rating.error, res);
     return;
@@ -181,7 +195,7 @@ const deleteRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = await patientRatingsRepository.removeMany(request.body);
+  const result = await patientRatingsRepository.removeMany(request.body, patient.value.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;
@@ -191,19 +205,24 @@ const deleteRatings = async (req: Request, res: Response) => {
 };
 
 const deleteRating = async (req: Request, res: Response) => {
-  const request = await parseRequest(IdRequestSchema, req, res);
-
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate patient"), res);
     return;
   }
 
-  const result = await patientRatingsRepository.remove(request.params.id);
+  const patient = await patientAuthRepository.readByUserId(user.id);
+  if (patient.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(IdRequestSchema, req, res);
+  if (request === null) {
+    return;
+  }
+
+  const result = await patientRatingsRepository.remove(request.params.id, patient.value.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

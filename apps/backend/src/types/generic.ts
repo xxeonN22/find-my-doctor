@@ -62,6 +62,7 @@ export type GenericDoctorNameFilter = {
       surname?: string;
     } & FilterDeleted;
   };
+  patientId: number;
 };
 
 export type PaginationParams = {

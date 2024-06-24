@@ -30,12 +30,13 @@ export const readMany = async (filter: AppointmentFilter, params: AppointmentRea
   }
 };
 
-export const read = async (id: number): AppointmentReadResult => {
+export const read = async (id: number, patientId: number): AppointmentReadResult => {
   try {
     return Result.ok(
       await prisma.appointment.findFirstOrThrow({
         where: {
           id,
+          patientId,
         },
         include: {
           doctor: {

@@ -7,15 +7,17 @@ import prisma from "@/client";
  * Updates the deletedAt field of Appointment
  *
  * @param data list of ids
+ * @param patientId
  * @returns Result.ok if succeeded, Result.err
  */
-export const softRemoveMany = async (data: GenericDeleteRequest): GenericResult => {
+export const softRemoveMany = async (data: GenericDeleteRequest, patientId: number): GenericResult => {
   try {
     await prisma.appointment.updateMany({
       where: {
         id: {
           in: data.ids,
         },
+        patientId,
       },
       data: {
         deletedAt: new Date(),
@@ -33,13 +35,15 @@ export const softRemoveMany = async (data: GenericDeleteRequest): GenericResult 
  * Updates the deletedAt field of Appointment
  *
  * @param data list of ids
+ * @param patientId
  * @returns Result.ok if succeeded, Result.err
  */
-export const softRemove = async (id: number): GenericResult => {
+export const softRemove = async (id: number, patientId: number): GenericResult => {
   try {
     await prisma.appointment.update({
       where: {
         id,
+        patientId,
       },
       data: {
         deletedAt: new Date(),
@@ -52,13 +56,14 @@ export const softRemove = async (id: number): GenericResult => {
   }
 };
 
-export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
+export const removeMany = async (data: GenericDeleteRequest, patientId: number): GenericResult => {
   try {
     await prisma.appointment.deleteMany({
       where: {
         id: {
           in: data.ids,
         },
+        patientId,
       },
     });
 
@@ -68,11 +73,12 @@ export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
   }
 };
 
-export const remove = async (id: number): GenericResult => {
+export const remove = async (id: number, patientId: number): GenericResult => {
   try {
     await prisma.appointment.delete({
       where: {
         id,
+        patientId,
       },
     });
 

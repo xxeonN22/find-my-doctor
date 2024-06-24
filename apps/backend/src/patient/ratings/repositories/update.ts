@@ -3,13 +3,14 @@ import prisma from "@/client";
 import { RatingReadResult, RatingUpdate } from "./types/data";
 import { recalculateRating } from "@/doctor/stats/repositories/utils";
 
-export const update = async (data: RatingUpdate, id: number): RatingReadResult => {
+export const update = async (data: RatingUpdate, id: number, patientId: number): RatingReadResult => {
   try {
     return Result.ok(
       await prisma.$transaction(async (tx) => {
         const rating = await tx.rating.update({
           where: {
             id,
+            patientId,
           },
           data,
           include: {

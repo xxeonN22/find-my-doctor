@@ -25,11 +25,6 @@ import { patientAuthRepository } from "@/patient/auth/repositories";
 import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
 const createAppointment = async (req: Request, res: Response) => {
-  const request = await parseRequest(createAppointmentRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -39,6 +34,11 @@ const createAppointment = async (req: Request, res: Response) => {
   const patient = await patientAuthRepository.readByUserId(user.id);
   if (patient.isErr) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(createAppointmentRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -62,11 +62,6 @@ const createAppointment = async (req: Request, res: Response) => {
 };
 
 const readAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(readAppointmentsRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -76,6 +71,11 @@ const readAppointments = async (req: Request, res: Response) => {
   const patient = await patientAuthRepository.readByUserId(user.id);
   if (patient.isErr) {
     handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(readAppointmentsRequestSchema, req, res);
+  if (request === null) {
     return;
   }
 
@@ -125,11 +125,6 @@ const readAppointments = async (req: Request, res: Response) => {
 };
 
 const readAppointment = async (req: Request, res: Response) => {
-  const request = await parseRequest(paramIdRequestSchema, req, res);
-  if (request === null) {
-    return;
-  }
-
   const user = await authenticateUser(req, undefined);
   if (user === undefined) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -142,7 +137,12 @@ const readAppointment = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointment = await patientAppointmentsRepository.read(request.params.id);
+  const request = await parseRequest(paramIdRequestSchema, req, res);
+  if (request === null) {
+    return;
+  }
+
+  const appointment = await patientAppointmentsRepository.read(request.params.id, patient.value.id);
   if (appointment.isErr) {
     handleRepositoryErrors(appointment.error, res);
     return;
@@ -157,18 +157,24 @@ const readAppointment = async (req: Request, res: Response) => {
 };
 
 const deleteAppointments = async (req: Request, res: Response) => {
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
+  const patient = await patientAuthRepository.readByUserId(user.id);
+  if (patient.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(deleteRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
-    return;
-  }
-
-  const result = await patientAppointmentsRepository.removeMany(request.body);
+  const result = await patientAppointmentsRepository.removeMany(request.body, patient.value.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;
@@ -178,18 +184,24 @@ const deleteAppointments = async (req: Request, res: Response) => {
 };
 
 const deleteAppointment = async (req: Request, res: Response) => {
-  const request = await parseRequest(paramIdRequestSchema, req, res);
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
+    return;
+  }
 
+  const patient = await patientAuthRepository.readByUserId(user.id);
+  if (patient.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
-    return;
-  }
-
-  const result = await patientAppointmentsRepository.remove(request.params.id);
+  const result = await patientAppointmentsRepository.remove(request.params.id, patient.value.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;

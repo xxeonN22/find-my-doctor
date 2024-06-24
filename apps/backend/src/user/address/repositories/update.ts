@@ -2,12 +2,13 @@ import { Result } from "@badrap/result";
 import prisma from "@/client";
 import { AddressManyResult, AddressUpdate } from "./types/data";
 
-export const updateMany = async (data: AddressUpdate): AddressManyResult => {
+export const updateMany = async (data: AddressUpdate, userId: number): AddressManyResult => {
   try {
     const transaction = data.map((address) =>
       prisma.address.update({
         where: {
           id: address.id,
+          userId,
         },
         data: address,
       }),

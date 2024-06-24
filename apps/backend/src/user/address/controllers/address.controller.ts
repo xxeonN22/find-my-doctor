@@ -111,7 +111,7 @@ const updateAddresses = async (req: Request, res: Response) => {
     return;
   }
 
-  const addresses = await userAddressRepository.updateMany(request.body);
+  const addresses = await userAddressRepository.updateMany(request.body, user.id);
   if (addresses.isErr) {
     handleRepositoryErrors(addresses.error, res);
     return;
@@ -125,8 +125,8 @@ const updateAddresses = async (req: Request, res: Response) => {
 };
 
 const deleteAddresses = async (req: Request, res: Response) => {
-  const userId = await authenticateUser(req, undefined);
-  if (!userId) {
+  const user = await authenticateUser(req, undefined);
+  if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
@@ -136,7 +136,7 @@ const deleteAddresses = async (req: Request, res: Response) => {
     return;
   }
 
-  const hours = await userAddressRepository.removeMany(request.body);
+  const hours = await userAddressRepository.removeMany(request.body, user.id);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;

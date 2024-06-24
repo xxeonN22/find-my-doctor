@@ -4,7 +4,7 @@ import prisma from "@/client";
 import { recalculateRating } from "@/doctor/stats/repositories/utils";
 import { NotFoundError } from "@/utils/utils";
 
-export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
+export const removeMany = async (data: GenericDeleteRequest, patientId: number): GenericResult => {
   try {
     await prisma.$transaction(async (tx) => {
       const ratings = await tx.rating.findMany({
@@ -12,6 +12,7 @@ export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
           id: {
             in: data.ids,
           },
+          patientId,
         },
       });
 
@@ -20,6 +21,7 @@ export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
           id: {
             in: data.ids,
           },
+          patientId,
         },
       });
 
@@ -34,12 +36,13 @@ export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
   }
 };
 
-export const remove = async (id: number): GenericResult => {
+export const remove = async (id: number, patientId: number): GenericResult => {
   try {
     await prisma.$transaction(async (tx) => {
       const rating = await tx.rating.findFirst({
         where: {
           id,
+          patientId,
         },
       });
       if (!rating) {
@@ -49,6 +52,7 @@ export const remove = async (id: number): GenericResult => {
       await tx.rating.delete({
         where: {
           id,
+          patientId,
         },
       });
 
