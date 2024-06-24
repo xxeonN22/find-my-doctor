@@ -12,7 +12,9 @@ interface ModalProps {
 
 const Modal = ({ children, trigger, className, open = true, onOpenChange, triggerClass }: ModalProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogTrigger className={triggerClass}>{trigger}</DialogTrigger>
+    <DialogTrigger asChild className={triggerClass}>
+      {trigger}
+    </DialogTrigger>
     <DialogContent className={className}>{children}</DialogContent>
   </Dialog>
 );
