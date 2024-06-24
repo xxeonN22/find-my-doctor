@@ -19,6 +19,7 @@ const formSchema = z.object({
 const Examinations = () => {
   const [serviceOpen, setServiceOpen] = useState(false);
   const [editService, setEditService] = useState<string | null>(null);
+  // if editService null === new service of string is id of existing one
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
