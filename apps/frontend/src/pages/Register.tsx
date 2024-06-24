@@ -1,11 +1,10 @@
 import React from "react";
 import AuthenticationLayout from "@/components/Layout/AuthenticationLayout";
-
-import PatientForm from "@/components/Registration/PatientForm";
+import Registration from "@/components/Registration/Registration";
 
 const Register = () => (
   <AuthenticationLayout>
-    <PatientForm />
+    <Registration />
   </AuthenticationLayout>
 );
 

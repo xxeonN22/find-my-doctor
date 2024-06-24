@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,7 +44,11 @@ const formSchema = z
     path: ["passwordConfirm"],
   });
 
-function PatientForm(): React.JSX.Element {
+interface PatientFormProps {
+  setSelectedRole: Dispatch<SetStateAction<boolean>>;
+}
+
+function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -215,7 +219,13 @@ function PatientForm(): React.JSX.Element {
             Vytvorenim uctu davate zaroven suhlas so vseobecnymi obchodnymi podmienkami.
           </h3>
           <div className="flex w-2xl gap-10 sm:gap-48">
-            <Button className="w-40" onClick={(e) => e.preventDefault()}>
+            <Button
+              className="w-40"
+              onClick={(e) => {
+                e.preventDefault();
+                setSelectedRole(false);
+              }}
+            >
               Späť na výber
             </Button>
 

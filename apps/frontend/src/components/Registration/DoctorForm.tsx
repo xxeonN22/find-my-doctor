@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -56,7 +56,11 @@ const formSchema = z
     path: ["passwordConfirm"],
   });
 
-function DoctorForm(): React.JSX.Element {
+interface DoctorFormProps {
+  setSelectedRole: Dispatch<SetStateAction<boolean>>;
+}
+
+function DoctorForm({ setSelectedRole }: DoctorFormProps): React.JSX.Element {
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -329,7 +333,13 @@ function DoctorForm(): React.JSX.Element {
             />
           </div>
           <div className="flex w-2xl gap-2 sm:gap-40">
-            <Button className="w-40" onClick={(e) => e.preventDefault()}>
+            <Button
+              className="w-40"
+              onClick={(e) => {
+                e.preventDefault();
+                setSelectedRole(false);
+              }}
+            >
               Späť na výber
             </Button>
 

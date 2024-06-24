@@ -1,12 +1,17 @@
-import React, { useState } from "react";
+import React, { Dispatch, SetStateAction } from "react";
 
 import { PersonIcon } from "@radix-ui/react-icons";
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-function Role(): React.JSX.Element {
-  const [patientSelected, setPatientSelected] = useState(true);
+interface RoleProps {
+  patientSelected: boolean;
+  setPatientSelected: Dispatch<SetStateAction<boolean>>;
+  setSelectedRole: Dispatch<SetStateAction<boolean>>;
+}
+
+function Role({ patientSelected, setPatientSelected, setSelectedRole }: RoleProps): React.JSX.Element {
   const selectedTab = "bg-primary text-white";
   const notSelected = "text-primary";
   return (
@@ -29,7 +34,7 @@ function Role(): React.JSX.Element {
           <PersonIcon width={50} height={50} />
         </Card>
       </div>
-      <Button>Pokračovať</Button>
+      <Button onClick={() => setSelectedRole(true)}>Pokračovať</Button>
     </Card>
   );
 }
