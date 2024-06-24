@@ -1,21 +1,14 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 
 import { HoursExcFilter, HoursExcParams, HoursExcResultMany } from "./types/data";
-import { CountResult } from "../../../types/generic";
+import { CountResult } from "@/types/generic";
 
-export const readMany = async (
-  filter: HoursExcFilter,
-  params: HoursExcParams,
-  doctorId: number,
-): HoursExcResultMany => {
+export const readMany = async (filter: HoursExcFilter, params: HoursExcParams): HoursExcResultMany => {
   try {
     return Result.ok(
       await prisma.openingHoursException.findMany({
-        where: {
-          doctorId,
-          ...filter,
-        },
+        where: filter,
         ...params.pagination,
         ...params.sort,
       }),
@@ -25,14 +18,11 @@ export const readMany = async (
   }
 };
 
-export const count = async (filter: HoursExcFilter, doctorId: number): CountResult => {
+export const count = async (filter: HoursExcFilter): CountResult => {
   try {
     return Result.ok(
       await prisma.openingHoursException.count({
-        where: {
-          doctorId,
-          ...filter,
-        },
+        where: filter,
       }),
     );
   } catch (err) {

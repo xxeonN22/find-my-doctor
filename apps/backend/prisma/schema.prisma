@@ -18,7 +18,7 @@ model User {
     userType UserType
     name     String
     surname  String
-    isGuest  Boolean @default(false)
+    isGuest  Boolean  @default(false)
 
     contact Contact[]
     address Address[]
@@ -40,6 +40,7 @@ model Contact {
     id Int @id @default(autoincrement())
 
     kind        ContactKind
+    contact     String
     description String?
 
     userId Int
@@ -89,6 +90,8 @@ model LikedDoctor {
     doctor    Doctor  @relation(fields: [doctorId], references: [id])
     patientId Int
     patient   Patient @relation(fields: [patientId], references: [id])
+
+    @@unique([doctorId, patientId])
 }
 
 model Doctor {
@@ -125,12 +128,14 @@ model DoctorService {
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    @@unique([serviceName, doctorId])
 }
 
 model DoctorStats {
     id Int @id @default(autoincrement())
 
-    rating Int
+    rating Float @default(0.0)
 
     doctorId Int    @unique
     doctor   Doctor @relation(fields: [doctorId], references: [id])
@@ -149,6 +154,8 @@ model Rating {
     doctor    Doctor  @relation(fields: [doctorId], references: [id])
     patientId Int
     patient   Patient @relation(fields: [patientId], references: [id])
+
+    @@unique([doctorId, patientId])
 }
 
 enum Day {
@@ -165,19 +172,21 @@ model OpeningHours {
     id Int @id @default(autoincrement())
 
     day  Day
-    from String
-    to   String
+    from DateTime
+    to   DateTime
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+    @@unique([day, doctorId])
 }
 
 model OpeningHoursException {
     id Int @id @default(autoincrement())
 
     date DateTime
-    from String?
-    to   String?
+    from DateTime?
+    to   DateTime?
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])

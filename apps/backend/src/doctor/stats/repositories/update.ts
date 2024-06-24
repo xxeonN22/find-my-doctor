@@ -1,7 +1,7 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { StatsUpdate } from "./types/data";
-import { GenericResult } from "../../../types/generic";
+import { GenericResult } from "@/types/generic";
 
 export const update = async (data: StatsUpdate, doctorId: number): GenericResult => {
   try {

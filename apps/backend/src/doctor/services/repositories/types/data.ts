@@ -1,6 +1,7 @@
 import { DoctorService } from "@prisma/client";
-import { DbResult, Sort } from "../../../../types/generic";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { DbResult } from "@/types/generic";
+import { Sort } from "@/types/data";
+import { PrismaPagination } from "@/utils/utils";
 
 export type ServiceCreate = {
   serviceName: string;
@@ -23,14 +24,14 @@ export type ServiceResult = DbResult<DoctorService>;
 export type ServiceResultMany = DbResult<DoctorService[]>;
 
 export type ServiceSort = {
-  orderBy?: {
-    serviceName?: Sort;
-    createdAt?: Sort;
-    duration?: Sort;
-  };
+  serviceName?: Sort;
+  createdAt?: Sort;
+  duration?: Sort;
 };
 
 export type ServiceParams = {
-  sort: ServiceSort;
+  sort?: {
+    orderBy?: ServiceSort;
+  };
   pagination?: PrismaPagination;
 };

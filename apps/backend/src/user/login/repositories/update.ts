@@ -1,5 +1,5 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
+import prisma from "@/client";
 import { LoginUpdateData, LoginUpdateResult } from "./types/data";
 
 export const update = async (data: LoginUpdateData, userId: number): LoginUpdateResult => {

@@ -9,7 +9,7 @@ const app: Express = express();
 
 if (process.env.NODE_ENV !== "production") {
   refParser.dereference("../../doc/api-doc/swagger.yaml").then((doc) => {
-    app.use("/api-doc", swaggerUi.serve, swaggerUi.setup(doc));
+    app.use("/", swaggerUi.serve, swaggerUi.setup(doc));
   });
 }
 

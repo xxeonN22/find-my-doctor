@@ -1,37 +1,36 @@
-import { Appointment } from "@prisma/client";
-import { DbResult, PatientName } from "../../../../types/generic";
-import { SortByPatient } from "../../../types/data";
-import { PrismaPagination } from "../../../../utils/repo.utils";
+import { Appointment, DoctorService } from "@prisma/client";
+import { DbResult } from "@/types/generic";
+import { FilterByIds, PatientName, PrismaSortByAppointment, SortByStartTime } from "@/types/data";
+import { PrismaPagination } from "@/utils/utils";
 
 export type AppointmentService = {
-  service: {
-    serviceName: string;
-    duration: number;
-    description: string | null;
-  };
+  service: Pick<DoctorService, "id" | "serviceName" | "duration" | "description">;
 };
 
 export type AppointmentRead = Omit<Appointment, "doctorId"> & AppointmentService & PatientName;
 
 export type AppointmentReadResult = DbResult<AppointmentRead>;
 
-export type AppointmentReadManyResult = DbResult<Appointment[]>;
+export type AppointmentReadManyResult = DbResult<AppointmentRead[]>;
 
-export type FilterByIds = {
-  id?: {
-    in: number[];
-  };
-};
+export type StartTimeFilter =
+  | {
+      startTime?: {
+        gt?: Date;
+        lt?: Date;
+      };
+    }
+  | undefined;
 
-export type AppointmentFilter = {
-  startTime?: {
-    gte?: Date;
-    lt?: Date;
-  };
-  deletedAt: null;
-} & FilterByIds;
+export type AppointmentFilter =
+  | ({
+      doctorId: number;
+      serviceName?: string;
+      deletedAt: null;
+    } & StartTimeFilter)
+  | FilterByIds;
 
-export type TimeSlotFilter = {
+export type TimeslotFilter = {
   doctorId: number;
   startTime?: {
     gte?: Date;
@@ -40,10 +39,12 @@ export type TimeSlotFilter = {
   deletedAt: null;
 };
 
-export type Filter = AppointmentFilter | TimeSlotFilter;
+export type Filter = AppointmentFilter | TimeslotFilter;
 
 export type AppointmentReadParams = {
-  sort: SortByPatient;
+  sort: {
+    orderBy?: PrismaSortByAppointment | SortByStartTime;
+  };
   pagination?: PrismaPagination;
 };
 
@@ -55,3 +56,16 @@ export type AppointmentUpdate = {
   notes?: string;
   serviceId?: number;
 }[];
+
+export type AppointmentDelete =
+  | {
+      id: {
+        in: number[];
+      };
+    }
+  | {
+      startTime: {
+        gt: Date;
+        lt: Date;
+      };
+    };

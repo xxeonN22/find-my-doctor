@@ -1,13 +1,12 @@
 import { Result } from "@badrap/result";
-import prisma from "../../../client";
-
+import prisma from "@/client";
 import {
   AppointmentReadManyResult,
   AppointmentFilter,
   AppointmentReadResult,
   AppointmentReadParams,
 } from "./types/data";
-import { CountResult } from "../../../types/generic";
+import { CountResult } from "@/types/generic";
 
 export const readMany = async (filter: AppointmentFilter, params: AppointmentReadParams): AppointmentReadManyResult => {
   try {
@@ -31,12 +30,13 @@ export const readMany = async (filter: AppointmentFilter, params: AppointmentRea
   }
 };
 
-export const read = async (id: number): AppointmentReadResult => {
+export const read = async (id: number, patientId: number): AppointmentReadResult => {
   try {
     return Result.ok(
       await prisma.appointment.findFirstOrThrow({
         where: {
           id,
+          patientId,
         },
         include: {
           doctor: {

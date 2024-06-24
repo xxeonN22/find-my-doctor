@@ -1,21 +1,21 @@
 import { z } from "zod";
-import { DivideByDate, SortOrder } from "./enum";
+import { DivideByDate, SortOrder } from "@/types/enum";
 
 export const sortOrderSchema = {
   order: z.nativeEnum(SortOrder).optional(),
 };
 
 export const idSchema = {
-  id: z.number().positive(),
+  id: z.coerce.number().int().nonnegative(),
 };
 
 export const idArrSchema = z.object({
-  ids: z.array(z.number().positive()),
+  ids: z.array(idSchema.id),
 });
 
 export const paginationSchema = {
-  page: z.number().positive().max(65536).optional(),
-  limit: z.number().positive().max(25).optional(),
+  page: z.coerce.number().int().nonnegative().max(65536).optional(),
+  limit: z.coerce.number().int().nonnegative().max(25).optional(),
 };
 
 export const divideSchema = {
