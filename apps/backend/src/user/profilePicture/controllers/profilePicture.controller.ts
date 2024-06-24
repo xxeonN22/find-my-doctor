@@ -1,16 +1,27 @@
 import { Request, Response } from "express";
 import { profilePictureRepository } from "../repositories/index";
-import { handleRepositoryErrors, parseRequest } from "../../../utils/utils";
-import { profilePictureRequestSchema, readProfilePitureRequestSchema } from "../../validation/validationSchemas";
+import { CredentialsError, authenticateUser, handleRepositoryErrors, parseRequest } from "@/utils/utils";
+import { profilePictureRequestSchema, readProfilePitureRequestSchema } from "@/user/validation/validationSchemas";
 
-const upoloadProfilePicture = async (req: Request, res: Response) => {
+const uploadProfilePicture = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined || user.login === null) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
   const request = await parseRequest(profilePictureRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
+  if (user.id !== request.params.userId) {
+    handleRepositoryErrors(new CredentialsError(), res);
+    return;
+  }
+
   const { file } = request;
-  if (!file) {
+  if (file === undefined) {
     res.status(400).send("No file uploaded.");
     return;
   }
@@ -20,12 +31,23 @@ const upoloadProfilePicture = async (req: Request, res: Response) => {
     handleRepositoryErrors(result.error, res);
     return;
   }
-  res.status(200).send("File uploaded");
+  res.status(200).send();
 };
 
 const deleteProfilePicture = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined || user.login === null) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
+    return;
+  }
+
   const request = await parseRequest(readProfilePitureRequestSchema, req, res);
   if (request === null) {
+    return;
+  }
+
+  if (user.id !== request.params.userId) {
+    handleRepositoryErrors(new CredentialsError(), res);
     return;
   }
 
@@ -34,7 +56,7 @@ const deleteProfilePicture = async (req: Request, res: Response) => {
     handleRepositoryErrors(result.error, res);
     return;
   }
-  res.status(204).send("Profile picture deleted");
+  res.status(200).send();
 };
 
 const getProfilePicture = async (req: Request, res: Response) => {
@@ -52,7 +74,7 @@ const getProfilePicture = async (req: Request, res: Response) => {
 };
 
 export const profilePictureController = {
-  upoloadProfilePicture,
+  uploadProfilePicture,
   deleteProfilePicture,
   getProfilePicture,
 };
