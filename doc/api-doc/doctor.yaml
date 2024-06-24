@@ -17,10 +17,10 @@ components:
             Pondelok,
             Utorok,
             Streda,
-            Štvrtok,
+            Stvrtok,
             Piatok,
             Sobota,
-            Nedeľa
+            Nedela
           ]
 
     DayRequired:

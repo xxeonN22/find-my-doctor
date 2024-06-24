@@ -159,13 +159,13 @@ model Rating {
 }
 
 enum Day {
-    MONDAY
-    TUESDAY
-    WEDNESDAY
-    THURSDAY
-    FRIDAY
-    SATURDAY
-    SUNDAY
+    Pondelok
+    Utorok
+    Streda
+    Stvrtok
+    Piatok
+    Sobota
+    Nedela
 }
 
 model OpeningHours {

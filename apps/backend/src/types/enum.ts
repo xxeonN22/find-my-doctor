@@ -12,10 +12,10 @@ export enum Day {
   Pondelok = "Pondelok",
   Utorok = "Utorok",
   Streda = "Streda",
-  Štvrtok = "Štvrtok",
+  Stvrtok = "Stvrtok",
   Piatok = "Piatok",
   Sobota = "Sobota",
-  Nedeľa = "Nedeľa",
+  Nedela = "Nedela",
 }
 
 export enum SortByRating {
