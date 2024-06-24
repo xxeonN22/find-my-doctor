@@ -111,12 +111,12 @@ export const updateLoginRequestSchema = z.object({
 export const profilePictureRequestSchema = z.object({
   file: z.any(),
   params: z.object({
-    userId: z.coerce.number().positive(),
+    userId: z.coerce.number().nonnegative(),
   }),
 });
 
 export const readProfilePitureRequestSchema = z.object({
   params: z.object({
-    userId: z.coerce.number().positive(),
+    userId: z.coerce.number().nonnegative(),
   }),
 });

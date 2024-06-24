@@ -23,7 +23,11 @@ export class BadRequestError extends Error {}
 export const handleRepositoryErrors = (e: Error, res: Response): void => {
   if (e instanceof PrismaClientKnownRequestError) {
     switch (e.code) {
+      case "P2001":
+        res.status(404).send();
+        return;
       case "P2002":
+      case "P2003":
         res.status(409).send();
         return;
       default:
