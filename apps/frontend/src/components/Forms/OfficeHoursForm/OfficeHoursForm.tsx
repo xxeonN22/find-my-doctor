@@ -31,7 +31,7 @@ function OfficeHoursForm({ aboveFormChildren, underFormChildren }: OfficeHoursIn
           <DayInputs day="Pondelok" />
           <DayInputs day="Utorok" />
           <DayInputs day="Streda" />
-          <DayInputs day="Štvrtok" />
+          <DayInputs day="Stvrtok" />
           <DayInputs day="Piatok" />
         </div>
       </Form>

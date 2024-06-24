@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import CardContainer from "@/components/CardContainer/CardContainer";
 import OfficeHoursForm from "@/components/Forms/OfficeHoursForm/OfficeHoursForm";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import Modal from "@/components/Modal/Modal";
 import { BasicDatePicker } from "@/components/DatePickers/BasicDatePicker";
 
 const OfficeHours = () => {
+  const [newException, setNewException] = useState(false);
   const mockUpAbsents = ["1", "2", "3"];
   const dateDisplay = (date: Date | undefined) => date;
   return (
@@ -21,7 +22,7 @@ const OfficeHours = () => {
                 <AbsentCard key={data} startDate="1.1.2024" endDate="1.8.2024" />
               ))}
               <div>
-                <Modal trigger={<Button>Pridať termín</Button>}>
+                <Modal open={newException} onOpenChange={() => setNewException(false)}>
                   <p>Začiatk</p>
                   <BasicDatePicker date={new Date()} setDate={dateDisplay} />
                   <p>Koniec</p>
@@ -30,6 +31,7 @@ const OfficeHours = () => {
                     <Button>Potvrdiť pridanie</Button>
                   </div>
                 </Modal>
+                <Button onClick={() => setNewException(true)}>Pridať termín</Button>
               </div>
             </AccordionContent>
           </AccordionItem>
