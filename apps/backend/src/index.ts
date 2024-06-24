@@ -5,7 +5,7 @@ dotenv.config();
 
 const app = createServer();
 
-app.listen(process.env.BE_PORT, () => {
+app.listen(process.env.PORT, () => {
   // eslint-disable-next-line no-console
-  console.log(`API listening on port ${process.env.BE_PORT}`);
+  console.log(`API listening on port ${process.env.PORT}`);
 });

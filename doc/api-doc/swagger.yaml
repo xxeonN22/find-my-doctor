@@ -97,5 +97,8 @@ paths:
   /doctor/search:
     $ref: 'doctor.yaml#/paths/search'
 
-  /data/enum/{name}/{locale}:
-    $ref: 'general.yaml#/paths/data~1enum'
+  /user/{id}/profile-picture:
+    $ref: 'general.yaml#/paths/profile-picture'
+
+  # /data/enum/{name}/{locale}:
+  #   $ref: 'general.yaml#/paths/data~1enum'
