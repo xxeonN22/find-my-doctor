@@ -38,15 +38,13 @@ interface PasswordFormProps {
 }
 
 function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProps): React.JSX.Element {
-  const [showPassword, setShowPassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState(false);
+  const [newPassword, setNewPassword] = useState(false);
+  const [newPasswordConfirm, setNewPasswordConfirm] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
-
-  const handlePasswordShow = () => {
-    setShowPassword((prev) => !prev);
-  };
 
   const inputStyleClass = "w-full border-gray-300";
 
@@ -65,12 +63,7 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Nové prihlasovacie meno</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      )}
+                      <Input className={inputStyleClass} {...field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -84,11 +77,11 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Aktuálne heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      <Input className={inputStyleClass} type={currentPassword ? "text" : "password"} {...field} />
+                      {currentPassword ? (
+                        <EyeOpenIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
                       ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                        <EyeClosedIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
                       )}
                     </div>
                   </FormControl>
@@ -104,11 +97,11 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Nové heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      <Input className={inputStyleClass} type={newPassword ? "text" : "password"} {...field} />
+                      {newPassword ? (
+                        <EyeOpenIcon className="cursor-pointer" onClick={() => setNewPassword((prev) => !prev)} />
                       ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                        <EyeClosedIcon className="cursor-pointer" onClick={() => setNewPassword((prev) => !prev)} />
                       )}
                     </div>
                   </FormControl>
@@ -124,11 +117,17 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Znova Heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                      <Input className={inputStyleClass} type={newPasswordConfirm ? "text" : "password"} {...field} />
+                      {newPasswordConfirm ? (
+                        <EyeOpenIcon
+                          className="cursor-pointer"
+                          onClick={() => setNewPasswordConfirm((prev) => !prev)}
+                        />
                       ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
+                        <EyeClosedIcon
+                          className="cursor-pointer"
+                          onClick={() => setNewPasswordConfirm((prev) => !prev)}
+                        />
                       )}
                     </div>
                   </FormControl>
