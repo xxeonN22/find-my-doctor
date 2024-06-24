@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -23,12 +23,10 @@ const formSchema = z
       .string({ message: "Toto pole je povinné" })
       .min(1, "Email je povinný")
       .refine(isEmail, "Emailová adresa je neplatná"),
-    emailDescription: z.string(),
     contact: z
       .string({ message: "Toto pole je povinné" })
       .min(1, "Telefón je povinný")
       .refine(isMobilePhone, "Telefónne číslo je neplatné"),
-    contactDescription: z.string(),
     state: z.string({ message: "Toto pole je povinné" }).min(1, "Štát je povinný"),
     city: z.string({ message: "Toto pole je povinné" }).min(1, "Mesto je povinné"),
     street: z.string({ message: "Toto pole je povinné" }).min(1, "Ulica je povinná"),
@@ -38,8 +36,7 @@ const formSchema = z
       .refine((val) => isPostalCode(val, "any"), {
         message: "Zip kód je neplatný",
       }),
-    adress: z.string({ message: "Toto pole je povinné" }).min(1, "Adresa je povinná"),
-    info: z.string(),
+    address: z.string({ message: "Toto pole je povinné" }).min(1, "Adresa je povinná"),
     focus: z.string({ message: "Toto pole je povinné" }),
     username: z
       .string({ message: "Toto pole je povinné" })
@@ -65,10 +62,7 @@ function DoctorForm(): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      info: "",
       degreeAfter: "",
-      emailDescription: "",
-      contactDescription: "",
     },
   });
 
@@ -89,11 +83,11 @@ function DoctorForm(): React.JSX.Element {
         street: values.street,
         zip: values.zip,
         isMain: true,
-        info: values.info,
+        info: "",
       },
       contacts: [
-        { kind: "PHONE", contact: values.contact, description: values.contactDescription },
-        { kind: "EMAIL", contact: values.email, description: values.emailDescription },
+        { kind: "PHONE", contact: values.contact, description: "" },
+        { kind: "EMAIL", contact: values.email, description: "" },
       ],
     };
     return BErequestBody;
@@ -174,36 +168,10 @@ function DoctorForm(): React.JSX.Element {
             />
 
             <FormField
-              name="emailDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Poznámka k emailu</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
               name="contact"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Kontakt</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="contactDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Poznámka ku kontaktu</FormLabel>
                   <FormControl>
                     <Input className={inputStyleClass} {...field} />
                   </FormControl>
@@ -218,18 +186,24 @@ function DoctorForm(): React.JSX.Element {
                 <FormItem>
                   <FormLabel>Špecializácia</FormLabel>
                   <FormControl>
-                    <Select>
-                      <SelectTrigger className={inputStyleClass}>
-                        <SelectValue placeholder="Vyberte špecializáciu" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {fakeFocusFromBE.map((focus) => (
-                          <SelectItem key={focus} value={focus}>
-                            {focus}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Controller
+                      name="focus"
+                      control={form.control}
+                      render={({ field }) => (
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger className={inputStyleClass}>
+                            <SelectValue placeholder="Vyberte špecializáciu" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {fakeFocusFromBE.map((focus) => (
+                              <SelectItem key={focus} value={focus}>
+                                {focus}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -267,6 +241,45 @@ function DoctorForm(): React.JSX.Element {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Ulica</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="address"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Adresa</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="zip"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>ZIP</FormLabel>
+                  <FormControl>
+                    <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="username"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Prihlasovacie meno</FormLabel>
                   <FormControl>
                     <Input className={inputStyleClass} {...field} />
                   </FormControl>
