@@ -28,7 +28,7 @@ export const registerDoctorRequestSchema = z.object({
       city: z.string().min(1).max(255),
       street: z.string().min(1).max(255),
       zip: z.string().min(4).max(16),
-      isMain: z.coerce.boolean(),
+      isMain: z.coerce.boolean().optional(),
       info: z.string().min(3).max(255).optional(),
     }),
     contacts: z.array(

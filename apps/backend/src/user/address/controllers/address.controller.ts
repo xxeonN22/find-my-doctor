@@ -34,6 +34,7 @@ const createAddresses = async (req: Request, res: Response) => {
   const data: AddressCreate = request.body.map((body) => ({
     userId: user.id,
     ...body,
+    isMain: body.isMain ?? false,
     info: body.info ?? null,
   }));
 
