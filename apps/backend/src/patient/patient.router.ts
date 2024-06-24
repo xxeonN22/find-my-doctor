@@ -7,20 +7,20 @@ export const PatientRouter = Router();
 
 PatientRouter.get("/", patientAuthController.readPatient);
 PatientRouter.put("/", patientAuthController.updatePatient);
-PatientRouter.delete("/", patientAuthController.deletePatient);
+PatientRouter.post("/delete", patientAuthController.deletePatient);
 
 PatientRouter.post("/register", patientAuthController.registerPatient);
 
 PatientRouter.get("/appointments", patientAppointmentsController.readAppointments);
 PatientRouter.post("/appointments", patientAppointmentsController.createAppointment);
-PatientRouter.delete("/appointments", patientAppointmentsController.deleteAppointments);
+PatientRouter.post("/appointments/delete", patientAppointmentsController.deleteAppointments);
 
 PatientRouter.get("appointments/:id", patientAppointmentsController.readAppointment);
 PatientRouter.delete("appointments/:id", patientAppointmentsController.deleteAppointment);
 
 PatientRouter.get("/ratings", patientRatingsController.readRatings);
 PatientRouter.post("/ratings", patientRatingsController.createRating);
-PatientRouter.delete("/ratings", patientRatingsController.deleteRatings);
+PatientRouter.post("/ratings/delete", patientRatingsController.deleteRatings);
 
 PatientRouter.get("/ratings/:id", patientRatingsController.readRatings);
 PatientRouter.put("/ratings/:id", patientRatingsController.updateRating);

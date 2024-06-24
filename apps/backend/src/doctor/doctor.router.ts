@@ -18,21 +18,21 @@ DoctorRouter.post("/register", doctorAuthController.registerDoctor);
 DoctorRouter.get("/hours", doctorHoursController.readHours);
 DoctorRouter.post("/hours", doctorHoursController.createHours);
 DoctorRouter.put("/hours", doctorHoursController.updateHours);
-DoctorRouter.delete("/hours", doctorHoursController.deleteHours);
+DoctorRouter.post("/hours/delete", doctorHoursController.deleteHours);
 
 DoctorRouter.get("/hours/exceptions", doctorHoursExcController.readHoursExceptions);
 DoctorRouter.post("/hours/exceptions", doctorHoursExcController.createHoursExceptions);
 DoctorRouter.put("/hours/exceptions", doctorHoursExcController.updateHoursExceptions);
-DoctorRouter.delete("/hours/exceptions", doctorHoursExcController.deleteHoursExceptions);
+DoctorRouter.post("/hours/exceptions/delete", doctorHoursExcController.deleteHoursExceptions);
 
 DoctorRouter.get("/appointments", doctorAppointmentsController.readAppointments);
 DoctorRouter.put("/appointments", doctorAppointmentsController.updateAppointments);
-DoctorRouter.delete("/appointments", doctorAppointmentsController.deleteAppointments);
+DoctorRouter.post("/appointments/delete", doctorAppointmentsController.deleteAppointments);
 
 DoctorRouter.get("/services", doctorServicesController.readServices);
 DoctorRouter.post("/services", doctorServicesController.createServices);
 DoctorRouter.put("/services", doctorServicesController.updateServices);
-DoctorRouter.delete("/services", doctorServicesController.deleteAppointments);
+DoctorRouter.post("/services/delete", doctorServicesController.deleteAppointments);
 
 DoctorRouter.get("/ratings", doctorRatingsController.readRatings);
 

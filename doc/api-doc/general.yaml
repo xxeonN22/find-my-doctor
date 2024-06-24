@@ -576,26 +576,27 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/IdContactRequired'
-    delete:
-      summary: Deletes contacts for logged in `user`
-      tags:
-      - doctor
-      - doctor-private
-      - patient
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/IdArray'
-        "200":
-          description: Contacts successfuly deleted
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
-        "404":
-          description: Contacts with some of the Ids not found, the rest were deleted
+  contacts/delete:
+    post:
+    summary: Deletes contacts for logged in `user`
+    tags:
+    - doctor
+    - doctor-private
+    - patient
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/IdArray'
+      "200":
+        description: Contacts successfuly deleted
+      "400":
+        description: Bad request
+      "401":
+        description: Did not receive session Id, could not authenticate user
+      "404":
+        description: Contacts with some of the Ids not found, the rest were deleted
 
   addresses:
     summary: Endpoint for addresses of currently logged in `user`
@@ -700,7 +701,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/IdAddressRequired'
-    delete:
+  addresses/delete:
+    post:
       summary: Deletes addresses for logged in `user`
       tags:
       - doctor
@@ -720,7 +722,7 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Addresses with some of the Ids not found, the rest were deleted
-
+  
   data/enum:
     get:
       summary: Fetches available valid values of an enum `name` and it's translation in `locale`

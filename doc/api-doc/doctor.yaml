@@ -456,7 +456,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  auth/delete:
+    post:
       summary: Deletes logged in doctor
       tags:
       - doctor
@@ -549,7 +550,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  auth/hours/delete:
+    post:
       summary: Deletes opening hours
       tags:
         - doctor
@@ -567,6 +569,7 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+
   auth/hours/exceptions:
     get:
       summary: Fetches opening hours exceptions of logged in doctor
@@ -659,7 +662,8 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Exceptions with some of the Ids not found, the rest were updated
-    delete:
+  auth/hours/exceptions/delete:
+    post:
       summary: Deletes opening hours
       tags:
         - doctor
@@ -679,6 +683,7 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Exceptions with some of the Ids not found, the rest were deleted
+
   auth/appointments:
     get:
       summary: Fetches appointments of currently logged in doctor
@@ -746,7 +751,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  auth/appointments/delete:
+    post:
       summary: Deletes appointments
       description: Either use one or the other, otherwise `ids` will be preffered
       tags:
@@ -852,7 +858,8 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Services with some of the Ids found, the rest were updated
-    delete:
+  auth/services/delete:
+    post:
       summary: Deletes services of logged in doctor
       tags:
         - doctor

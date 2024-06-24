@@ -196,7 +196,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  patient/delete:
+    post:
       summary: Deletes logged in patient
       tags:
         - patient
@@ -213,6 +214,7 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+
   appointments:
     get:
       summary: Fetches patient's appointments with optional filters and ordering
@@ -279,7 +281,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  appointments/delete:
+    post:
       summary: Deletes multiple appointments by id
       tags:
         - patient
@@ -299,7 +302,7 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Appointments with some of the Ids not found, the rest were deleted
-  appointments_id:
+  appointments/id:
     get:
       summary: Fetches appointment by id
       tags:
@@ -399,7 +402,8 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    delete:
+  ratings/delete:
+    post:
       summary: Deletes multiple ratings by id
       tags:
         - patient
@@ -419,7 +423,7 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Ratings with some of the Ids not found, the rest were deleted
-  ratings_id:
+  ratings/id:
     get:
       summary: Fetches rating by id
       tags:
@@ -582,7 +586,7 @@ paths:
                 $ref: '#/components/schemas/AppointmentResponseAsGuest'
         "400":
           description: Bad request
-  guest/appointments_id:
+  guest/appointments/id:
     get:
       summary: Fetches appointment by id
       tags:
