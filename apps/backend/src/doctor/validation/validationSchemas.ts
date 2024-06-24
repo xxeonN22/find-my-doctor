@@ -13,7 +13,7 @@ export const registerDoctorRequestSchema = z.object({
     doctor: z.object({
       focus: z.string().min(1).max(255),
       degreeBefore: z.string().min(1).max(255),
-      degreeAfter: z.string().min(1).max(255).optional(),
+      degreeAfter: z.string().max(255).optional(),
     }),
     user: z.object({
       name: z.string().min(1).max(255),
@@ -47,7 +47,7 @@ export const updateDoctorRequestSchema = z.object({
       .object({
         focus: z.string().min(1).max(255).optional(),
         degreeBefore: z.string().min(1).max(255).optional(),
-        degreeAfter: z.string().min(1).max(255).optional(),
+        degreeAfter: z.string().max(255).optional(),
       })
       .optional(),
     user: z
