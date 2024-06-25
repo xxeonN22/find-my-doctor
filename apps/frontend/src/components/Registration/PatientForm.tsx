@@ -1,16 +1,15 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { Dispatch, SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import isEmail from "validator/lib/isEmail";
 import isMobilePhone from "validator/lib/isMobilePhone";
 
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
-
 import { Card } from "@/components/ui/card";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import InputPassword from "@/components/Input/InputPassword";
 
 const formSchema = z
   .object({
@@ -49,8 +48,6 @@ interface PatientFormProps {
 }
 
 function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
-  const [showPassword, setShowPassword] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -65,10 +62,6 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
       contactDescription: "",
     },
   });
-
-  const handlePasswordShow = () => {
-    setShowPassword((prev) => !prev);
-  };
 
   const inputStyleClass = "w-[365px] sm:w-60 border-gray-300";
 
@@ -189,12 +182,7 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
                   <FormLabel>Heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -209,12 +197,7 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
                   <FormLabel>Potvrdenie hesla</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />

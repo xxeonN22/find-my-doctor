@@ -1,12 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
-
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import InputPassword from "@/components/Input/InputPassword";
 
 const formSchema = z
   .object({
@@ -24,9 +22,6 @@ interface DeleteFormProps {
 }
 
 function DeleteAccountForm({ aboveFormChildren, underFormChildren }: DeleteFormProps): React.JSX.Element {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -55,12 +50,7 @@ function DeleteAccountForm({ aboveFormChildren, underFormChildren }: DeleteFormP
                   <FormLabel>Heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                      {showPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={() => setShowPassword((prev) => !prev)} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={() => setShowPassword((prev) => !prev)} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -74,18 +64,7 @@ function DeleteAccountForm({ aboveFormChildren, underFormChildren }: DeleteFormP
                   <FormLabel>Potvrdiť heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={showConfirmPassword ? "text" : "password"} {...field} />
-                      {showConfirmPassword ? (
-                        <EyeOpenIcon
-                          className="cursor-pointer"
-                          onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        />
-                      ) : (
-                        <EyeClosedIcon
-                          className="cursor-pointer"
-                          onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />
