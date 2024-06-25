@@ -2,17 +2,17 @@ import React from "react";
 import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-function DayInputs({ day }: { day: string }): React.JSX.Element {
+function DayInputs({ day, readOnly }: { day: string; readOnly: boolean }): React.JSX.Element {
   return (
     <div className="flex gap-12">
       <h2 className="w-10">{day}</h2>
       <FormField
-        name={`${day}start`}
+        name={`${day.toLocaleLowerCase()}StartDay`}
         render={({ field }) => (
           <FormItem>
             <FormLabel>Začiatok prac. doby</FormLabel>
             <FormControl>
-              <Input {...field} />
+              <Input disabled={readOnly} {...field} />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -20,12 +20,12 @@ function DayInputs({ day }: { day: string }): React.JSX.Element {
       />
 
       <FormField
-        name={`${day}end`}
+        name={`${day.toLocaleLowerCase()}EndDay`}
         render={({ field }) => (
           <FormItem>
             <FormLabel>Koniec prac. doby</FormLabel>
             <FormControl>
-              <Input {...field} />
+              <Input disabled={readOnly} {...field} />
             </FormControl>
             <FormMessage />
           </FormItem>

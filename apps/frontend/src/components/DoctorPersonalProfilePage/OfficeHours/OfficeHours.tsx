@@ -38,7 +38,10 @@ const OfficeHours = () => {
         </Accordion>
         <OfficeHoursForm
           aboveFormChildren={
-            <h1 className="mb-5 text-gray-400">Upravte svoje ordinačné hodiny a následne zmenu potvrdte</h1>
+            <h1 className="mb-5 text-gray-400">
+              Upravte svoje ordinačné hodiny a následne zmenu potvrdte. Zadajte čas vo formáte hh:mm, ak ste v daný deň
+              neprítom pole nechajte prázdne. Ak vyplníte začiatok ale nie koniec alebo opačne, doplní sa 0:00
+            </h1>
           }
           underFormChildren={
             <div className="mt-5">
