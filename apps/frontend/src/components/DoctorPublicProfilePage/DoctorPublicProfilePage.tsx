@@ -64,7 +64,7 @@ const DoctorPublicProfilePage = () => {
   return (
     <div className="flex flex-col gap-10 ">
       <Modal open={openUnregistered} onOpenChange={() => setOpenUnregistered(!openUnregistered)}>
-        <UnregisteredPatientForm closeModal={() => setOpenUnregistered(false)} />
+        <UnregisteredPatientForm />
       </Modal>
       <div className="flex justify-center">
         <DoctorInfo />
