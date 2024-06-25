@@ -168,6 +168,11 @@ components:
             doctor:
               type: object
               properties:
+                user:
+                  type: object
+                  properties:
+                    address:
+                      $ref: 'general.yaml#/components/schemas/AddressRequired'
                 stats:
                   type: object
                   properties:
