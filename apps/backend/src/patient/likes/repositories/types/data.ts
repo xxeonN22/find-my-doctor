@@ -14,7 +14,7 @@ export type LikesResult = LikedDoctor & {
   };
 };
 
-export type LikesReadResult = DbResult<LikesResult>;
+export type LikesReadResult = DbResult<LikedDoctor>;
 
 export type LikesReadManyResult = DbResult<LikesResult[]>;
 
