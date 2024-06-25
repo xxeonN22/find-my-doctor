@@ -20,6 +20,10 @@ function Login(): React.JSX.Element {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      username: "",
+      password: "",
+    },
   });
 
   const handlePasswordShow = () => {

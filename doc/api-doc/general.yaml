@@ -91,7 +91,7 @@ components:
       enum: [before, after]
 
 
-    DatesBase:
+    Dates:
       type: object
       properties:
         createdAt:
@@ -103,16 +103,6 @@ components:
       required:
         - createdAt
         - updatedAt
-
-    DatesAll:
-      allOf:
-        - $ref: '#/components/schemas/DatesBase'
-        - type: object
-          properties:
-            deletedAt:
-              type: string
-              format: date-time
-
 
     DoctorId:
       type: object
@@ -294,7 +284,6 @@ components:
         - city
         - street
         - zip
-        - isMain
     
     IdAddress:
       allOf:
@@ -305,6 +294,9 @@ components:
       allOf:
       - $ref: '#/components/schemas/Id'
       - $ref: '#/components/schemas/AddressRequired'
+      - type: object
+        required:
+        - isMain
 
 
     Appointment:
@@ -333,7 +325,7 @@ components:
     AppointmentResponse:
       allOf:
         - $ref: '#/components/schemas/AppointmentRequired'
-        - $ref: '#/components/schemas/DatesAll'
+        - $ref: '#/components/schemas/Dates'
 
 
     Rating:
@@ -432,7 +424,7 @@ paths:
   ##### AUTH
   login:
     get:
-      summary: Fetches `username` of logged in users
+      summary: Fetches `username` of logged in user
       tags:
       - auth
       responses:
@@ -569,13 +561,23 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Contacts with some of the Ids not found, the rest were updated. Returns updated contacts
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/IdContactRequired'
+          description: Contacts with some of the Ids not found
+  contacts/id:
+    delete:
+      summary: Deletes contact with `id` for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      responses:
+        "200":
+          description: Contact successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Contact not found
   contacts/delete:
     post:
       summary: Deletes contacts for logged in `user`
@@ -695,13 +697,23 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Addresses with some of the Ids not found, the rest were updated, returns updated addresses
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/IdAddressRequired'
+          description: Addresses with some of the Ids not found
+  addresses/id:
+    delete:
+      summary: Deletes address with `id` for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      responses:
+        "200":
+          description: Address successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Address not found
   addresses/delete:
     post:
       summary: Deletes addresses for logged in `user`
@@ -715,6 +727,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/IdArray'
+      responses:
         "200":
           description: Addresses successfuly deleted
         "400":

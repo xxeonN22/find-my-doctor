@@ -17,12 +17,18 @@ paths:
 
   /{user}/contacts:
     $ref: 'general.yaml#/paths/contacts'
-  /{user}/contacts/delete:
-    $ref: 'general.yaml#/paths/contacts~1delete'
+  /{user}/contacts/{id}:
+    $ref: 'general.yaml#/paths/contacts~1id'
+  # ? not used on FE
+  # /{user}/contacts/delete:
+  #   $ref: 'general.yaml#/paths/contacts~1delete'
   /{user}/addresses:
     $ref: 'general.yaml#/paths/addresses'
-  /{user}/addresses/delete:
-    $ref: 'general.yaml#/paths/addresses~1delete'
+  /{user}/addresses/{id}:
+    $ref: 'general.yaml#/paths/addresses~1id'
+  # ? not used on FE
+  # /{user}/addresses/delete:
+  #   $ref: 'general.yaml#/paths/addresses~1delete'
 
   ##### PATIENT
   /patient/register:
@@ -33,28 +39,31 @@ paths:
     $ref: 'patient.yaml#/paths/patient~1delete'
   /patient/appointments:
     $ref: 'patient.yaml#/paths/appointments'
-  /patient/appointments/delete:
-    $ref: 'patient.yaml#/paths/appointments~1delete'
+  # ? not used on FE
+  # /patient/appointments/delete:
+  #   $ref: 'patient.yaml#/paths/appointments~1delete'
   /patient/appointments/{id}:
     $ref: 'patient.yaml#/paths/appointments~1id'
   /patient/ratings:
     $ref: 'patient.yaml#/paths/ratings'
-  /patient/ratings/delete:
-    $ref: 'patient.yaml#/paths/ratings~1delete'
+  # /patient/ratings/delete:
+  #   $ref: 'patient.yaml#/paths/ratings~1delete'
   /patient/ratings/{id}:
     $ref: 'patient.yaml#/paths/ratings~1id'
   /patient/likes:
     $ref: 'patient.yaml#/paths/likes'
-  /patient/likes/{id}:
-    $ref: 'patient.yaml#/paths/likes~1id'
-  /patient/likes/delete:
-    $ref: 'patient.yaml#/paths/likes~1delete'
+  /patient/likes/{doctorId}:
+    $ref: 'patient.yaml#/paths/likes~1doctorId'
+  # ? not used on FE
+  # /patient/likes/delete:
+  #   $ref: 'patient.yaml#/paths/likes~1delete'
 
   ##### GUEST
   /guest/appointments:
     $ref: 'patient.yaml#/paths/guest~1appointments'
-  /guest/appointments/{id}:
-    $ref: 'patient.yaml#/paths/guest~1appointments~1id'
+  # ? not used on FE
+  # /guest/appointments/{id}:
+  #   $ref: 'patient.yaml#/paths/guest~1appointments~1id'
 
   ##### DOCTOR PERSONAL PAGE
   /doctor/register:
@@ -69,16 +78,22 @@ paths:
     $ref: 'doctor.yaml#/paths/auth~1hours~1delete'
   /doctor/hours/exceptions:
     $ref: 'doctor.yaml#/paths/auth~1hours~1exceptions'
-  /doctor/hours/exceptions/delete:
-    $ref: 'doctor.yaml#/paths/auth~1hours~1exceptions~1delete'
+  /doctor/hours/exceptions/{id}:
+    $ref: 'doctor.yaml#/paths/auth~1hours~1exceptions~1id'
+  # ? not used on FE
+  # /doctor/hours/exceptions/delete:
+  #   $ref: 'doctor.yaml#/paths/auth~1hours~1exceptions~1delete'
   /doctor/appointments:
     $ref: 'doctor.yaml#/paths/auth~1appointments'
   /doctor/appointments/delete:
     $ref: 'doctor.yaml#/paths/auth~1appointments~1delete'
   /doctor/services:
     $ref: 'doctor.yaml#/paths/auth~1services'
-  /doctor/services/delete:
-    $ref: 'doctor.yaml#/paths/auth~1services~1delete'
+  /doctor/services/{id}:
+    $ref: 'doctor.yaml#/paths/auth~1services~1id'
+  # ? not used on FE
+  # /doctor/services/delete:
+  #   $ref: 'doctor.yaml#/paths/auth~1services~1delete'
   /doctor/ratings:
     $ref: 'doctor.yaml#/paths/auth~1ratings'
 
@@ -105,3 +120,7 @@ paths:
 
   /data/enum/{name}/{locale}:
     $ref: 'general.yaml#/paths/data~1enum'
+  /data/focus:
+    $ref: 'doctor.yaml#/paths/focus'
+  /data/city:
+    $ref: 'doctor.yaml#/paths/city'

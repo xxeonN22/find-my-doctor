@@ -31,6 +31,17 @@ components:
     PatientGetResponse:
       allOf:
         - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+        - type: object
+          properties:
+            login:
+              type: object
+              properties:
+                username:
+                  type: string
+              required:
+              - username
+          required:
+          - login
 
     PatientUpdateResponse:
       allOf:
@@ -47,6 +58,17 @@ components:
       - login
 
 
+    Appointment:
+      type: object
+      properties:
+        startTime:
+          type: string
+          format: date-time
+        met:
+          type: boolean
+        notes:
+          type: string
+
     AppointmentCreate:
       allOf:
         - type: object
@@ -58,11 +80,10 @@ components:
           required:
           - doctorId
           - serviceId
-        - $ref: 'general.yaml#/components/schemas/Appointment'
+        - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
           - startTime
-          - endTime
     
     AppointmentCreateAsGuest:
       allOf:
@@ -82,11 +103,11 @@ components:
           - doctorId
           - serviceId
           - contacts
-        - $ref: 'general.yaml#/components/schemas/Appointment'
+          - patient
+        - $ref: '#/components/schemas/Appointment'
         - type: object
           required:
           - startTime
-          - endTime
 
     AppointmentResponse:
       allOf:
@@ -135,7 +156,7 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Rating'
-        - $ref: 'general.yaml#/components/schemas/DatesBase'
+        - $ref: 'general.yaml#/components/schemas/Dates'
         - $ref: 'general.yaml#/components/schemas/DoctorName'
     
     LikesResponse:
@@ -306,6 +327,7 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+  # ? not used on FE
   appointments/delete:
     post:
       summary: Deletes multiple appointments by id
@@ -405,28 +427,30 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
-    post:
-      summary: Creates single rating with doctor
-      tags:
-      - patient
-      - rating
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RatingCreate'
-      responses:
-        "201":
-          description: Rating successfuly created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/RatingResponse'
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
+    # ? not used on FE
+    # post:
+    #   summary: Creates single rating with doctor
+    #   tags:
+    #   - patient
+    #   - rating
+    #   requestBody:
+    #     required: true
+    #     content:
+    #       application/json:
+    #         schema:
+    #           $ref: '#/components/schemas/RatingCreate'
+    #   responses:
+    #     "201":
+    #       description: Rating successfuly created
+    #       content:
+    #         application/json:
+    #           schema:
+    #             $ref: '#/components/schemas/RatingResponse'
+    #     "400":
+    #       description: Bad request
+    #     "401":
+    #       description: Did not receive session Id, could not authenticate user
+  # ? not used on FE
   ratings/delete:
     post:
       summary: Deletes multiple ratings by id
@@ -467,44 +491,45 @@ paths:
           description: Did not receive session Id, could not authenticate user
         "404":
           description: Rating with this Id not found
-    put:
-      summary: Updates rating by id
-      tags:
-        - patient
-        - rating
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: 'general.yaml#/components/schemas/Rating'
-      responses:
-        "200":
-          description: Updates rating by id
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/RatingResponse'
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
-        "404":
-          description: Rating with this Id not found
-    delete:
-      summary: Deletes rating by id
-      tags:
-        - patient
-        - rating
-      responses:
-        "200":
-          description: Rating successfuly deleted
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
-        "404":
-          description: Rating with this Id not found
+    # ? not used on FE
+    # put:
+    #   summary: Updates rating by id
+    #   tags:
+    #     - patient
+    #     - rating
+    #   requestBody:
+    #     required: true
+    #     content:
+    #       application/json:
+    #         schema:
+    #           $ref: 'general.yaml#/components/schemas/Rating'
+    #   responses:
+    #     "200":
+    #       description: Updates rating by id
+    #       content:
+    #         application/json:
+    #           schema:
+    #             $ref: '#/components/schemas/RatingResponse'
+    #     "400":
+    #       description: Bad request
+    #     "401":
+    #       description: Did not receive session Id, could not authenticate user
+    #     "404":
+    #       description: Rating with this Id not found
+    # delete:
+    #   summary: Deletes rating by id
+    #   tags:
+    #     - patient
+    #     - rating
+    #   responses:
+    #     "200":
+    #       description: Rating successfuly deleted
+    #     "400":
+    #       description: Bad request
+    #     "401":
+    #       description: Did not receive session Id, could not authenticate user
+    #     "404":
+    #       description: Rating with this Id not found
 
   likes:
     get:
@@ -555,8 +580,41 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+  likes/doctorId:
     post:
-      summary: Adds doctors to liked
+      summary: Adds doctor to liked
+      tags:
+        - patient
+      responses:
+        "201":
+          description: Doctor successfuly added to liked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LikesResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "409":
+          description: Doctor with this id is already in patient's liked doctors
+    delete:
+      summary: Removes doctor with id from liked doctors of logged in patient
+      tags:
+        - patient
+      responses:
+        "200":
+          description: Successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Doctor not found
+  # ? not used on FE
+  likes/delete:
+    post:
+      summary: Deletes doctors from liked of logged in patient
       tags:
         - patient
       requestBody:
@@ -593,38 +651,8 @@ paths:
         "400":
           description: Bad request
         "401":
-          description: Did not receive session Id, could not authenticate user
-    delete:
-      summary: Removes doctor with id from liked doctors of logged in patient
-      tags:
-        - patient
-      responses:
-        "200":
-          description: Successfuly deleted
-        "400":
-          description: Bad request
-        "401":
-          description: Did not receive session Id, could not authenticate user
-        "404":
-          description: Doctor not found
-  likes/delete:
-    post:
-      summary: Deletes doctors from liked of logged in patient
-      tags:
-        - patient
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: 'general.yaml#/components/schemas/IdArray'
-      responses:
-        "201":
-          description: Doctors successfuly added to liked
-        "400":
-          description: Bad request
-        "401":
           description: Did not receive session Id, could not authenticate
+
   guest/appointments:
     post:
       summary: Creates appointment with doctor as a guest
@@ -646,6 +674,8 @@ paths:
                 $ref: '#/components/schemas/AppointmentResponseAsGuest'
         "400":
           description: Bad request
+
+  # ? not used on FE
   guest/appointments/id:
     get:
       summary: Fetches appointment by id
