@@ -713,7 +713,7 @@ paths:
       - $ref: 'general.yaml#/components/parameters/Limit'
       - in: query
         name: service
-        description: Fetch only appointments that have this service id
+        description: Fetch only appointments that have this service name
         schema:
           type: number
       responses:
