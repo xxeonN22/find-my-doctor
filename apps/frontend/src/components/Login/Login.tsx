@@ -1,14 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 
 import { Card } from "@/components/ui/card";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import InputPassword from "@/components/Input/InputPassword";
 
 const formSchema = z.object({
   username: z.string({ message: "Toto pole je povinné" }).min(1, { message: "Prihlasovacie meno je povinné" }),
@@ -16,8 +15,6 @@ const formSchema = z.object({
 });
 
 function Login(): React.JSX.Element {
-  const [showPassword, setShowPassword] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -25,10 +22,6 @@ function Login(): React.JSX.Element {
       password: "",
     },
   });
-
-  const handlePasswordShow = () => {
-    setShowPassword((prev) => !prev);
-  };
 
   const onSubmit = (values: z.infer<typeof formSchema>) => values;
 
@@ -57,12 +50,7 @@ function Login(): React.JSX.Element {
                 <FormLabel id="password">Heslo</FormLabel>
                 <FormControl>
                   <div className="flex items-center">
-                    <Input className="w-80 border-gray-300" type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
+                    <InputPassword className="w-80 border-gray-300" field={field} />
                   </div>
                 </FormControl>
                 <FormMessage />
