@@ -22,6 +22,11 @@ function PatientInfoForm({ aboveFormChildren, underFormChildren }: PatientInfoFo
   const [currentPassword, setCurrentPassword] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      surname: "",
+      currentPassword: "",
+    },
   });
 
   const inputStyleClass = "w-full border-gray-300";

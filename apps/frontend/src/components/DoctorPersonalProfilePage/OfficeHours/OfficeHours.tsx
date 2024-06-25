@@ -28,6 +28,11 @@ const OfficeHours = () => {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      day: "",
+      timeStart: "",
+      timeEnd: "",
+    },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {

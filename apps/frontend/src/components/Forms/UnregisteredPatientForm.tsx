@@ -20,6 +20,12 @@ interface UnregisteredPatientFormProps {
 function UnregisteredPatientForm({ closeModal }: UnregisteredPatientFormProps): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      surename: "",
+      email: "",
+      contact: "",
+    },
   });
 
   const inputStyleClass = "w-full border-gray-300";

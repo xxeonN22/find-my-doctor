@@ -24,6 +24,8 @@ const Examinations = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      examination: "",
+      time: "",
       description: "",
     },
   });
