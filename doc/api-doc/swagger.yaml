@@ -43,6 +43,12 @@ paths:
     $ref: 'patient.yaml#/paths/ratings~1delete'
   /patient/ratings/{id}:
     $ref: 'patient.yaml#/paths/ratings~1id'
+  /patient/likes:
+    $ref: 'patient.yaml#/paths/likes'
+  /patient/likes/{id}:
+    $ref: 'patient.yaml#/paths/likes~1id'
+  /patient/likes/delete:
+    $ref: 'patient.yaml#/paths/likes~1delete'
 
   ##### GUEST
   /guest/appointments:

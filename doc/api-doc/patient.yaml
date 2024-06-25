@@ -481,13 +481,14 @@ paths:
         "404":
           description: Rating with this Id not found
 
-  like:
+  likes:
     get:
       summary: Fetches patient's liked doctors with optional filters and ordering
       tags:
         - patient
       parameters:
-        - $ref: 'general.yaml#/components/parameters/Sort'
+        - $ref: 'general.yaml#/components/parameters/SortOrder'
+        - $ref: 'general.yaml#/components/parameters/SortByRating'
         - in: query
           name: name
           description: Name of the doctor
@@ -546,8 +547,34 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+  likes/id:
+    post:
+      summary: Adds doctor to liked
+      tags:
+        - patient
+      responses:
+        "201":
+          description: Doctor successfuly added to liked
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
     delete:
-      summary: Removes multiple doctors from liked
+      summary: Removes doctor with id from liked doctors of logged in patient
+      tags:
+        - patient
+      responses:
+        "200":
+          description: Successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Doctor not found
+  likes/delete:
+    post:
+      summary: Deletes doctors from liked of logged in patient
       tags:
         - patient
       requestBody:
@@ -557,14 +584,12 @@ paths:
             schema:
               $ref: 'general.yaml#/components/schemas/IdArray'
       responses:
-        "200":
-          description: Ratings successfuly deleted
+        "201":
+          description: Doctors successfuly added to liked
         "400":
           description: Bad request
         "401":
-          description: Did not receive session Id, could not authenticate user
-        "404":
-          description: Doctors with some Ids not found, the rest were deleted
+          description: Did not receive session Id, could not authenticate
   guest/appointments:
     post:
       summary: Creates appointment with doctor as a guest
