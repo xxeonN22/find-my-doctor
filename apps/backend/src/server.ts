@@ -5,6 +5,7 @@ import { DoctorRouter } from "./doctor/doctor.router";
 import { PatientRouter } from "./patient/patient.router";
 import { UserRouter } from "./user/user.router";
 import { GuestRouter } from "./guest/guest.router";
+import { DataRouter } from "./data/data.router";
 
 export const createServer = (): Express => {
   const app = express();
@@ -29,6 +30,7 @@ export const createServer = (): Express => {
   );
 
   app.use("/", UserRouter);
+  app.use("/data", DataRouter);
   app.use("/doctor", DoctorRouter);
   app.use("/patient", PatientRouter);
   app.use("/guest", GuestRouter);
