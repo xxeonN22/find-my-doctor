@@ -24,6 +24,7 @@ import {
 import { AppointmentCreate, AppointmentFilter } from "../repositories/types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
+import { doctorServicesRepository } from "@/doctor/services/repositories";
 
 const createAppointment = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -43,8 +44,19 @@ const createAppointment = async (req: Request, res: Response) => {
     return;
   }
 
+  const service = await doctorServicesRepository.read(request.body.serviceId);
+  if (service.isErr) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const endTime = new Date(request.body.startTime);
+  const time = endTime.getTime() + service.value.duration * 60 * 1000;
+  endTime.setTime(time);
+
   const data: AppointmentCreate = {
     ...request.body,
+    endTime,
     met: request.body.met ?? false,
   };
 

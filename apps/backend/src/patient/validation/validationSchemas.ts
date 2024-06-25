@@ -69,7 +69,6 @@ export const createAppointmentRequestSchema = z.object({
     doctorId: z.coerce.number().int().nonnegative(),
     serviceId: z.coerce.number().int().nonnegative(),
     startTime: z.coerce.date(),
-    endTime: z.coerce.date(),
     met: z.coerce.boolean().optional(),
     notes: z.string().min(3).max(255).optional(),
   }),
