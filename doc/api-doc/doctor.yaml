@@ -133,7 +133,7 @@ components:
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/Hours'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursPriv:
       allOf:
@@ -204,7 +204,7 @@ components:
       properties:
         doctor:
           allOf:
-          - $ref: '#/components/schemas/DegreesRequired'
+          - $ref: '#/components/schemas/Degrees'
           - type: object
             properties:
               focus:
@@ -265,6 +265,8 @@ components:
             properties:
               rating:
                 type: number
+            required:
+            - rating
           like:
             type: boolean
         required:
@@ -625,7 +627,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                  $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
         "400":
           description: Bad request
         "401":
@@ -1229,7 +1231,7 @@ paths:
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
-          description: Returns requested doctors with their main address
+          description: Returns requested doctors with their main address (or whichever is the first if main one does not exist)
           content:
             application/json:
               schema:
