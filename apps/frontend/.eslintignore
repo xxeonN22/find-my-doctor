@@ -6,3 +6,4 @@ src/components/ui
 tailwind.config.js
 postcss.config.js
 vite.config.ts
+src/api/generated/**/*

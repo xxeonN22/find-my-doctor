@@ -8,11 +8,10 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
     "format:write": "prettier --write \"**/*.{ts,tsx,md}\"",
     "lint": "eslint  .",
-    "api:generate": "openapi-generator-cli generate -i ../../doc/api-doc/swagger.yaml -g typescript-axios -o ./src/api-generated --skip-validate-spec --additional-properties=ngVersion=6.1.7,npmName=restClient,supportsES6=true,npmVersion=6.9.0,withSeparateModelsAndApi=true,apiPackage=api,modelPackage=models"
+    "codegen": "openapi-rq -i ../../doc/api-doc/swagger.json -o ./src/api/generated -c axios"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.6.0",
-    "@openapitools/openapi-generator-cli": "^2.13.4",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-checkbox": "^1.0.4",
     "@radix-ui/react-dialog": "^1.0.5",
@@ -45,6 +44,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@7nohe/openapi-react-query-codegen": "^1.4.1",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
     "@types/node": "^20.14.2",
