@@ -9,13 +9,13 @@ export enum ContactKind {
 }
 
 export enum Day {
-  MONDAY = "MONDAY",
-  TUESDAY = "TUESDAY",
-  WEDNESDAY = "WEDNESDAY",
-  THURSDAY = "THURSDAY",
-  FRIDAY = "FRIDAY",
-  SATURDAY = "SATURDAY",
-  SUNDAY = "SUNDAY",
+  Pondelok = "Pondelok",
+  Utorok = "Utorok",
+  Streda = "Streda",
+  Stvrtok = "Stvrtok",
+  Piatok = "Piatok",
+  Sobota = "Sobota",
+  Nedela = "Nedela",
 }
 
 export enum SortByRating {

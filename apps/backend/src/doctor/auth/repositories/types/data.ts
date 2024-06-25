@@ -43,7 +43,7 @@ export type DoctorCreate = {
       };
     };
   };
-  address: Omit<Address, "id" | "userId" | "isMain">;
+  address: Omit<Address, "id" | "userId">;
   contacts: Omit<Contact, "id" | "userId">[];
 };
 export type DoctorCreateResult = DbResult<Omit<Doctor, "id">>;
