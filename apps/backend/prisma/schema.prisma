@@ -178,8 +178,6 @@ model OpeningHours {
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
-
-    @@unique([day, doctorId])
 }
 
 model OpeningHoursException {
