@@ -1,9 +1,10 @@
 import React from "react";
 import AuthenticationLayout from "@/components/Layout/AuthenticationLayout";
+import LoginForm from "@/components/Login/Login";
 
 const Login = () => (
   <AuthenticationLayout>
-    <h1>Login</h1>
+    <LoginForm />
   </AuthenticationLayout>
 );
 
