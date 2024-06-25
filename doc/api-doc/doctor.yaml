@@ -494,15 +494,11 @@ paths:
           description: Did not receive session Id, could not authenticate user
     post:
       summary: Creates opening hours for doctor
-      description: |
-        **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
       tags:
         - doctor
         - doctor-private
       requestBody:
         required: true
-        example:
-
         content:
           application/json:
             schema:
@@ -653,7 +649,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                  $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
         "400":
           description: Bad request
         "401":
@@ -1018,7 +1014,7 @@ paths:
                   exceptions:
                     type: array
                     items:
-                      $ref: '#/components/schemas/OpeningHoursException'
+                      $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -1155,12 +1151,10 @@ paths:
        - doctor
        - doctor-public
       parameters:
-        - $ref: 'general.yaml#/components/parameters/SortOrder'
-        - $ref: 'general.yaml#/components/parameters/SortByRating'
-        - $ref: 'general.yaml#/components/parameters/Date'
-        - $ref: 'general.yaml#/components/parameters/DivideByDate'
-        - $ref: 'general.yaml#/components/parameters/Page'
-        - $ref: 'general.yaml#/components/parameters/Limit'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: 'general.yaml#/components/parameters/SortByRating'
+      - $ref: 'general.yaml#/components/parameters/Page'
+      - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
           description: Returns requested ratings
