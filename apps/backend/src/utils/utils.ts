@@ -3,7 +3,7 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-import { UserType } from "@prisma/client";
+import { Address, UserType } from "@prisma/client";
 import {
   Pagination,
   ReadPaginated,
@@ -31,7 +31,13 @@ export class BadRequestError extends Error {}
 export const handleRepositoryErrors = (e: Error, res: Response): void => {
   if (e instanceof PrismaClientKnownRequestError) {
     switch (e.code) {
+      case "P2025":
+      case "P2001":
+        res.status(404).send();
+        return;
       case "P2002":
+      case "P2003":
+      case "P2004":
         res.status(409).send();
         return;
       default:
@@ -307,4 +313,13 @@ export const keepProps = <T extends Object>(data: T, propsToKeep: string[]) => {
       delete (data as { [key: string]: any })[prop];
     }
   });
+};
+
+export const getMainAddressOrFirst = (addresses: Address[]): Optional<Address> => {
+  if (addresses.length === 0) {
+    return undefined;
+  }
+
+  const mainAddress = addresses.find((address) => address.isMain === true);
+  return mainAddress ?? addresses[0];
 };
