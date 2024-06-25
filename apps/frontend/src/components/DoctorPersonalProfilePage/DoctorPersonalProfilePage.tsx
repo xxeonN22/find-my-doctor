@@ -1,7 +1,7 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
-import AddressInfo from "./AddressInfo";
+import AddressInfo from "./Address/AddressInfo";
 import ContactInfo from "./ContactInfo";
 import PasswordChange from "@/components/PasswordChange/PassswordChange";
 import OfficeHours from "./OfficeHours/OfficeHours";
