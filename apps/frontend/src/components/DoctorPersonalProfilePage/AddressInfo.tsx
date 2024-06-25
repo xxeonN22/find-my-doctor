@@ -1,15 +1,20 @@
 import React from "react";
 import CardContainer from "@/components/CardContainer/CardContainer";
 import { Button } from "@/components/ui/button";
+import AddressInfoForm from "@/components/Forms/AddressInfoForm";
 
 const AddressInfo = () => (
   <div>
     <CardContainer className="p-10">
-      <p>sem pridu adresy</p>
+      <AddressInfoForm
+        aboveFormChildren={<h1 className="mb-5 text-gray-400">Upravte svoje osobné údaje a následne zmenu potvrďte</h1>}
+        underFormChildren={
+          <div className="mt-5">
+            <Button>Potvrdiť zmeny</Button>
+          </div>
+        }
+      />
     </CardContainer>
-    <div className="flex justify-center mt-10">
-      <Button>Pridať adresu</Button>
-    </div>
   </div>
 );
 
