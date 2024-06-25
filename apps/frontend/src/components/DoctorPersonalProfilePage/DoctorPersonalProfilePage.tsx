@@ -2,6 +2,7 @@ import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AccountInfo from "./AccountInfo";
 import AddressInfo from "./AddressInfo";
+import ContactInfo from "./ContactInfo";
 import PasswordChange from "@/components/PasswordChange/PassswordChange";
 import OfficeHours from "./OfficeHours/OfficeHours";
 import Examinations from "./Examinations/Examinations";
@@ -11,6 +12,7 @@ const DoctorPersonalProfilePage = () => (
     <TabsList className="bg-primary text-white">
       <TabsTrigger value="account">Účet</TabsTrigger>
       <TabsTrigger value="address">Adresy</TabsTrigger>
+      <TabsTrigger value="contact">Kontakty</TabsTrigger>
       <TabsTrigger value="password">Heslo</TabsTrigger>
       <TabsTrigger value="officeHours">Ordinačné hodiny</TabsTrigger>
       <TabsTrigger value="examinations">Vyšetrenia</TabsTrigger>
@@ -20,6 +22,9 @@ const DoctorPersonalProfilePage = () => (
     </TabsContent>
     <TabsContent value="address">
       <AddressInfo />
+    </TabsContent>
+    <TabsContent value="contact">
+      <ContactInfo />
     </TabsContent>
     <TabsContent value="password">
       <PasswordChange />

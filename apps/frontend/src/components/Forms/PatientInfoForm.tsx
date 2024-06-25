@@ -1,26 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { isEmail, isMobilePhone } from "validator";
-
+import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
   name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné"),
   surname: z.string({ message: "Toto pole je povinné" }).min(1, "Priezvisko je povinné"),
-  email: z
-    .string({ message: "Toto pole je povinné" })
-    .min(1, "Email je povinný")
-    .refine(isEmail, "Emailová adresa je neplatná"),
-  emailDescription: z.string(),
-  contact: z
-    .string({ message: "Toto pole je povinné" })
-    .min(1, "Telefón je povinný")
-    .refine(isMobilePhone, "Telefónne číslo je neplatné"),
-  contactDescription: z.string(),
+  currentPassword: z.string({ message: "Toto pole je povinné" }),
 });
 
 interface PatientInfoFormProps {
@@ -29,12 +19,9 @@ interface PatientInfoFormProps {
 }
 
 function PatientInfoForm({ aboveFormChildren, underFormChildren }: PatientInfoFormProps): React.JSX.Element {
+  const [currentPassword, setCurrentPassword] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      emailDescription: "",
-      contactDescription: "",
-    },
   });
 
   const inputStyleClass = "w-full border-gray-300";
@@ -74,51 +61,19 @@ function PatientInfoForm({ aboveFormChildren, underFormChildren }: PatientInfoFo
             />
 
             <FormField
-              name="email"
+              name="currentPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>Aktuálne heslo</FormLabel>
                   <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="emailDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Poznámka k emailu</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="contact"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Kontakt</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="contactDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Poznámka ku kontaktu</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
+                    <div className="flex items-center">
+                      <Input className={inputStyleClass} type={currentPassword ? "text" : "password"} {...field} />
+                      {currentPassword ? (
+                        <EyeOpenIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
+                      ) : (
+                        <EyeClosedIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
+                      )}
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
