@@ -578,25 +578,26 @@ paths:
                   $ref: '#/components/schemas/IdContactRequired'
   contacts/delete:
     post:
-    summary: Deletes contacts for logged in `user`
-    tags:
-    - doctor
-    - doctor-private
-    - patient
-    requestBody:
-      required: true
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/IdArray'
-      "200":
-        description: Contacts successfuly deleted
-      "400":
-        description: Bad request
-      "401":
-        description: Did not receive session Id, could not authenticate user
-      "404":
-        description: Contacts with some of the Ids not found, the rest were deleted
+      summary: Deletes contacts for logged in `user`
+      tags:
+      - doctor
+      - doctor-private
+      - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdArray'
+      responses:
+        "200":
+          description: Contacts successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Contacts with some of the Ids not found
 
   addresses:
     summary: Endpoint for addresses of currently logged in `user`
@@ -721,7 +722,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Addresses with some of the Ids not found, the rest were deleted
+          description: Addresses with some of the Ids not found
   
   data/enum:
     get:

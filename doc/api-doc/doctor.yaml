@@ -661,7 +661,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Exceptions with some of the Ids not found, the rest were updated
+          description: Exceptions with some of the Ids not found
   auth/hours/exceptions/delete:
     post:
       summary: Deletes opening hours
@@ -682,7 +682,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Exceptions with some of the Ids not found, the rest were deleted
+          description: Exceptions with some of the Ids not found
 
   auth/appointments:
     get:
@@ -857,7 +857,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with some of the Ids found, the rest were updated
+          description: Services with some of the Ids found
   auth/services/delete:
     post:
       summary: Deletes services of logged in doctor
@@ -878,7 +878,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with some of the Ids not found, the rest were deleted
+          description: Services with some of the Ids not found
   auth/ratings:
     get:
       summary: Fetches ratings of logged in doctor

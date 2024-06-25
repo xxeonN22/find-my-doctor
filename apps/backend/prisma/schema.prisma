@@ -91,6 +91,7 @@ model LikedDoctor {
     patientId Int
     patient   Patient @relation(fields: [patientId], references: [id])
 
+    createdAt DateTime @default(now())
     @@unique([doctorId, patientId])
 }
 

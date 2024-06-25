@@ -137,6 +137,31 @@ components:
         - $ref: 'general.yaml#/components/schemas/Rating'
         - $ref: 'general.yaml#/components/schemas/DatesBase'
         - $ref: 'general.yaml#/components/schemas/DoctorName'
+    
+    LikesResponse:
+      allOf:
+        - $ref: 'general.yaml#/components/schemas/Id'
+        - $ref: 'general.yaml#/components/schemas/DoctorName'
+        - type: object
+          properties:
+            doctor:
+              type: object
+              properties:
+                stats:
+                  type: object
+                  properties:
+                    rating:
+                      type: string
+                  required:
+                  - rating
+              required:
+              - stats
+            createdAt:
+              type: string
+              format: date-time
+          required:
+          - doctor
+          - createdAt
 
 
 paths:
@@ -301,7 +326,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Appointments with some of the Ids not found, the rest were deleted
+          description: Appointments with some of the Ids not found
   appointments/id:
     get:
       summary: Fetches appointment by id
@@ -422,7 +447,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Ratings with some of the Ids not found, the rest were deleted
+          description: Ratings with some of the Ids not found
   ratings/id:
     get:
       summary: Fetches rating by id
@@ -517,15 +542,15 @@ paths:
               schema:
                 type: object
                 properties:
-                  ratings:
+                  likes:
                     type: array
                     items:
-                      $ref: 'doctor.yaml#/components/schemas/DoctorPublic'
+                      $ref: '#/components/schemas/LikesResponse'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
-                  - appointments
-                  - ratings
+                  - likes
+                  - pagination
         "400":
           description: Bad request
         "401":
@@ -543,6 +568,12 @@ paths:
       responses:
         "201":
           description: Doctors successfuly added to liked
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                    $ref: '#/components/schemas/LikesResponse'
         "400":
           description: Bad request
         "401":
@@ -555,6 +586,10 @@ paths:
       responses:
         "201":
           description: Doctor successfuly added to liked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LikesResponse'
         "400":
           description: Bad request
         "401":
