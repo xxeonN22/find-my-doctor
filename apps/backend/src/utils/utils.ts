@@ -226,14 +226,14 @@ export const buildTimeFilter = (data: TimeFilterParams): StartTimeFilter => {
     if (data.divide === DivideByDate.BEFORE) {
       return {
         startTime: {
-          lt: data.date,
+          lte: data.date,
         },
       };
     }
 
     return {
       startTime: {
-        gt: data.date,
+        gte: data.date,
       },
     };
   }
@@ -241,8 +241,8 @@ export const buildTimeFilter = (data: TimeFilterParams): StartTimeFilter => {
   const timeDay = getStartEndOfDay(data.date);
   return {
     startTime: {
-      gt: timeDay.start,
-      lt: timeDay.end,
+      gte: timeDay.start,
+      lte: timeDay.end,
     },
   };
 };

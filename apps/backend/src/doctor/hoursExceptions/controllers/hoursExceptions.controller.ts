@@ -79,7 +79,7 @@ const readHoursExceptions = async (req: Request, res: Response) => {
   const filter: HoursExcFilter = { doctorId: userDoctor.value.doctor.id };
   if (request.query.history) {
     filter.date = {
-      gt: new Date(),
+      gte: new Date(),
     };
   }
 

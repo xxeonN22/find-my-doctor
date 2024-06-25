@@ -18,7 +18,7 @@ export type HoursExcFilter =
   | {
       doctorId: number;
       date?: {
-        gt?: Date;
+        gte?: Date;
       };
     }
   | FilterByIds;
