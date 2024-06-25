@@ -66,7 +66,20 @@ function DoctorForm({ setSelectedRole }: DoctorFormProps): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      degreeBefore: "",
       degreeAfter: "",
+      name: "",
+      surname: "",
+      email: "",
+      contact: "",
+      state: "",
+      city: "",
+      street: "",
+      zip: "",
+      address: "",
+      username: "",
+      password: "",
+      passwordConfirm: "",
     },
   });
 
