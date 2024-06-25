@@ -42,6 +42,8 @@ import type { DoctorAppointmentsPutRequestInner } from "../models";
 // @ts-ignore
 import type { DoctorGet200Response } from "../models";
 // @ts-ignore
+import type { DoctorHoursDeletePostRequest } from "../models";
+// @ts-ignore
 import type { DoctorHoursExceptionsGet200Response } from "../models";
 // @ts-ignore
 import type { DoctorHoursExceptionsPostRequestInner } from "../models";
@@ -90,8 +92,6 @@ import type { UserAddressesPostRequestInner } from "../models";
 // @ts-ignore
 import type { UserAddressesPutRequestInner } from "../models";
 // @ts-ignore
-import type { UserContactsDeletePostRequest } from "../models";
-// @ts-ignore
 import type { UserContactsGet200Response } from "../models";
 // @ts-ignore
 import type { UserContactsGet200ResponseContactsInner } from "../models";
@@ -107,6 +107,62 @@ import type { UserLoginPutRequest } from "../models";
  */
 export const DoctorApiAxiosParamCreator = function (configuration?: Configuration) {
   return {
+    /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/city`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/focus`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
     /**
      * Either use one or the other, otherwise `ids` will be preffered
      * @summary Deletes appointments
@@ -341,16 +397,16 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
     /**
      *
      * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
+     * @param {DoctorHoursDeletePostRequest} doctorHoursDeletePostRequest
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     doctorHoursDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
+      doctorHoursDeletePostRequest: DoctorHoursDeletePostRequest,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists("doctorHoursDeletePost", "userContactsDeletePostRequest", userContactsDeletePostRequest);
+      // verify required parameter 'doctorHoursDeletePostRequest' is not null or undefined
+      assertParamExists("doctorHoursDeletePost", "doctorHoursDeletePostRequest", doctorHoursDeletePostRequest);
       const localVarPath = `/doctor/hours/delete`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -369,52 +425,7 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
       localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    doctorHoursExceptionsDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists(
-        "doctorHoursExceptionsDeletePost",
-        "userContactsDeletePostRequest",
-        userContactsDeletePostRequest,
-      );
-      const localVarPath = `/doctor/hours/exceptions/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
+        doctorHoursDeletePostRequest,
         localVarRequestOptions,
         configuration,
       );
@@ -468,6 +479,34 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       if (limit !== undefined) {
         localVarQueryParameter["limit"] = limit;
       }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Deletes opening hours exception
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    doctorHoursExceptionsIdDelete: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/doctor/hours/exceptions/{id}`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "DELETE", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -735,10 +774,16 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    doctorIdContactsGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+    doctorIdContactsGet: async (
+      page?: number,
+      limit?: number,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
       const localVarPath = `/doctor/{id}/contacts`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -750,6 +795,14 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
+
+      if (page !== undefined) {
+        localVarQueryParameter["page"] = page;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1164,6 +1217,8 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1177,6 +1232,8 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
       const localVarPath = `/doctor/search`;
@@ -1227,50 +1284,17 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
         localVarQueryParameter["zip"] = zip;
       }
 
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Deletes services of logged in doctor
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    doctorServicesDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists("doctorServicesDeletePost", "userContactsDeletePostRequest", userContactsDeletePostRequest);
-      const localVarPath = `/doctor/services/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
+      if (page !== undefined) {
+        localVarQueryParameter["page"] = page;
       }
 
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
 
       return {
         url: toPathString(localVarUrlObj),
@@ -1321,6 +1345,34 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       if (limit !== undefined) {
         localVarQueryParameter["limit"] = limit;
       }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Deletes service with `id`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    doctorServicesIdDelete: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/doctor/services/{id}`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "DELETE", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1415,47 +1467,6 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
     },
     /**
      *
-     * @summary Deletes addresses for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userAddressesDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists("userAddressesDeletePost", "userContactsDeletePostRequest", userContactsDeletePostRequest);
-      const localVarPath = `/{user}/addresses/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
      * @summary Fetches addresses of logged in `user`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {UserAddressesGetOrderEnum} [order] Sort order
@@ -1498,6 +1509,34 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       if (limit !== undefined) {
         localVarQueryParameter["limit"] = limit;
       }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Deletes address with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    userAddressesIdDelete: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/{user}/addresses/{id}`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "DELETE", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1592,47 +1631,6 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
     },
     /**
      *
-     * @summary Deletes contacts for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userContactsDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists("userContactsDeletePost", "userContactsDeletePostRequest", userContactsDeletePostRequest);
-      const localVarPath = `/{user}/contacts/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
      * @summary Fetches contacts of logged in `user`
      * @param {UserContactsGetOrderEnum} [order] Sort order
      * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
@@ -1669,6 +1667,34 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
       if (limit !== undefined) {
         localVarQueryParameter["limit"] = limit;
       }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Deletes contact with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    userContactsIdDelete: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/{user}/contacts/{id}`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "DELETE", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -1808,6 +1834,48 @@ export const DoctorApiAxiosParamCreator = function (configuration?: Configuratio
 export const DoctorApiFp = function (configuration?: Configuration) {
   const localVarAxiosParamCreator = DoctorApiAxiosParamCreator(configuration);
   return {
+    /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataCityGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataCityGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.dataCityGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataFocusGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataFocusGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.dataFocusGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
     /**
      * Either use one or the other, otherwise `ids` will be preffered
      * @summary Deletes appointments
@@ -1956,47 +2024,21 @@ export const DoctorApiFp = function (configuration?: Configuration) {
     /**
      *
      * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
+     * @param {DoctorHoursDeletePostRequest} doctorHoursDeletePostRequest
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     async doctorHoursDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
+      doctorHoursDeletePostRequest: DoctorHoursDeletePostRequest,
       options?: RawAxiosRequestConfig,
     ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
       const localVarAxiosArgs = await localVarAxiosParamCreator.doctorHoursDeletePost(
-        userContactsDeletePostRequest,
+        doctorHoursDeletePostRequest,
         options,
       );
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.doctorHoursDeletePost"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async doctorHoursExceptionsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorHoursExceptionsDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["DoctorApi.doctorHoursExceptionsDeletePost"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2032,6 +2074,27 @@ export const DoctorApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.doctorHoursExceptionsGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Deletes opening hours exception
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async doctorHoursExceptionsIdDelete(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorHoursExceptionsIdDelete(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.doctorHoursExceptionsIdDelete"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2195,13 +2258,17 @@ export const DoctorApiFp = function (configuration?: Configuration) {
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     async doctorIdContactsGet(
+      page?: number,
+      limit?: number,
       options?: RawAxiosRequestConfig,
     ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DoctorIdContactsGet200Response>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorIdContactsGet(options);
+      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorIdContactsGet(page, limit, options);
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.doctorIdContactsGet"]?.[localVarOperationServerIndex]?.url;
@@ -2464,6 +2531,8 @@ export const DoctorApiFp = function (configuration?: Configuration) {
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2477,6 +2546,8 @@ export const DoctorApiFp = function (configuration?: Configuration) {
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options?: RawAxiosRequestConfig,
     ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DoctorSearchGet200Response>> {
       const localVarAxiosArgs = await localVarAxiosParamCreator.doctorSearchGet(
@@ -2489,37 +2560,13 @@ export const DoctorApiFp = function (configuration?: Configuration) {
         city,
         street,
         zip,
+        page,
+        limit,
         options,
       );
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.doctorSearchGet"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Deletes services of logged in doctor
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async doctorServicesDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorServicesDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["DoctorApi.doctorServicesDeletePost"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2549,6 +2596,27 @@ export const DoctorApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.doctorServicesGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Deletes service with `id`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async doctorServicesIdDelete(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorServicesIdDelete(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.doctorServicesIdDelete"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2621,32 +2689,6 @@ export const DoctorApiFp = function (configuration?: Configuration) {
     },
     /**
      *
-     * @summary Deletes addresses for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async userAddressesDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.userAddressesDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["DoctorApi.userAddressesDeletePost"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
      * @summary Fetches addresses of logged in `user`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {UserAddressesGetOrderEnum} [order] Sort order
@@ -2666,6 +2708,27 @@ export const DoctorApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.userAddressesGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Deletes address with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async userAddressesIdDelete(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.userAddressesIdDelete(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.userAddressesIdDelete"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2729,32 +2792,6 @@ export const DoctorApiFp = function (configuration?: Configuration) {
     },
     /**
      *
-     * @summary Deletes contacts for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async userContactsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.userContactsDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["DoctorApi.userContactsDeletePost"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
      * @summary Fetches contacts of logged in `user`
      * @param {UserContactsGetOrderEnum} [order] Sort order
      * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
@@ -2772,6 +2809,27 @@ export const DoctorApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorApi.userContactsGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Deletes contact with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async userContactsIdDelete(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.userContactsIdDelete(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorApi.userContactsIdDelete"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -2864,6 +2922,24 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
   const localVarFp = DoctorApiFp(configuration);
   return {
     /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataCityGet(options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataFocusGet(options).then((request) => request(axios, basePath));
+    },
+    /**
      * Either use one or the other, otherwise `ids` will be preffered
      * @summary Deletes appointments
      * @param {DoctorAppointmentsDeletePostRequest} doctorAppointmentsDeletePostRequest
@@ -2942,31 +3018,16 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
     /**
      *
      * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
+     * @param {DoctorHoursDeletePostRequest} doctorHoursDeletePostRequest
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     doctorHoursDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
+      doctorHoursDeletePostRequest: DoctorHoursDeletePostRequest,
       options?: any,
     ): AxiosPromise<void> {
       return localVarFp
-        .doctorHoursDeletePost(userContactsDeletePostRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Deletes opening hours
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    doctorHoursExceptionsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .doctorHoursExceptionsDeletePost(userContactsDeletePostRequest, options)
+        .doctorHoursDeletePost(doctorHoursDeletePostRequest, options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -2989,6 +3050,15 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
       return localVarFp
         .doctorHoursExceptionsGet(history, order, page, limit, options)
         .then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Deletes opening hours exception
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    doctorHoursExceptionsIdDelete(options?: any): AxiosPromise<void> {
+      return localVarFp.doctorHoursExceptionsIdDelete(options).then((request) => request(axios, basePath));
     },
     /**
      * **NOTE** If there is a collision on given dates, the exceptions for those days will be overwritten instead
@@ -3083,11 +3153,13 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    doctorIdContactsGet(options?: any): AxiosPromise<DoctorIdContactsGet200Response> {
-      return localVarFp.doctorIdContactsGet(options).then((request) => request(axios, basePath));
+    doctorIdContactsGet(page?: number, limit?: number, options?: any): AxiosPromise<DoctorIdContactsGet200Response> {
+      return localVarFp.doctorIdContactsGet(page, limit, options).then((request) => request(axios, basePath));
     },
     /**
      *
@@ -3235,6 +3307,8 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3248,25 +3322,12 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options?: any,
     ): AxiosPromise<DoctorSearchGet200Response> {
       return localVarFp
-        .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Deletes services of logged in doctor
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    doctorServicesDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .doctorServicesDeletePost(userContactsDeletePostRequest, options)
+        .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, page, limit, options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -3289,6 +3350,15 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
       return localVarFp
         .doctorServicesGet(order, sort, page, limit, options)
         .then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Deletes service with `id`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    doctorServicesIdDelete(options?: any): AxiosPromise<void> {
+      return localVarFp.doctorServicesIdDelete(options).then((request) => request(axios, basePath));
     },
     /**
      *
@@ -3322,21 +3392,6 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
     },
     /**
      *
-     * @summary Deletes addresses for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userAddressesDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .userAddressesDeletePost(userContactsDeletePostRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
      * @summary Fetches addresses of logged in `user`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {UserAddressesGetOrderEnum} [order] Sort order
@@ -3353,6 +3408,15 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
       options?: any,
     ): AxiosPromise<UserAddressesGet200Response> {
       return localVarFp.userAddressesGet(main, order, page, limit, options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Deletes address with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    userAddressesIdDelete(options?: any): AxiosPromise<void> {
+      return localVarFp.userAddressesIdDelete(options).then((request) => request(axios, basePath));
     },
     /**
      *
@@ -3386,21 +3450,6 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
     },
     /**
      *
-     * @summary Deletes contacts for logged in `user`
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userContactsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .userContactsDeletePost(userContactsDeletePostRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
      * @summary Fetches contacts of logged in `user`
      * @param {UserContactsGetOrderEnum} [order] Sort order
      * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
@@ -3415,6 +3464,15 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
       options?: any,
     ): AxiosPromise<UserContactsGet200Response> {
       return localVarFp.userContactsGet(order, page, limit, options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Deletes contact with `id` for logged in `user`
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    userContactsIdDelete(options?: any): AxiosPromise<void> {
+      return localVarFp.userContactsIdDelete(options).then((request) => request(axios, basePath));
     },
     /**
      *
@@ -3466,6 +3524,32 @@ export const DoctorApiFactory = function (configuration?: Configuration, basePat
  * @extends {BaseAPI}
  */
 export class DoctorApi extends BaseAPI {
+  /**
+   *
+   * @summary Fetches all of the cities from all of the addresses of available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public dataCityGet(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .dataCityGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Fetches all of the \"specializations\" of all available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public dataFocusGet(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .dataFocusGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
   /**
    * Either use one or the other, otherwise `ids` will be preffered
    * @summary Deletes appointments
@@ -3559,34 +3643,17 @@ export class DoctorApi extends BaseAPI {
   /**
    *
    * @summary Deletes opening hours
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
+   * @param {DoctorHoursDeletePostRequest} doctorHoursDeletePostRequest
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof DoctorApi
    */
   public doctorHoursDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
+    doctorHoursDeletePostRequest: DoctorHoursDeletePostRequest,
     options?: RawAxiosRequestConfig,
   ) {
     return DoctorApiFp(this.configuration)
-      .doctorHoursDeletePost(userContactsDeletePostRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Deletes opening hours
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof DoctorApi
-   */
-  public doctorHoursExceptionsDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return DoctorApiFp(this.configuration)
-      .doctorHoursExceptionsDeletePost(userContactsDeletePostRequest, options)
+      .doctorHoursDeletePost(doctorHoursDeletePostRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -3610,6 +3677,19 @@ export class DoctorApi extends BaseAPI {
   ) {
     return DoctorApiFp(this.configuration)
       .doctorHoursExceptionsGet(history, order, page, limit, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Deletes opening hours exception
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public doctorHoursExceptionsIdDelete(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .doctorHoursExceptionsIdDelete(options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -3720,13 +3800,15 @@ export class DoctorApi extends BaseAPI {
   /**
    *
    * @summary Fetches contacts of doctor with id `id`
+   * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+   * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof DoctorApi
    */
-  public doctorIdContactsGet(options?: RawAxiosRequestConfig) {
+  public doctorIdContactsGet(page?: number, limit?: number, options?: RawAxiosRequestConfig) {
     return DoctorApiFp(this.configuration)
-      .doctorIdContactsGet(options)
+      .doctorIdContactsGet(page, limit, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -3904,6 +3986,8 @@ export class DoctorApi extends BaseAPI {
    * @param {string} [city] City in doctor\&#39;s address info
    * @param {string} [street] Street name in doctor\&#39;s address info
    * @param {string} [zip] Zip code in doctor\&#39;s address info
+   * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+   * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof DoctorApi
@@ -3918,27 +4002,12 @@ export class DoctorApi extends BaseAPI {
     city?: string,
     street?: string,
     zip?: string,
+    page?: number,
+    limit?: number,
     options?: RawAxiosRequestConfig,
   ) {
     return DoctorApiFp(this.configuration)
-      .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Deletes services of logged in doctor
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof DoctorApi
-   */
-  public doctorServicesDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return DoctorApiFp(this.configuration)
-      .doctorServicesDeletePost(userContactsDeletePostRequest, options)
+      .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, page, limit, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -3962,6 +4031,19 @@ export class DoctorApi extends BaseAPI {
   ) {
     return DoctorApiFp(this.configuration)
       .doctorServicesGet(order, sort, page, limit, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Deletes service with `id`
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public doctorServicesIdDelete(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .doctorServicesIdDelete(options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -4001,23 +4083,6 @@ export class DoctorApi extends BaseAPI {
 
   /**
    *
-   * @summary Deletes addresses for logged in `user`
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof DoctorApi
-   */
-  public userAddressesDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return DoctorApiFp(this.configuration)
-      .userAddressesDeletePost(userContactsDeletePostRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
    * @summary Fetches addresses of logged in `user`
    * @param {boolean} [main] Only fetch main address or fetch every address except the main
    * @param {UserAddressesGetOrderEnum} [order] Sort order
@@ -4036,6 +4101,19 @@ export class DoctorApi extends BaseAPI {
   ) {
     return DoctorApiFp(this.configuration)
       .userAddressesGet(main, order, page, limit, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Deletes address with `id` for logged in `user`
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public userAddressesIdDelete(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .userAddressesIdDelete(options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -4075,23 +4153,6 @@ export class DoctorApi extends BaseAPI {
 
   /**
    *
-   * @summary Deletes contacts for logged in `user`
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof DoctorApi
-   */
-  public userContactsDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return DoctorApiFp(this.configuration)
-      .userContactsDeletePost(userContactsDeletePostRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
    * @summary Fetches contacts of logged in `user`
    * @param {UserContactsGetOrderEnum} [order] Sort order
    * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
@@ -4108,6 +4169,19 @@ export class DoctorApi extends BaseAPI {
   ) {
     return DoctorApiFp(this.configuration)
       .userContactsGet(order, page, limit, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Deletes contact with `id` for logged in `user`
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorApi
+   */
+  public userContactsIdDelete(options?: RawAxiosRequestConfig) {
+    return DoctorApiFp(this.configuration)
+      .userContactsIdDelete(options)
       .then((request) => request(this.axios, this.basePath));
   }
 

@@ -48,7 +48,7 @@ export interface GuestAppointmentsPostRequest {
    * @type {PatientAppointmentsGet200ResponseAppointmentsInnerAllOfDoctorAllOfUser}
    * @memberof GuestAppointmentsPostRequest
    */
-  patient?: PatientAppointmentsGet200ResponseAppointmentsInnerAllOfDoctorAllOfUser;
+  patient: PatientAppointmentsGet200ResponseAppointmentsInnerAllOfDoctorAllOfUser;
   /**
    *
    * @type {string}
@@ -60,7 +60,7 @@ export interface GuestAppointmentsPostRequest {
    * @type {string}
    * @memberof GuestAppointmentsPostRequest
    */
-  endTime: string;
+  endTime?: string;
   /**
    *
    * @type {boolean}

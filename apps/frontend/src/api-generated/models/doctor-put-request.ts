@@ -20,7 +20,7 @@ import type { DoctorPutRequestDoctor } from "./doctor-put-request-doctor";
 import type { PatientPutRequestLogin } from "./patient-put-request-login";
 // May contain unused imports in some cases
 // @ts-ignore
-import type { PatientRegisterPostRequestUser } from "./patient-register-post-request-user";
+import type { PatientPutRequestUser } from "./patient-put-request-user";
 
 /**
  *
@@ -36,10 +36,10 @@ export interface DoctorPutRequest {
   doctor?: DoctorPutRequestDoctor;
   /**
    *
-   * @type {PatientRegisterPostRequestUser}
+   * @type {PatientPutRequestUser}
    * @memberof DoctorPutRequest
    */
-  user?: PatientRegisterPostRequestUser;
+  user?: PatientPutRequestUser;
   /**
    *
    * @type {PatientPutRequestLogin}

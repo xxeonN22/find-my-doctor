@@ -51,6 +51,8 @@ export const SearchApiAxiosParamCreator = function (configuration?: Configuratio
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -64,6 +66,8 @@ export const SearchApiAxiosParamCreator = function (configuration?: Configuratio
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
       const localVarPath = `/doctor/search`;
@@ -114,6 +118,14 @@ export const SearchApiAxiosParamCreator = function (configuration?: Configuratio
         localVarQueryParameter["zip"] = zip;
       }
 
+      if (page !== undefined) {
+        localVarQueryParameter["page"] = page;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
+
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
@@ -145,6 +157,8 @@ export const SearchApiFp = function (configuration?: Configuration) {
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -158,6 +172,8 @@ export const SearchApiFp = function (configuration?: Configuration) {
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options?: RawAxiosRequestConfig,
     ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DoctorSearchGet200Response>> {
       const localVarAxiosArgs = await localVarAxiosParamCreator.doctorSearchGet(
@@ -170,6 +186,8 @@ export const SearchApiFp = function (configuration?: Configuration) {
         city,
         street,
         zip,
+        page,
+        limit,
         options,
       );
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -205,6 +223,8 @@ export const SearchApiFactory = function (configuration?: Configuration, basePat
      * @param {string} [city] City in doctor\&#39;s address info
      * @param {string} [street] Street name in doctor\&#39;s address info
      * @param {string} [zip] Zip code in doctor\&#39;s address info
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -218,10 +238,12 @@ export const SearchApiFactory = function (configuration?: Configuration, basePat
       city?: string,
       street?: string,
       zip?: string,
+      page?: number,
+      limit?: number,
       options?: any,
     ): AxiosPromise<DoctorSearchGet200Response> {
       return localVarFp
-        .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, options)
+        .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, page, limit, options)
         .then((request) => request(axios, basePath));
     },
   };
@@ -246,6 +268,8 @@ export class SearchApi extends BaseAPI {
    * @param {string} [city] City in doctor\&#39;s address info
    * @param {string} [street] Street name in doctor\&#39;s address info
    * @param {string} [zip] Zip code in doctor\&#39;s address info
+   * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+   * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof SearchApi
@@ -260,10 +284,12 @@ export class SearchApi extends BaseAPI {
     city?: string,
     street?: string,
     zip?: string,
+    page?: number,
+    limit?: number,
     options?: RawAxiosRequestConfig,
   ) {
     return SearchApiFp(this.configuration)
-      .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, options)
+      .doctorSearchGet(order, sort, name, surname, focus, state, city, street, zip, page, limit, options)
       .then((request) => request(this.axios, this.basePath));
   }
 }

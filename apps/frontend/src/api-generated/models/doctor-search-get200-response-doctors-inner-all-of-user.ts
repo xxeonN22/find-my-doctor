@@ -36,8 +36,8 @@ export interface DoctorSearchGet200ResponseDoctorsInnerAllOfUser {
   surname: string;
   /**
    *
-   * @type {Array<UserAddressesPostRequestInner>}
+   * @type {UserAddressesPostRequestInner}
    * @memberof DoctorSearchGet200ResponseDoctorsInnerAllOfUser
    */
-  address?: Array<UserAddressesPostRequestInner>;
+  address?: UserAddressesPostRequestInner;
 }

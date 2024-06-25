@@ -47,7 +47,7 @@ export interface UserAddressesPostRequestInner {
    * @type {boolean}
    * @memberof UserAddressesPostRequestInner
    */
-  isMain: boolean;
+  isMain?: boolean;
   /**
    *
    * @type {string}

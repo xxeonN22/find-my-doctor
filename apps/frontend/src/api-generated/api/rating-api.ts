@@ -37,12 +37,6 @@ import type { DoctorRatingsGet200Response } from "../models";
 import type { PatientRatingsGet200Response } from "../models";
 // @ts-ignore
 import type { PatientRatingsGet200ResponseRatingsInner } from "../models";
-// @ts-ignore
-import type { PatientRatingsIdPutRequest } from "../models";
-// @ts-ignore
-import type { PatientRatingsPostRequest } from "../models";
-// @ts-ignore
-import type { UserContactsDeletePostRequest } from "../models";
 /**
  * RatingApi - axios parameter creator
  * @export
@@ -97,47 +91,6 @@ export const RatingApiAxiosParamCreator = function (configuration?: Configuratio
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Deletes multiple ratings by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists("patientRatingsDeletePost", "userContactsDeletePostRequest", userContactsDeletePostRequest);
-      const localVarPath = `/patient/ratings/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
 
       return {
         url: toPathString(localVarUrlObj),
@@ -212,34 +165,6 @@ export const RatingApiAxiosParamCreator = function (configuration?: Configuratio
     },
     /**
      *
-     * @summary Deletes rating by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsIdDelete: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-      const localVarPath = `/patient/ratings/{id}`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "DELETE", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
      * @summary Fetches rating by id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -260,88 +185,6 @@ export const RatingApiAxiosParamCreator = function (configuration?: Configuratio
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Updates rating by id
-     * @param {PatientRatingsIdPutRequest} patientRatingsIdPutRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsIdPut: async (
-      patientRatingsIdPutRequest: PatientRatingsIdPutRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'patientRatingsIdPutRequest' is not null or undefined
-      assertParamExists("patientRatingsIdPut", "patientRatingsIdPutRequest", patientRatingsIdPutRequest);
-      const localVarPath = `/patient/ratings/{id}`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "PUT", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        patientRatingsIdPutRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Creates single rating with doctor
-     * @param {PatientRatingsPostRequest} patientRatingsPostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsPost: async (
-      patientRatingsPostRequest: PatientRatingsPostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'patientRatingsPostRequest' is not null or undefined
-      assertParamExists("patientRatingsPost", "patientRatingsPostRequest", patientRatingsPostRequest);
-      const localVarPath = `/patient/ratings`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        patientRatingsPostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
 
       return {
         url: toPathString(localVarUrlObj),
@@ -379,32 +222,6 @@ export const RatingApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["RatingApi.doctorRatingsGet"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Deletes multiple ratings by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async patientRatingsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.patientRatingsDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["RatingApi.patientRatingsDeletePost"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -456,27 +273,6 @@ export const RatingApiFp = function (configuration?: Configuration) {
     },
     /**
      *
-     * @summary Deletes rating by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async patientRatingsIdDelete(
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.patientRatingsIdDelete(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["RatingApi.patientRatingsIdDelete"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
      * @summary Fetches rating by id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -488,55 +284,6 @@ export const RatingApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["RatingApi.patientRatingsIdGet"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Updates rating by id
-     * @param {PatientRatingsIdPutRequest} patientRatingsIdPutRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async patientRatingsIdPut(
-      patientRatingsIdPutRequest: PatientRatingsIdPutRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PatientRatingsGet200ResponseRatingsInner>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.patientRatingsIdPut(
-        patientRatingsIdPutRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["RatingApi.patientRatingsIdPut"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Creates single rating with doctor
-     * @param {PatientRatingsPostRequest} patientRatingsPostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async patientRatingsPost(
-      patientRatingsPostRequest: PatientRatingsPostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PatientRatingsGet200ResponseRatingsInner>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.patientRatingsPost(patientRatingsPostRequest, options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["RatingApi.patientRatingsPost"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -576,21 +323,6 @@ export const RatingApiFactory = function (configuration?: Configuration, basePat
     },
     /**
      *
-     * @summary Deletes multiple ratings by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .patientRatingsDeletePost(userContactsDeletePostRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
      * @summary Fetches patient\'s ratings with optional filters and ordering
      * @param {PatientRatingsGetOrderEnum} [order] Sort order
      * @param {PatientRatingsGetSortEnum} [sort] Sort by this field, default is createdAt descending
@@ -616,51 +348,12 @@ export const RatingApiFactory = function (configuration?: Configuration, basePat
     },
     /**
      *
-     * @summary Deletes rating by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsIdDelete(options?: any): AxiosPromise<void> {
-      return localVarFp.patientRatingsIdDelete(options).then((request) => request(axios, basePath));
-    },
-    /**
-     *
      * @summary Fetches rating by id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     patientRatingsIdGet(options?: any): AxiosPromise<PatientRatingsGet200ResponseRatingsInner> {
       return localVarFp.patientRatingsIdGet(options).then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Updates rating by id
-     * @param {PatientRatingsIdPutRequest} patientRatingsIdPutRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsIdPut(
-      patientRatingsIdPutRequest: PatientRatingsIdPutRequest,
-      options?: any,
-    ): AxiosPromise<PatientRatingsGet200ResponseRatingsInner> {
-      return localVarFp
-        .patientRatingsIdPut(patientRatingsIdPutRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Creates single rating with doctor
-     * @param {PatientRatingsPostRequest} patientRatingsPostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientRatingsPost(
-      patientRatingsPostRequest: PatientRatingsPostRequest,
-      options?: any,
-    ): AxiosPromise<PatientRatingsGet200ResponseRatingsInner> {
-      return localVarFp
-        .patientRatingsPost(patientRatingsPostRequest, options)
-        .then((request) => request(axios, basePath));
     },
   };
 };
@@ -697,23 +390,6 @@ export class RatingApi extends BaseAPI {
 
   /**
    *
-   * @summary Deletes multiple ratings by id
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof RatingApi
-   */
-  public patientRatingsDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return RatingApiFp(this.configuration)
-      .patientRatingsDeletePost(userContactsDeletePostRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
    * @summary Fetches patient\'s ratings with optional filters and ordering
    * @param {PatientRatingsGetOrderEnum} [order] Sort order
    * @param {PatientRatingsGetSortEnum} [sort] Sort by this field, default is createdAt descending
@@ -741,19 +417,6 @@ export class RatingApi extends BaseAPI {
 
   /**
    *
-   * @summary Deletes rating by id
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof RatingApi
-   */
-  public patientRatingsIdDelete(options?: RawAxiosRequestConfig) {
-    return RatingApiFp(this.configuration)
-      .patientRatingsIdDelete(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
    * @summary Fetches rating by id
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
@@ -762,34 +425,6 @@ export class RatingApi extends BaseAPI {
   public patientRatingsIdGet(options?: RawAxiosRequestConfig) {
     return RatingApiFp(this.configuration)
       .patientRatingsIdGet(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Updates rating by id
-   * @param {PatientRatingsIdPutRequest} patientRatingsIdPutRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof RatingApi
-   */
-  public patientRatingsIdPut(patientRatingsIdPutRequest: PatientRatingsIdPutRequest, options?: RawAxiosRequestConfig) {
-    return RatingApiFp(this.configuration)
-      .patientRatingsIdPut(patientRatingsIdPutRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Creates single rating with doctor
-   * @param {PatientRatingsPostRequest} patientRatingsPostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof RatingApi
-   */
-  public patientRatingsPost(patientRatingsPostRequest: PatientRatingsPostRequest, options?: RawAxiosRequestConfig) {
-    return RatingApiFp(this.configuration)
-      .patientRatingsPost(patientRatingsPostRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 }

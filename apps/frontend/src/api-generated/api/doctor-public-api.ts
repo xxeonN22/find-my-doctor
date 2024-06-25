@@ -55,6 +55,62 @@ export const DoctorPublicApiAxiosParamCreator = function (configuration?: Config
   return {
     /**
      *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/city`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/focus`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
      * @summary Fetches addresses of doctor with id `id`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {DoctorIdAddressesGetOrderEnum} [order] Sort order
@@ -110,10 +166,16 @@ export const DoctorPublicApiAxiosParamCreator = function (configuration?: Config
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    doctorIdContactsGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+    doctorIdContactsGet: async (
+      page?: number,
+      limit?: number,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
       const localVarPath = `/doctor/{id}/contacts`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -125,6 +187,14 @@ export const DoctorPublicApiAxiosParamCreator = function (configuration?: Config
       const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
+
+      if (page !== undefined) {
+        localVarQueryParameter["page"] = page;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -407,6 +477,48 @@ export const DoctorPublicApiFp = function (configuration?: Configuration) {
   return {
     /**
      *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataCityGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataCityGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorPublicApi.dataCityGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataFocusGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataFocusGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DoctorPublicApi.dataFocusGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
      * @summary Fetches addresses of doctor with id `id`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {DoctorIdAddressesGetOrderEnum} [order] Sort order
@@ -437,13 +549,17 @@ export const DoctorPublicApiFp = function (configuration?: Configuration) {
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     async doctorIdContactsGet(
+      page?: number,
+      limit?: number,
       options?: RawAxiosRequestConfig,
     ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DoctorIdContactsGet200Response>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorIdContactsGet(options);
+      const localVarAxiosArgs = await localVarAxiosParamCreator.doctorIdContactsGet(page, limit, options);
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["DoctorPublicApi.doctorIdContactsGet"]?.[localVarOperationServerIndex]?.url;
@@ -635,6 +751,24 @@ export const DoctorPublicApiFactory = function (
   return {
     /**
      *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataCityGet(options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataFocusGet(options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
      * @summary Fetches addresses of doctor with id `id`
      * @param {boolean} [main] Only fetch main address or fetch every address except the main
      * @param {DoctorIdAddressesGetOrderEnum} [order] Sort order
@@ -657,11 +791,13 @@ export const DoctorPublicApiFactory = function (
     /**
      *
      * @summary Fetches contacts of doctor with id `id`
+     * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+     * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    doctorIdContactsGet(options?: any): AxiosPromise<DoctorIdContactsGet200Response> {
-      return localVarFp.doctorIdContactsGet(options).then((request) => request(axios, basePath));
+    doctorIdContactsGet(page?: number, limit?: number, options?: any): AxiosPromise<DoctorIdContactsGet200Response> {
+      return localVarFp.doctorIdContactsGet(page, limit, options).then((request) => request(axios, basePath));
     },
     /**
      *
@@ -768,6 +904,32 @@ export const DoctorPublicApiFactory = function (
 export class DoctorPublicApi extends BaseAPI {
   /**
    *
+   * @summary Fetches all of the cities from all of the addresses of available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorPublicApi
+   */
+  public dataCityGet(options?: RawAxiosRequestConfig) {
+    return DoctorPublicApiFp(this.configuration)
+      .dataCityGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Fetches all of the \"specializations\" of all available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DoctorPublicApi
+   */
+  public dataFocusGet(options?: RawAxiosRequestConfig) {
+    return DoctorPublicApiFp(this.configuration)
+      .dataFocusGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
    * @summary Fetches addresses of doctor with id `id`
    * @param {boolean} [main] Only fetch main address or fetch every address except the main
    * @param {DoctorIdAddressesGetOrderEnum} [order] Sort order
@@ -792,13 +954,15 @@ export class DoctorPublicApi extends BaseAPI {
   /**
    *
    * @summary Fetches contacts of doctor with id `id`
+   * @param {number} [page] Which page should be fetched, first page is used if out of range or not supplied
+   * @param {number} [limit] Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is &#x60;10&#x60;
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof DoctorPublicApi
    */
-  public doctorIdContactsGet(options?: RawAxiosRequestConfig) {
+  public doctorIdContactsGet(page?: number, limit?: number, options?: RawAxiosRequestConfig) {
     return DoctorPublicApiFp(this.configuration)
-      .doctorIdContactsGet(options)
+      .doctorIdContactsGet(page, limit, options)
       .then((request) => request(this.axios, this.basePath));
   }
 

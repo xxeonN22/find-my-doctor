@@ -49,8 +49,6 @@ import type { PatientAppointmentsGet200Response } from "../models";
 import type { PatientAppointmentsGet200ResponseAppointmentsInner } from "../models";
 // @ts-ignore
 import type { PatientAppointmentsPostRequest } from "../models";
-// @ts-ignore
-import type { UserContactsDeletePostRequest } from "../models";
 /**
  * AppointmentApi - axios parameter creator
  * @export
@@ -221,34 +219,6 @@ export const AppointmentApiAxiosParamCreator = function (configuration?: Configu
     },
     /**
      *
-     * @summary Fetches appointment by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    guestAppointmentsIdGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-      const localVarPath = `/guest/appointments/{id}`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
      * @summary Creates appointment with doctor as a guest
      * @param {GuestAppointmentsPostRequest} guestAppointmentsPostRequest
      * @param {*} [options] Override http request option.
@@ -279,51 +249,6 @@ export const AppointmentApiAxiosParamCreator = function (configuration?: Configu
       localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
       localVarRequestOptions.data = serializeDataIfNeeded(
         guestAppointmentsPostRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Deletes multiple appointments by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientAppointmentsDeletePost: async (
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'userContactsDeletePostRequest' is not null or undefined
-      assertParamExists(
-        "patientAppointmentsDeletePost",
-        "userContactsDeletePostRequest",
-        userContactsDeletePostRequest,
-      );
-      const localVarPath = `/patient/appointments/delete`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = { method: "POST", ...baseOptions, ...options };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        userContactsDeletePostRequest,
         localVarRequestOptions,
         configuration,
       );
@@ -621,27 +546,6 @@ export const AppointmentApiFp = function (configuration?: Configuration) {
     },
     /**
      *
-     * @summary Fetches appointment by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async guestAppointmentsIdGet(
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GuestAppointmentsPost201Response>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.guestAppointmentsIdGet(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AppointmentApi.guestAppointmentsIdGet"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
      * @summary Creates appointment with doctor as a guest
      * @param {GuestAppointmentsPostRequest} guestAppointmentsPostRequest
      * @param {*} [options] Override http request option.
@@ -658,32 +562,6 @@ export const AppointmentApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["AppointmentApi.guestAppointmentsPost"]?.[localVarOperationServerIndex]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Deletes multiple appointments by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async patientAppointmentsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.patientAppointmentsDeletePost(
-        userContactsDeletePostRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AppointmentApi.patientAppointmentsDeletePost"]?.[localVarOperationServerIndex]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -884,15 +762,6 @@ export const AppointmentApiFactory = function (
     },
     /**
      *
-     * @summary Fetches appointment by id
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    guestAppointmentsIdGet(options?: any): AxiosPromise<GuestAppointmentsPost201Response> {
-      return localVarFp.guestAppointmentsIdGet(options).then((request) => request(axios, basePath));
-    },
-    /**
-     *
      * @summary Creates appointment with doctor as a guest
      * @param {GuestAppointmentsPostRequest} guestAppointmentsPostRequest
      * @param {*} [options] Override http request option.
@@ -904,21 +773,6 @@ export const AppointmentApiFactory = function (
     ): AxiosPromise<GuestAppointmentsPost201Response> {
       return localVarFp
         .guestAppointmentsPost(guestAppointmentsPostRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Deletes multiple appointments by id
-     * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    patientAppointmentsDeletePost(
-      userContactsDeletePostRequest: UserContactsDeletePostRequest,
-      options?: any,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .patientAppointmentsDeletePost(userContactsDeletePostRequest, options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -1058,19 +912,6 @@ export class AppointmentApi extends BaseAPI {
 
   /**
    *
-   * @summary Fetches appointment by id
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof AppointmentApi
-   */
-  public guestAppointmentsIdGet(options?: RawAxiosRequestConfig) {
-    return AppointmentApiFp(this.configuration)
-      .guestAppointmentsIdGet(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
    * @summary Creates appointment with doctor as a guest
    * @param {GuestAppointmentsPostRequest} guestAppointmentsPostRequest
    * @param {*} [options] Override http request option.
@@ -1083,23 +924,6 @@ export class AppointmentApi extends BaseAPI {
   ) {
     return AppointmentApiFp(this.configuration)
       .guestAppointmentsPost(guestAppointmentsPostRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Deletes multiple appointments by id
-   * @param {UserContactsDeletePostRequest} userContactsDeletePostRequest
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   * @memberof AppointmentApi
-   */
-  public patientAppointmentsDeletePost(
-    userContactsDeletePostRequest: UserContactsDeletePostRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return AppointmentApiFp(this.configuration)
-      .patientAppointmentsDeletePost(userContactsDeletePostRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 

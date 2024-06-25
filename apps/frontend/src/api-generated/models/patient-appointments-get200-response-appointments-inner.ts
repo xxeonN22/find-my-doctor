@@ -69,12 +69,6 @@ export interface PatientAppointmentsGet200ResponseAppointmentsInner {
   updatedAt: string;
   /**
    *
-   * @type {string}
-   * @memberof PatientAppointmentsGet200ResponseAppointmentsInner
-   */
-  deletedAt?: string;
-  /**
-   *
    * @type {PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService}
    * @memberof PatientAppointmentsGet200ResponseAppointmentsInner
    */

@@ -131,7 +131,7 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
     },
     /**
      *
-     * @summary Fetches `username` of logged in users
+     * @summary Fetches `username` of logged in user
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -292,7 +292,7 @@ export const AuthApiFp = function (configuration?: Configuration) {
     },
     /**
      *
-     * @summary Fetches `username` of logged in users
+     * @summary Fetches `username` of logged in user
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -393,7 +393,7 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
     },
     /**
      *
-     * @summary Fetches `username` of logged in users
+     * @summary Fetches `username` of logged in user
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -460,7 +460,7 @@ export class AuthApi extends BaseAPI {
 
   /**
    *
-   * @summary Fetches `username` of logged in users
+   * @summary Fetches `username` of logged in user
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof AuthApi

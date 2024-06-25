@@ -20,10 +20,10 @@
 export interface PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService {
   /**
    *
-   * @type {string}
+   * @type {number}
    * @memberof PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService
    */
-  id: string;
+  id: number;
   /**
    *
    * @type {string}
@@ -54,10 +54,4 @@ export interface PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService 
    * @memberof PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService
    */
   updatedAt: string;
-  /**
-   *
-   * @type {string}
-   * @memberof PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService
-   */
-  deletedAt?: string;
 }

@@ -72,12 +72,6 @@ export interface GuestAppointmentsPost201Response {
   updatedAt: string;
   /**
    *
-   * @type {string}
-   * @memberof GuestAppointmentsPost201Response
-   */
-  deletedAt?: string;
-  /**
-   *
    * @type {PatientAppointmentsGet200ResponseAppointmentsInnerAllOfService}
    * @memberof GuestAppointmentsPost201Response
    */

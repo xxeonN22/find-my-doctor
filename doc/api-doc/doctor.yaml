@@ -499,8 +499,6 @@ paths:
         - doctor-private
       requestBody:
         required: true
-        example:
-
         content:
           application/json:
             schema:

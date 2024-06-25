@@ -40,6 +40,34 @@ import type { DataEnumNameLocaleGet200ResponseInner } from "../models";
 export const DataApiAxiosParamCreator = function (configuration?: Configuration) {
   return {
     /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/city`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
      * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
      * @summary Fetches available valid values of an enum `name` and it\'s translation in `locale`
      * @param {*} [options] Override http request option.
@@ -47,6 +75,34 @@ export const DataApiAxiosParamCreator = function (configuration?: Configuration)
      */
     dataEnumNameLocaleGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
       const localVarPath = `/data/enum/{name}/{locale}`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = { method: "GET", ...baseOptions, ...options };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+      const localVarPath = `/data/focus`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
       let baseOptions;
@@ -78,6 +134,27 @@ export const DataApiFp = function (configuration?: Configuration) {
   const localVarAxiosParamCreator = DataApiAxiosParamCreator(configuration);
   return {
     /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataCityGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataCityGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DataApi.dataCityGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
      * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
      * @summary Fetches available valid values of an enum `name` and it\'s translation in `locale`
      * @param {*} [options] Override http request option.
@@ -100,6 +177,27 @@ export const DataApiFp = function (configuration?: Configuration) {
           configuration,
         )(axios, localVarOperationServerBasePath || basePath);
     },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async dataFocusGet(
+      options?: RawAxiosRequestConfig,
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.dataFocusGet(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["DataApi.dataFocusGet"]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
   };
 };
 
@@ -111,6 +209,15 @@ export const DataApiFactory = function (configuration?: Configuration, basePath?
   const localVarFp = DataApiFp(configuration);
   return {
     /**
+     *
+     * @summary Fetches all of the cities from all of the addresses of available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataCityGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataCityGet(options).then((request) => request(axios, basePath));
+    },
+    /**
      * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
      * @summary Fetches available valid values of an enum `name` and it\'s translation in `locale`
      * @param {*} [options] Override http request option.
@@ -118,6 +225,15 @@ export const DataApiFactory = function (configuration?: Configuration, basePath?
      */
     dataEnumNameLocaleGet(options?: any): AxiosPromise<Array<DataEnumNameLocaleGet200ResponseInner>> {
       return localVarFp.dataEnumNameLocaleGet(options).then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Fetches all of the \"specializations\" of all available doctors
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataFocusGet(options?: any): AxiosPromise<Array<string>> {
+      return localVarFp.dataFocusGet(options).then((request) => request(axios, basePath));
     },
   };
 };
@@ -130,6 +246,19 @@ export const DataApiFactory = function (configuration?: Configuration, basePath?
  */
 export class DataApi extends BaseAPI {
   /**
+   *
+   * @summary Fetches all of the cities from all of the addresses of available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DataApi
+   */
+  public dataCityGet(options?: RawAxiosRequestConfig) {
+    return DataApiFp(this.configuration)
+      .dataCityGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
    * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
    * @summary Fetches available valid values of an enum `name` and it\'s translation in `locale`
    * @param {*} [options] Override http request option.
@@ -139,6 +268,19 @@ export class DataApi extends BaseAPI {
   public dataEnumNameLocaleGet(options?: RawAxiosRequestConfig) {
     return DataApiFp(this.configuration)
       .dataEnumNameLocaleGet(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Fetches all of the \"specializations\" of all available doctors
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof DataApi
+   */
+  public dataFocusGet(options?: RawAxiosRequestConfig) {
+    return DataApiFp(this.configuration)
+      .dataFocusGet(options)
       .then((request) => request(this.axios, this.basePath));
   }
 }

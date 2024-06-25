@@ -12,6 +12,10 @@
  * Do not edit the class manually.
  */
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { PatientGet200ResponseAllOfLogin } from "./patient-get200-response-all-of-login";
+
 /**
  *
  * @export
@@ -30,4 +34,10 @@ export interface PatientGet200Response {
    * @memberof PatientGet200Response
    */
   surname?: string;
+  /**
+   *
+   * @type {PatientGet200ResponseAllOfLogin}
+   * @memberof PatientGet200Response
+   */
+  login: PatientGet200ResponseAllOfLogin;
 }

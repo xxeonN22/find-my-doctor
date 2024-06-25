@@ -41,7 +41,7 @@ export interface PatientAppointmentsPostRequest {
    * @type {string}
    * @memberof PatientAppointmentsPostRequest
    */
-  endTime: string;
+  endTime?: string;
   /**
    *
    * @type {boolean}

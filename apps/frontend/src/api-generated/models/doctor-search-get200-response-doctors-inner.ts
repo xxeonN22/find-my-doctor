@@ -61,4 +61,10 @@ export interface DoctorSearchGet200ResponseDoctorsInner {
    * @memberof DoctorSearchGet200ResponseDoctorsInner
    */
   stats: DoctorSearchGet200ResponseDoctorsInnerAllOfStats;
+  /**
+   *
+   * @type {boolean}
+   * @memberof DoctorSearchGet200ResponseDoctorsInner
+   */
+  like: boolean;
 }
