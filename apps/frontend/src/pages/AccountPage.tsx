@@ -1,10 +1,13 @@
 import React from "react";
 import MainContainer from "@/components/Layout/MainContainer";
+import PatientProfilePage from "@/components/PatientProfilePage/PatientProfilePage";
+import DoctorPersonalProfilePage from "@/components/DoctorPersonalProfilePage/DoctorPersonalProfilePage";
 
-const AccountPage = () => (
-  <MainContainer>
-    <div>AccountPage</div>
-  </MainContainer>
-);
+const AccountPage = () => {
+  const typeOfUser = "Doctor";
+  return (
+    <MainContainer>{typeOfUser === "PATIENT" ? <PatientProfilePage /> : <DoctorPersonalProfilePage />}</MainContainer>
+  );
+};
 
 export default AccountPage;
