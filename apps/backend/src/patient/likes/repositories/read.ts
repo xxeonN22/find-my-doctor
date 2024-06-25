@@ -1,6 +1,6 @@
 import { Result } from "@badrap/result";
 import prisma from "@/client";
-import { LikesFilter, LikesReadManyResult, LikesReadParams, LikesReadResult } from "./types/data";
+import { LikedResult, LikesFilter, LikesReadManyResult, LikesReadParams } from "./types/data";
 import { CountResult } from "@/types/generic";
 
 export const readMany = async (filter: LikesFilter, params: LikesReadParams): LikesReadManyResult => {
@@ -41,7 +41,7 @@ export const count = async (filter: LikesFilter): CountResult => {
   }
 };
 
-export const read = async (patientId: number, doctorId: number): LikesReadResult => {
+export const read = async (patientId: number, doctorId: number): LikedResult => {
   try {
     return Result.ok(
       await prisma.likedDoctor.findFirstOrThrow({
