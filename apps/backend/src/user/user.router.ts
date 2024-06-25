@@ -12,9 +12,9 @@ UserRouter.put("/:user/login", userLoginController.userLoginUpdate);
 UserRouter.post("/:user/addresses", userAddressController.createAddresses);
 UserRouter.get("/:user/addresses", userAddressController.readAddresses);
 UserRouter.put("/:user/addresses", userAddressController.updateAddresses);
-UserRouter.post("/:user/addresses/delete", userAddressController.deleteAddresses);
+UserRouter.delete("/:user/addresses/:id", userAddressController.deleteAddress);
 
 UserRouter.post("/:user/contacts", userContactController.createContacts);
 UserRouter.get("/:user/contacts", userContactController.readContacts);
 UserRouter.put("/:user/contacts", userContactController.updateContacts);
-UserRouter.post("/:user/contacts/delete", userContactController.deleteContacts);
+UserRouter.delete("/:user/contacts/:id", userContactController.deleteContact);

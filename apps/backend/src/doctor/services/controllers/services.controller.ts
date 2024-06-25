@@ -13,7 +13,7 @@ import {
 import { doctorServicesRepository } from "../repositories";
 import {
   createServicesRequestSchema,
-  deleteRequestSchema,
+  paramIdRequestSchema,
   readServicesPubRequestSchema,
   readServicesRequestSchema,
   updateServicesRequestSchema,
@@ -187,18 +187,25 @@ const updateServices = async (req: Request, res: Response) => {
   res.status(200).send(services.value);
 };
 
-const deleteAppointments = async (req: Request, res: Response) => {
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
+const deleteService = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const appointments = await doctorServicesRepository.removeMany(request.body);
+  const appointments = await doctorServicesRepository.softRemove(request.params.id, userDoctor.value.doctor.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;
@@ -212,5 +219,5 @@ export const doctorServicesController = {
   readServices,
   readServicesPublic,
   updateServices,
-  deleteAppointments,
+  deleteService,
 };

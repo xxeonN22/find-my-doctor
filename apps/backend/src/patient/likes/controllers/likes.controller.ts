@@ -184,7 +184,7 @@ const deleteLiked = async (req: Request, res: Response) => {
   res.status(200).send();
 };
 
-export const patientAppointmentsController = {
+export const patientLikedController = {
   createLiked,
   readLiked,
   deleteLiked,

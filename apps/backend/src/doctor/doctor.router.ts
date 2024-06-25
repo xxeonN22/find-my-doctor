@@ -11,7 +11,7 @@ export const DoctorRouter = Router();
 
 DoctorRouter.get("/", doctorAuthController.readDoctor);
 DoctorRouter.put("/", doctorAuthController.updateDoctor);
-DoctorRouter.delete("/", doctorAuthController.deleteDoctor);
+DoctorRouter.post("/delete", doctorAuthController.deleteDoctor);
 
 DoctorRouter.post("/register", doctorAuthController.registerDoctor);
 
@@ -23,7 +23,7 @@ DoctorRouter.post("/hours/delete", doctorHoursController.deleteHours);
 DoctorRouter.get("/hours/exceptions", doctorHoursExcController.readHoursExceptions);
 DoctorRouter.post("/hours/exceptions", doctorHoursExcController.createHoursExceptions);
 DoctorRouter.put("/hours/exceptions", doctorHoursExcController.updateHoursExceptions);
-DoctorRouter.post("/hours/exceptions/delete", doctorHoursExcController.deleteHoursExceptions);
+DoctorRouter.delete("/hours/exceptions/:id", doctorHoursExcController.deleteHoursException);
 
 DoctorRouter.get("/appointments", doctorAppointmentsController.readAppointments);
 DoctorRouter.put("/appointments", doctorAppointmentsController.updateAppointments);
@@ -32,7 +32,7 @@ DoctorRouter.post("/appointments/delete", doctorAppointmentsController.deleteApp
 DoctorRouter.get("/services", doctorServicesController.readServices);
 DoctorRouter.post("/services", doctorServicesController.createServices);
 DoctorRouter.put("/services", doctorServicesController.updateServices);
-DoctorRouter.post("/services/delete", doctorServicesController.deleteAppointments);
+DoctorRouter.delete("/services/:id", doctorServicesController.deleteService);
 
 DoctorRouter.get("/ratings", doctorRatingsController.readRatings);
 

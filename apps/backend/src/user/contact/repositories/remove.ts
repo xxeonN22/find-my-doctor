@@ -18,3 +18,18 @@ export const removeMany = async (data: GenericDeleteRequest, userId: number): Ge
     return Result.err(err as Error);
   }
 };
+
+export const remove = async (id: number, userId: number): GenericResult => {
+  try {
+    await prisma.contact.delete({
+      where: {
+        id,
+        userId,
+      },
+    });
+
+    return Result.ok(true);
+  } catch (err) {
+    return Result.err(err as Error);
+  }
+};

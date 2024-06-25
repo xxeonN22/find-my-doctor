@@ -1,6 +1,6 @@
 import { createMany } from "./create";
 import { count, readMany } from "./read";
-import { removeMany, softRemoveMany } from "./remove";
+import { remove, removeMany, softRemove, softRemoveMany } from "./remove";
 import { updateMany } from "./update";
 
 export const doctorServicesRepository = {
@@ -9,5 +9,7 @@ export const doctorServicesRepository = {
   count,
   updateMany,
   softRemoveMany,
+  softRemove,
   removeMany,
+  remove,
 };

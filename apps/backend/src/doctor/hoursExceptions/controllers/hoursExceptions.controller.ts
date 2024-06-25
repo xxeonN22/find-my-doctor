@@ -13,7 +13,7 @@ import {
 } from "@/utils/utils";
 import {
   createOpeningHoursExcRequestSchema,
-  deleteRequestSchema,
+  paramIdRequestSchema,
   readHoursExcPrivRequestSchema,
   readHoursExcPubRequestSchema,
   updateOpeningHoursExcRequestSchema,
@@ -172,7 +172,10 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
     return;
   }
 
+  const doctorId = userDoctor.value.doctor.id;
+
   const data = request.body.map((body) => ({
+    doctorId,
     id: body.id,
     date: body.date,
     from: body.from ?? null,
@@ -192,7 +195,7 @@ const updateHoursExceptions = async (req: Request, res: Response) => {
   res.status(200).send(hours.value);
 };
 
-const deleteHoursExceptions = async (req: Request, res: Response) => {
+const deleteHoursException = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
@@ -205,12 +208,12 @@ const deleteHoursExceptions = async (req: Request, res: Response) => {
     return;
   }
 
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const hours = await doctorHoursExcRepository.removeMany(request.body);
+  const hours = await doctorHoursExcRepository.remove(request.params.id, userDoctor.value.doctor.id);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
@@ -224,5 +227,5 @@ export const doctorHoursExcController = {
   readHoursExceptions,
   readHoursExcByDoctorId,
   updateHoursExceptions,
-  deleteHoursExceptions,
+  deleteHoursException,
 };
