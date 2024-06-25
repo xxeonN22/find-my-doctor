@@ -11,7 +11,12 @@ export const readMany = async (filter: LikesFilter, params: LikesReadParams): Li
         include: {
           doctor: {
             include: {
-              user: true,
+              user: {
+                include: {
+                  address: true,
+                },
+              },
+              stats: true,
             },
           },
         },

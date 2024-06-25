@@ -13,7 +13,12 @@ export const createMany = async (ids: number[], patientId: number): LikesReadMan
         include: {
           doctor: {
             include: {
-              user: true,
+              user: {
+                include: {
+                  address: true,
+                },
+              },
+              stats: true,
             },
           },
         },
@@ -35,7 +40,12 @@ export const create = async (doctorId: number, patientId: number): LikesReadResu
         include: {
           doctor: {
             include: {
-              user: true,
+              user: {
+                include: {
+                  address: true,
+                },
+              },
+              stats: true,
             },
           },
         },

@@ -103,3 +103,20 @@ export const updateRatingRequestSchema = z.object({
     text: z.string().min(5).max(65536).optional(),
   }),
 });
+
+export const readLikedRequestSchema = z.object({
+  query: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating).optional(),
+    name: z.string().min(1).max(255).optional(),
+    surname: z.string().min(1).max(255).optional(),
+    focus: z.string().min(1).max(255).optional(),
+    ...paginationSchema,
+  }),
+});
+
+export const likedRequestSchema = z.object({
+  params: z.object({
+    doctorId: z.coerce.number().int().nonnegative(),
+  }),
+});
