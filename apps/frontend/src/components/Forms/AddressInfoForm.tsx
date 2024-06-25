@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { isPostalCode } from "validator";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "../ui/checkbox";
 
 const formSchema = z.object({
   state: z.string({ message: "Toto pole je povinné" }).min(1, "Štát je povinný"),
@@ -18,14 +19,20 @@ const formSchema = z.object({
       message: "Zip kód je neplatný",
     }),
   address: z.string({ message: "Toto pole je povinné" }).min(1, "Adresa je povinná"),
+  isMain: z.boolean(),
 });
 
 interface AddressInfoFormProps {
+  editAddress: null | string;
   aboveFormChildren: React.ReactNode;
   underFormChildren: React.ReactNode;
 }
 
-function AddressInfoForm({ aboveFormChildren, underFormChildren }: AddressInfoFormProps): React.JSX.Element {
+function AddressInfoForm({
+  editAddress,
+  aboveFormChildren,
+  underFormChildren,
+}: AddressInfoFormProps): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -34,12 +41,20 @@ function AddressInfoForm({ aboveFormChildren, underFormChildren }: AddressInfoFo
       street: "",
       zip: "",
       address: "",
+      isMain: false,
     },
   });
 
   const inputStyleClass = "w-full border-gray-300";
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => values;
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    if (editAddress) {
+      // existing address
+    } else {
+      return values;
+    }
+    return values;
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -106,6 +121,21 @@ function AddressInfoForm({ aboveFormChildren, underFormChildren }: AddressInfoFo
                   <FormLabel>ZIP</FormLabel>
                   <FormControl>
                     <Input className={inputStyleClass} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              name="isMain"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Hlavná adresa</FormLabel>
+                  <FormControl>
+                    <div>
+                      <Checkbox checked={field.value} onCheckedChange={field.onChange} {...field} />
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StarFilledIcon } from "@radix-ui/react-icons";
 import UnregisteredPatientForm from "@/components/Forms/UnregisteredPatientForm";
 import DoctorInfo from "./DoctorInfo";
@@ -11,11 +11,23 @@ import ContactInfo from "./ContactInfo";
 import OfficeHoursForm from "@/components/Forms/OfficeHoursForm/OfficeHoursForm";
 import Rating from "./Rating";
 import Modal from "@/components/Modal/Modal";
+import Paging from "@/components/Paging/Paging";
+
+const getItemsPerPage = () => {
+  if (window.innerWidth >= 640) {
+    return 4;
+  }
+  return 1;
+};
 
 const DoctorPublicProfilePage = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [openUnregistered, setOpenUnregistered] = useState(false);
   const [selectedTime, setSelectedTime] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(getItemsPerPage);
+
   const doctorInfo = {
     title: "Mudr.",
     name: "Martin Novák",
@@ -26,7 +38,21 @@ const DoctorPublicProfilePage = () => {
     rating: 4.9,
   };
 
-  const fakeRatings = [1, 2, 3, 4];
+  useEffect(() => {
+    const handleResize = () => {
+      setItemsPerPage(getItemsPerPage());
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  const fakeRatings = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  const paginatedRatings = fakeRatings.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
   const unregistered = true;
 
   const handleReservation = () => {
@@ -39,7 +65,7 @@ const DoctorPublicProfilePage = () => {
   return (
     <div className="flex flex-col gap-10 ">
       <Modal open={openUnregistered} onOpenChange={() => setOpenUnregistered(!openUnregistered)}>
-        <UnregisteredPatientForm closeModal={() => setOpenUnregistered(false)} />
+        <UnregisteredPatientForm />
       </Modal>
       <div className="flex justify-center">
         <DoctorInfo />
@@ -49,7 +75,7 @@ const DoctorPublicProfilePage = () => {
           <AccordionItem value="officeHours">
             <AccordionTrigger>Ordinačné hodiny</AccordionTrigger>
             <AccordionContent>
-              <OfficeHoursForm aboveFormChildren="" underFormChildren="" />
+              <OfficeHoursForm readOnly aboveFormChildren="" underFormChildren="" />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -73,15 +99,24 @@ const DoctorPublicProfilePage = () => {
               </div>
             </AccordionTrigger>
             <AccordionContent className="flex flex-wrap gap-5 justify-center">
-              {fakeRatings.map((rating) => (
-                <Rating key={rating} name="Fero" rating={4} description="Bolo to celkom fajn " />
+              {paginatedRatings.map((rating) => (
+                <Rating key={rating} name="Fero" rating={rating} description="Bolo to celkom fajn " />
               ))}
+              <Paging
+                className=""
+                totalItems={fakeRatings.length}
+                itemsPerPage={itemsPerPage}
+                onPageChange={setCurrentPage}
+              />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
       </div>
+      <div className="text-center">
+        <h1>Vyberte druh vyšetrenia, dátum a čas kedy sa chcete objednať</h1>
+      </div>
       <div className="flex gap-10 justify-center flex-wrap">
-        <Select>
+        <Select onValueChange={setSelectedService}>
           <SelectTrigger className="w-80 h-12">
             <SelectValue placeholder="Vyberte typ vyšetrenia" />
           </SelectTrigger>
@@ -99,7 +134,9 @@ const DoctorPublicProfilePage = () => {
       </div>
       <TimeWindowSelect selectedTime={selectedTime} setSelectedTime={setSelectedTime} />
       <div className="flex justify-center">
-        <Button onClick={handleReservation}>Vytvoriť rezerváciu</Button>
+        <Button disabled={selectedTime === "" || selectedService === ""} onClick={handleReservation}>
+          Vytvoriť rezerváciu
+        </Button>
       </div>
     </div>
   );

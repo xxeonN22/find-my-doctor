@@ -56,41 +56,41 @@ components:
 
 
     Register:
-      allOf:
-      - type: object
-        properties:
-          doctor:
-            allOf:
-              - $ref: '#/components/schemas/DegreesRequired'
-              - type: object
-                properties:
-                  focus:
-                    type: string
-                required:
-                - focus
-          login:
-            $ref: 'general.yaml#/components/schemas/Login'
-          user:
-            $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
-          address:
-            allOf:
-            - $ref: 'general.yaml#/components/schemas/Address'
+      type: object
+      properties:
+        doctor:
+          allOf:
+            - $ref: '#/components/schemas/DegreesRequired'
             - type: object
+              properties:
+                focus:
+                  type: string
               required:
-              - state
-              - city
-              - street
-              - zip
-          contacts:
-            type: array
-            items:
-              $ref: 'general.yaml#/components/schemas/ContactRequired'
-        required:
-        - login
-        - focus
-        - user
-        - address
-        - contacts
+              - focus
+        login:
+          $ref: 'general.yaml#/components/schemas/Login'
+        user:
+          $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+        address:
+          allOf:
+          - $ref: 'general.yaml#/components/schemas/Address'
+          - type: object
+            required:
+            - state
+            - city
+            - street
+            - zip
+        contacts:
+          type: array
+          items:
+            $ref: 'general.yaml#/components/schemas/ContactRequired'
+      required:
+      - doctor
+      - login
+      - focus
+      - user
+      - address
+      - contacts
 
 
     TimeSlot:
@@ -210,7 +210,7 @@ components:
               focus:
                 type: string
         user:
-          $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
+          $ref: 'general.yaml#/components/schemas/PersonalDetails'
         login:
           $ref: 'general.yaml#/components/schemas/Password'
       required:
@@ -259,18 +259,19 @@ components:
             - type: object
               properties:
                 address:
-                  type: array
-                  items:
-                    $ref: 'general.yaml#/components/schemas/AddressRequired'
+                  $ref: 'general.yaml#/components/schemas/AddressRequired'
           stats:
             type: object
             properties:
               rating:
                 type: number
+          like:
+            type: boolean
         required:
         - user
         - focus
         - stats
+        - like
 
 
     DoctorAddress:
@@ -323,14 +324,9 @@ components:
     
     DoctorServiceResponse:
       allOf:
-      - type: object
-        properties:
-          id:
-            type: string
-        required:
-        - id
+      - $ref: 'general.yaml#/components/schemas/Id'
       - $ref: '#/components/schemas/DoctorServiceRequired'
-      - $ref: 'general.yaml#/components/schemas/DatesAll'
+      - $ref: 'general.yaml#/components/schemas/Dates'
 
 
     DoctorAppointmentUpdate:
@@ -346,7 +342,7 @@ components:
       allOf:
       - $ref: 'general.yaml#/components/schemas/Id'
       - $ref: 'general.yaml#/components/schemas/AppointmentRequired'
-      - $ref: 'general.yaml#/components/schemas/DatesAll'
+      - $ref: 'general.yaml#/components/schemas/Dates'
       - type: object
         properties:
           service:
@@ -373,7 +369,7 @@ components:
       allOf:
         - $ref: 'general.yaml#/components/schemas/Id'
         - $ref: 'general.yaml#/components/schemas/Rating'
-        - $ref: 'general.yaml#/components/schemas/DatesBase'
+        - $ref: 'general.yaml#/components/schemas/Dates'
         - type: object
           properties:
             patient:
@@ -661,7 +657,22 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Exceptions with some of the Ids not found, the rest were updated
+          description: Exceptions with some of the Ids not found
+  auth/hours/exceptions/id:
+    delete:
+      summary: Deletes opening hours exception
+      tags:
+      - doctor
+      - doctor-private
+      responses:
+        "200":
+          description: Successfuly deleted exception
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Exceptions with `id` not found
   auth/hours/exceptions/delete:
     post:
       summary: Deletes opening hours
@@ -682,7 +693,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Exceptions with some of the Ids not found, the rest were deleted
+          description: Exceptions with some of the Ids not found
 
   auth/appointments:
     get:
@@ -772,6 +783,23 @@ paths:
           description: Bad request
         "401":
           description: Did not receive session Id, could not authenticate user
+  # ? not used on FE
+  auth/appointments/id:
+    delete:
+      summary: Deletes appointment with `id`
+      tags:
+        - doctor
+        - doctor-private
+      responses:
+        "200":
+          description: Successfuly deleted appointment
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Appointment not found
+
   auth/services:
     get:
       summary: Fetches services of logged in doctor
@@ -857,7 +885,23 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with some of the Ids found, the rest were updated
+          description: Services with some of the Ids found
+  auth/services/id:
+    delete:
+      summary: Deletes service with `id`
+      tags:
+      - doctor
+      - doctor-private
+      responses:
+        "200":
+          description: Successfuly deleted service
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+        "404":
+          description: Service not found
+  # ? not used on FE
   auth/services/delete:
     post:
       summary: Deletes services of logged in doctor
@@ -878,7 +922,8 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Services with some of the Ids not found, the rest were deleted
+          description: Services with some of the Ids not found
+
   auth/ratings:
     get:
       summary: Fetches ratings of logged in doctor
@@ -1038,8 +1083,8 @@ paths:
     get:
       summary: Fetches addresses of doctor with id `id`
       tags:
-        - doctor
-        - doctor-public
+      - doctor
+      - doctor-public
       parameters:
       - in: query
         name: main
@@ -1076,6 +1121,9 @@ paths:
       tags:
        - doctor
        - doctor-public
+      parameters:
+      - $ref: 'general.yaml#/components/parameters/Page'
+      - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
           description: Returns requested contacts
@@ -1177,6 +1225,8 @@ paths:
           description: Zip code in doctor's address info
           schema:
             type: string
+        - $ref: 'general.yaml#/components/parameters/Page'
+        - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
           description: Returns requested doctors with their main address
@@ -1196,3 +1246,41 @@ paths:
                   - pagination
         "400":
           description: Bad request
+
+  focus:
+    get:
+      summary: Fetches all of the "specializations" of all available doctors
+      tags:
+      - doctor
+      - doctor-public
+      - data
+      responses:
+        "200":
+          description: Returns "specializations"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "400":
+          description: Bad request
+  city:
+    get:
+      summary: Fetches all of the cities from all of the addresses of available doctors
+      tags:
+      - doctor
+      - doctor-public
+      - data
+      responses:
+        "200":
+          description: Returns cities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "400":
+          description: Bad request
+
