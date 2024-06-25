@@ -7,5 +7,5 @@ const app = createServer();
 
 app.listen(process.env.PORT, () => {
   // eslint-disable-next-line no-console
-  console.log(`API listening on port ${process.env.PORT}`);
+  console.log(`Server listening on port ${process.env.PORT}`);
 });

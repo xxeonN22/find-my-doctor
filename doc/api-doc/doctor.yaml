@@ -14,13 +14,13 @@ components:
         day:
           type: string
           enum: [
-            MONDAY,
-            TUESDAY,
-            WEDNESDAY,
-            THURSDAY,
-            FRIDAY,
-            SATURDAY,
-            SUNDAY
+            Pondelok,
+            Utorok,
+            Streda,
+            Stvrtok,
+            Piatok,
+            Sobota,
+            Nedela
           ]
 
     DayRequired:
