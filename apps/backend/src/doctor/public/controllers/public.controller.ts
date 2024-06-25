@@ -12,6 +12,7 @@ import {
   handleRepositoryErrors,
   keepProps,
   parseRequest,
+  buildFullnameSearch,
 } from "@/utils/utils";
 import { SearchFilter } from "../repositories/types/data";
 import { doctorPublicRepository } from "../repositories";
@@ -43,8 +44,7 @@ const searchDoctors = async (req: Request, res: Response) => {
 
   const filter: SearchFilter = {
     user: {
-      name: request.query.name,
-      surname: request.query.surname,
+      ...buildFullnameSearch(request.query),
       address: {
         some,
       },

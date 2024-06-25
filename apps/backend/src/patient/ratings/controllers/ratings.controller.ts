@@ -10,6 +10,7 @@ import {
   handleRepositoryErrors,
   keepProps,
   parseRequest,
+  buildFullnameSearch,
 } from "@/utils/utils";
 import { patientRatingsRepository } from "../repositories";
 import {
@@ -75,8 +76,7 @@ const readRatings = async (req: Request, res: Response) => {
   const filter: GenericDoctorNameFilter = {
     doctor: {
       user: {
-        name: request.query.name,
-        surname: request.query.surname,
+        ...buildFullnameSearch(request.query),
         deletedAt: null,
       },
     },

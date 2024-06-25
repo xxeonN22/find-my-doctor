@@ -4,7 +4,15 @@ import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import { UserType } from "@prisma/client";
-import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
+import {
+  Pagination,
+  ReadPaginated,
+  CountCallback,
+  Optional,
+  PaginationParams,
+  FullnameSearch,
+  FullnameOptional,
+} from "@/types/generic";
 import { HashedPassword, PrismaSortByAppointment, SortByAppointmentParams, TimeFilterParams } from "@/types/data";
 import { userLoginRepository } from "@/user/login/repositories";
 import { DivideByDate, SortByAppointments, SortOrder } from "@/types/enum";
@@ -277,6 +285,11 @@ export const buildSortByAppointment = (data: SortByAppointmentParams, userType: 
     [data.sort]: order,
   };
 };
+
+export const buildFullnameSearch = (params: FullnameOptional): FullnameSearch => ({
+  name: params.name ? { contains: params.name, mode: "insensitive" } : undefined,
+  surname: params.surname ? { contains: params.surname, mode: "insensitive" } : undefined,
+});
 
 export const deleteProps = <T extends Object>(data: T, propsToDelete: string[]) => {
   Object.keys(data).forEach((prop) => {

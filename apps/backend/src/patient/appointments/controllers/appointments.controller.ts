@@ -13,6 +13,7 @@ import {
   buildTimeFilter,
   deleteProps,
   keepProps,
+  buildFullnameSearch,
 } from "@/utils/utils";
 import { patientAppointmentsRepository } from "../repositories";
 import {
@@ -83,7 +84,7 @@ const readAppointments = async (req: Request, res: Response) => {
     patientId: patient.value.id,
     doctor: {
       user: {
-        ...request.query,
+        ...buildFullnameSearch(request.query),
         deletedAt: null,
       },
     },

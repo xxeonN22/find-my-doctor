@@ -1,7 +1,7 @@
 import { Contact, Doctor, DoctorService } from "@prisma/client";
-import { DbResult, FullName, GenericDoctorNameFilter } from "@/types/generic";
+import { DbResult, FullName } from "@/types/generic";
 import { PrismaPagination } from "@/utils/utils";
-import { AppointmentIdLess, FilterByIds, PrismaSortByAppointment } from "@/types/data";
+import { AppointmentIdLess, PrismaSortByAppointment } from "@/types/data";
 
 export type AppointmentCreate = {
   appointment: {
@@ -41,16 +41,6 @@ export type AppointmentResult = AppointmentIdLess & {
 export type AppointmentReadResult = DbResult<AppointmentResult>;
 
 export type AppointmentReadManyResult = DbResult<AppointmentResult[]>;
-
-export type AppointmentFilter = {
-  patientId: number;
-  startTime?: {
-    gte?: Date;
-    lte?: Date;
-  };
-  deletedAt: null;
-} & FilterByIds &
-  GenericDoctorNameFilter;
 
 export type AppointmentReadParams = {
   sort: {
