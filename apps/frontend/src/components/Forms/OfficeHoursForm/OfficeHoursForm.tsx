@@ -45,7 +45,7 @@ function OfficeHoursForm({
     <div className="flex flex-col items-center">
       {aboveFormChildren}
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form className="flex flex-col items-center" onSubmit={form.handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-2">
             <DayInputs readOnly={readOnly} day="Pondelok" />
             <DayInputs readOnly={readOnly} day="Utorok" />
