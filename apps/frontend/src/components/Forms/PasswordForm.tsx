@@ -44,6 +44,12 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      newUsername: "",
+      currentPassword: "",
+      newPassword: "",
+      newPasswordConfirm: "",
+    },
   });
 
   const inputStyleClass = "w-full border-gray-300";

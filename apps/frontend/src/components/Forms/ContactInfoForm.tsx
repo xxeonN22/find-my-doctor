@@ -30,7 +30,9 @@ function ContactInfoForm({ aboveFormChildren, underFormChildren }: ContactInfoFo
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      email: "",
       emailDescription: "",
+      contact: "",
       contactDescription: "",
     },
   });

@@ -37,6 +37,22 @@ function OfficeHoursForm({
 }: OfficeHoursInfoFormProps): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      pondelokStartDay: "",
+      pondelokEndDay: "",
+      utorokStartDay: "",
+      utorokEndDay: "",
+      stredaStartDay: "",
+      stredaEndDay: "",
+      stvrtokStartDay: "",
+      stvrtokEndDay: "",
+      piatokStartDay: "",
+      piatokEndDay: "",
+      sobotaStartDay: "",
+      sobotaEndDay: "",
+      nedelaStartDay: "",
+      nedelaEndDay: "",
+    },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => values;

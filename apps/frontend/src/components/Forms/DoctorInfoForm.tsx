@@ -25,7 +25,11 @@ function DoctorInfoForm({ aboveFormChildren, underFormChildren }: DoctorInfoForm
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      degreeBefore: "",
       degreeAfter: "",
+      name: "",
+      surname: "",
+      currentPassword: "",
     },
   });
 

@@ -28,6 +28,13 @@ interface AddressInfoFormProps {
 function AddressInfoForm({ aboveFormChildren, underFormChildren }: AddressInfoFormProps): React.JSX.Element {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      state: "",
+      city: "",
+      street: "",
+      zip: "",
+      address: "",
+    },
   });
 
   const inputStyleClass = "w-full border-gray-300";

@@ -29,6 +29,10 @@ function DeleteAccountForm({ aboveFormChildren, underFormChildren }: DeleteFormP
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
   });
 
   const inputStyleClass = "w-full border-gray-300";
