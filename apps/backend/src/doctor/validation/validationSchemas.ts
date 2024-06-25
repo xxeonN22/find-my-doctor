@@ -1,11 +1,14 @@
 import { z } from "zod";
 import { ContactKind } from "@prisma/client";
-import { divideSchema, idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
+import { divideSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
 import { Day, SortByAppointments, SortByRating } from "@/types/enum";
 import { SortBySearch, SortByService } from "@/doctor/types/enum";
 
 export const deleteRequestSchema = z.object({
-  body: idArrSchema,
+  body: z.object({
+    ids: z.array(idSchema.id),
+    date: z.coerce.date().optional(),
+  }),
 });
 
 export const registerDoctorRequestSchema = z.object({
@@ -128,8 +131,8 @@ export const readAppointmentsRequestSchema = z.object({
     sort: z.nativeEnum(SortByAppointments).optional(),
     date: z.coerce.date().optional(),
     ...divideSchema,
-    service: z.string().min(1).max(255).optional(),
     ...paginationSchema,
+    service: z.string().min(3).max(255).optional(),
   }),
 });
 
@@ -252,7 +255,6 @@ export const searchRequestSchema = z.object({
     city: z.string().min(1).max(255).optional(),
     street: z.string().min(1).max(255).optional(),
     zip: z.string().min(2).max(16).optional(),
-    ...divideSchema,
     ...paginationSchema,
   }),
 });
