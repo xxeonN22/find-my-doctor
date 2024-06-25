@@ -24,6 +24,7 @@ const DoctorPublicProfilePage = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [openUnregistered, setOpenUnregistered] = useState(false);
   const [selectedTime, setSelectedTime] = useState("");
+  const [selectedService, setSelectedService] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(getItemsPerPage);
 
@@ -111,8 +112,11 @@ const DoctorPublicProfilePage = () => {
           </AccordionItem>
         </Accordion>
       </div>
+      <div className="text-center">
+        <h1>Vyberte druh vyšetrenia, dátum a čas kedy sa chcete objednať</h1>
+      </div>
       <div className="flex gap-10 justify-center flex-wrap">
-        <Select>
+        <Select onValueChange={setSelectedService}>
           <SelectTrigger className="w-80 h-12">
             <SelectValue placeholder="Vyberte typ vyšetrenia" />
           </SelectTrigger>
@@ -130,7 +134,9 @@ const DoctorPublicProfilePage = () => {
       </div>
       <TimeWindowSelect selectedTime={selectedTime} setSelectedTime={setSelectedTime} />
       <div className="flex justify-center">
-        <Button onClick={handleReservation}>Vytvoriť rezerváciu</Button>
+        <Button disabled={selectedTime === "" || selectedService === ""} onClick={handleReservation}>
+          Vytvoriť rezerváciu
+        </Button>
       </div>
     </div>
   );
