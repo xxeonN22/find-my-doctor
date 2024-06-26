@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Filter } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import InputSearch from "@/components/Input/InputSearch";
 import Modal from "@/components/Modal/Modal";
 import FilterDoctors from "@/components/PatientHomePage/FilterDoctors";
@@ -10,15 +11,38 @@ interface SearchDoctorProps {
   setFilter: (value: string) => void;
 }
 
-const SearchDoctor = ({ width, filter, setFilter }: SearchDoctorProps) => {
+const SearchDoctor: React.FC<SearchDoctorProps> = ({ width, filter, setFilter }) => {
   const [open, setOpen] = useState(false);
+  const [debouncedFilter, setDebouncedFilter] = useState(filter);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setFilter(debouncedFilter);
+      const newParams = new URLSearchParams(searchParams);
+      if (debouncedFilter) {
+        newParams.set("surname", debouncedFilter);
+      } else {
+        newParams.delete("surname");
+      }
+      setSearchParams(newParams);
+    }, 500);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [debouncedFilter, setFilter, searchParams, setSearchParams]);
+
+  const handleChange = (value: string) => {
+    setDebouncedFilter(value);
+  };
 
   return (
     <InputSearch
       id="search-doctor"
       placeholder="Vyhľadajte lekára podľa mena..."
-      filter={filter}
-      onChange={setFilter}
+      filter={debouncedFilter}
+      onChange={handleChange}
       icon={
         <Modal
           open={open}

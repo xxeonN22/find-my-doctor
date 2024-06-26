@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { StarFilledIcon } from "@radix-ui/react-icons";
 import UnregisteredPatientForm from "@/components/Forms/UnregisteredPatientForm";
-import DoctorInfo from "./DoctorInfo";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectGroup, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BasicDatePicker } from "@/components/DatePickers/BasicDatePicker";
-import TimeWindowSelect from "./TimeWindowSelect";
 import { Button } from "@/components/ui/button";
-import ContactInfo from "./ContactInfo";
 import OfficeHoursForm from "@/components/Forms/OfficeHoursForm/OfficeHoursForm";
-import Rating from "./Rating";
 import Modal from "@/components/Modal/Modal";
 import Paging from "@/components/Paging/Paging";
+import Rating from "./Rating";
+import ContactInfo from "./ContactInfo";
+import TimeWindowSelect from "./TimeWindowSelect";
+import DoctorInfo from "./DoctorInfo";
 
 const getItemsPerPage = () => {
   if (window.innerWidth >= 640) {
@@ -63,7 +63,7 @@ const DoctorPublicProfilePage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 ">
+    <div className="flex flex-col gap-10 md:px-10">
       <Modal open={openUnregistered} onOpenChange={() => setOpenUnregistered(!openUnregistered)}>
         <UnregisteredPatientForm />
       </Modal>
@@ -102,12 +102,7 @@ const DoctorPublicProfilePage = () => {
               {paginatedRatings.map((rating) => (
                 <Rating key={rating} name="Fero" rating={rating} description="Bolo to celkom fajn " />
               ))}
-              <Paging
-                className=""
-                totalItems={fakeRatings.length}
-                itemsPerPage={itemsPerPage}
-                onPageChange={setCurrentPage}
-              />
+              <Paging className="" totalPages={fakeRatings.length} onPageChange={setCurrentPage} />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -115,9 +110,9 @@ const DoctorPublicProfilePage = () => {
       <div className="text-center">
         <h1>Vyberte druh vyšetrenia, dátum a čas kedy sa chcete objednať</h1>
       </div>
-      <div className="flex gap-10 justify-center flex-wrap">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <Select onValueChange={setSelectedService}>
-          <SelectTrigger className="w-80 h-12">
+          <SelectTrigger>
             <SelectValue placeholder="Vyberte typ vyšetrenia" />
           </SelectTrigger>
           <SelectContent>
@@ -130,7 +125,7 @@ const DoctorPublicProfilePage = () => {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <BasicDatePicker className="w-80" date={date} setDate={(newDate) => setDate(newDate)} />
+        <BasicDatePicker className="w-full" date={date} setDate={(newDate) => setDate(newDate)} />
       </div>
       <TimeWindowSelect selectedTime={selectedTime} setSelectedTime={setSelectedTime} />
       <div className="flex justify-center">

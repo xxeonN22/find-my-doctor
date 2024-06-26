@@ -1,6 +1,7 @@
 import React from "react";
+import { Appointment } from "@/models/PatReservPage/Appointment";
 import CardContainer from "@/components/CardContainer/CardContainer";
-import { Appointment } from "@/types/PatReservPage/Appointment";
+import { extractTime, transformTimeStampToDate } from "@/lib/utils.ts";
 
 interface ReservationCardProps {
   children?: React.ReactNode;
@@ -10,15 +11,17 @@ interface ReservationCardProps {
 const ReservationCard = ({ children, appointment }: ReservationCardProps) => (
   <CardContainer className="p-4 flex">
     <div className="flex flex-col gap-1 flex-1">
-      <h3 className="text-lg font-medium">
-        {appointment.doctorTitle} {appointment.doctorFirstName} {appointment.doctorLastName}
+      <h3 className="text-base font-medium">
+        {appointment.doctor.degreeBefore} {appointment.doctor.user.name} {appointment.doctor.user.surname}{" "}
+        {appointment.doctor?.degreeBefore}
       </h3>
-      <p className="text-base">{appointment.appointmentType}</p>
-      <p className="text-base">
-        {appointment.appointmentDate} - {appointment.appointmentTime}
+      <p className="text-base">{appointment.service.serviceName}</p>
+      <p className="text-base">Začiatok: {extractTime(appointment.startTime)}</p>
+      <p>Koniec: {extractTime(appointment.endTime)}</p>
+      {appointment?.notes && <p className="text-muted-foreground text-sm">{appointment.notes}</p>}
+      <p className="text-muted-foreground text-sm mt-auto">
+        Rezervácia vytvorená: {transformTimeStampToDate(appointment.createdAt)}
       </p>
-      <p className="text-muted-foreground text-sm">{appointment.notes}</p>
-      <p className="text-muted-foreground text-sm">Rezervácia vytvorená: {appointment.appointmentReservationDate}</p>
     </div>
     <div className="flex flex-col justify-between">{children}</div>
   </CardContainer>

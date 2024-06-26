@@ -11,16 +11,13 @@ import {
 
 interface PagingProps {
   className?: string;
-  totalItems: number;
-  itemsPerPage: number;
+  totalPages: number;
   initialPage?: number;
   onPageChange: (page: number) => void;
 }
 
-const Paging = ({ className, totalItems, itemsPerPage, initialPage = 1, onPageChange }: PagingProps) => {
+const Paging = ({ className, totalPages, initialPage = 1, onPageChange }: PagingProps) => {
   const [currentPage, setCurrentPage] = useState(initialPage);
-
-  const totalPages = useMemo(() => Math.ceil(totalItems / itemsPerPage), [totalItems, itemsPerPage]);
 
   const handlePageClick = useCallback(
     (page: number) => {
