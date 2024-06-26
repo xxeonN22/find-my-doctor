@@ -1074,6 +1074,11 @@ paths:
         - doctor-public
       parameters:
         - $ref: 'general.yaml#/components/parameters/DateRequired'
+        - in: query
+          name: serviceId
+          schema:
+            type: number
+          required: true
       responses:
         "200":
           description: Returns requested timeslots
