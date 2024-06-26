@@ -19,8 +19,8 @@ import * as Common from "./common";
  * @returns unknown Returns username
  * @throws ApiError
  */
-export const useAuthServiceGetByUserLoginSuspense = <
-  TData = Common.AuthServiceGetByUserLoginDefaultResponse,
+export const useAuthServiceGetLoginSuspense = <
+  TData = Common.AuthServiceGetLoginDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -28,8 +28,8 @@ export const useAuthServiceGetByUserLoginSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseAuthServiceGetByUserLoginKeyFn(queryKey),
-    queryFn: () => AuthService.getByUserLogin() as TData,
+    queryKey: Common.UseAuthServiceGetLoginKeyFn(queryKey),
+    queryFn: () => AuthService.getLogin() as TData,
     ...options,
   });
 /**
@@ -41,8 +41,8 @@ export const useAuthServiceGetByUserLoginSuspense = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const usePatientServiceGetByUserContactsSuspense = <
-  TData = Common.PatientServiceGetByUserContactsDefaultResponse,
+export const usePatientServiceGetContactsSuspense = <
+  TData = Common.PatientServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -59,8 +59,8 @@ export const usePatientServiceGetByUserContactsSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => PatientService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UsePatientServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => PatientService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -73,8 +73,8 @@ export const usePatientServiceGetByUserContactsSuspense = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const usePatientServiceGetByUserAddressesSuspense = <
-  TData = Common.PatientServiceGetByUserAddressesDefaultResponse,
+export const usePatientServiceGetAddressesSuspense = <
+  TData = Common.PatientServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -93,8 +93,8 @@ export const usePatientServiceGetByUserAddressesSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => PatientService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UsePatientServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => PatientService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -167,6 +167,8 @@ export const usePatientServiceGetPatientAppointmentsSuspense = <
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
@@ -175,12 +177,17 @@ export const usePatientServiceGetPatientAppointmentsByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn(queryKey),
-    queryFn: () => PatientService.getPatientAppointmentsById() as TData,
+    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn({ id }, queryKey),
+    queryFn: () => PatientService.getPatientAppointmentsById({ id }) as TData,
     ...options,
   });
 /**
@@ -225,6 +232,8 @@ export const usePatientServiceGetPatientRatingsSuspense = <
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
@@ -233,12 +242,17 @@ export const usePatientServiceGetPatientRatingsByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn(queryKey),
-    queryFn: () => PatientService.getPatientRatingsById() as TData,
+    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn({ id }, queryKey),
+    queryFn: () => PatientService.getPatientRatingsById({ id }) as TData,
     ...options,
   });
 /**
@@ -296,8 +310,8 @@ export const usePatientServiceGetPatientLikesSuspense = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const useDoctorServiceGetByUserContactsSuspense = <
-  TData = Common.DoctorServiceGetByUserContactsDefaultResponse,
+export const useDoctorServiceGetContactsSuspense = <
+  TData = Common.DoctorServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -314,8 +328,8 @@ export const useDoctorServiceGetByUserContactsSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => DoctorService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -328,8 +342,8 @@ export const useDoctorServiceGetByUserContactsSuspense = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const useDoctorServiceGetByUserAddressesSuspense = <
-  TData = Common.DoctorServiceGetByUserAddressesDefaultResponse,
+export const useDoctorServiceGetAddressesSuspense = <
+  TData = Common.DoctorServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -348,8 +362,8 @@ export const useDoctorServiceGetByUserAddressesSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => DoctorService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -538,6 +552,8 @@ export const useDoctorServiceGetDoctorRatingsSuspense = <
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
@@ -546,16 +562,23 @@ export const useDoctorServiceGetDoctorByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn(queryKey),
-    queryFn: () => DoctorService.getDoctorById() as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn({ id }, queryKey),
+    queryFn: () => DoctorService.getDoctorById({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
@@ -564,17 +587,23 @@ export const useDoctorServiceGetDoctorByIdHoursSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn(queryKey),
-    queryFn: () => DoctorService.getDoctorByIdHours() as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn({ id }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdHours({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -587,26 +616,29 @@ export const useDoctorServiceGetDoctorByIdHoursExceptionsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ id, limit, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -617,20 +649,23 @@ export const useDoctorServiceGetDoctorByIdTimeslotsSuspense = <
 >(
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date, id }) as TData,
     ...options,
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -644,27 +679,30 @@ export const useDoctorServiceGetDoctorByIdServicesSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdServices({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdServices({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -678,27 +716,30 @@ export const useDoctorServiceGetDoctorByIdAddressesSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdAddresses({ id, limit, main, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -710,23 +751,26 @@ export const useDoctorServiceGetDoctorByIdContactsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ limit, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdContacts({ limit, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ id, limit, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdContacts({ id, limit, page }) as TData,
     ...options,
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -740,22 +784,24 @@ export const useDoctorServiceGetDoctorByIdRatingsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdRatings({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
@@ -874,8 +920,8 @@ export const useDoctorServiceGetDataCitySuspense = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const useDoctorPrivateServiceGetByUserContactsSuspense = <
-  TData = Common.DoctorPrivateServiceGetByUserContactsDefaultResponse,
+export const useDoctorPrivateServiceGetContactsSuspense = <
+  TData = Common.DoctorPrivateServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -892,8 +938,8 @@ export const useDoctorPrivateServiceGetByUserContactsSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorPrivateService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorPrivateServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => DoctorPrivateService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -906,8 +952,8 @@ export const useDoctorPrivateServiceGetByUserContactsSuspense = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const useDoctorPrivateServiceGetByUserAddressesSuspense = <
-  TData = Common.DoctorPrivateServiceGetByUserAddressesDefaultResponse,
+export const useDoctorPrivateServiceGetAddressesSuspense = <
+  TData = Common.DoctorPrivateServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -926,8 +972,8 @@ export const useDoctorPrivateServiceGetByUserAddressesSuspense = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorPrivateService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorPrivateServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => DoctorPrivateService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -1167,6 +1213,8 @@ export const useAppointmentServiceGetPatientAppointmentsSuspense = <
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
@@ -1175,12 +1223,17 @@ export const useAppointmentServiceGetPatientAppointmentsByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn(queryKey),
-    queryFn: () => AppointmentService.getPatientAppointmentsById() as TData,
+    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn({ id }, queryKey),
+    queryFn: () => AppointmentService.getPatientAppointmentsById({ id }) as TData,
     ...options,
   });
 /**
@@ -1272,6 +1325,8 @@ export const useRatingServiceGetPatientRatingsSuspense = <
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
@@ -1280,12 +1335,17 @@ export const useRatingServiceGetPatientRatingsByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn(queryKey),
-    queryFn: () => RatingService.getPatientRatingsById() as TData,
+    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn({ id }, queryKey),
+    queryFn: () => RatingService.getPatientRatingsById({ id }) as TData,
     ...options,
   });
 /**
@@ -1324,6 +1384,8 @@ export const useRatingServiceGetDoctorRatingsSuspense = <
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
@@ -1332,16 +1394,23 @@ export const useDoctorPublicServiceGetDoctorByIdSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn(queryKey),
-    queryFn: () => DoctorPublicService.getDoctorById() as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn({ id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorById({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
@@ -1350,17 +1419,23 @@ export const useDoctorPublicServiceGetDoctorByIdHoursSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn(queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdHours() as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn({ id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdHours({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -1373,26 +1448,29 @@ export const useDoctorPublicServiceGetDoctorByIdHoursExceptionsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ id, limit, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -1403,20 +1481,23 @@ export const useDoctorPublicServiceGetDoctorByIdTimeslotsSuspense = <
 >(
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date, id }) as TData,
     ...options,
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1430,27 +1511,30 @@ export const useDoctorPublicServiceGetDoctorByIdServicesSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdServices({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdServices({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1464,27 +1548,30 @@ export const useDoctorPublicServiceGetDoctorByIdAddressesSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ id, limit, main, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -1496,23 +1583,26 @@ export const useDoctorPublicServiceGetDoctorByIdContactsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ limit, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ limit, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ id, limit, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ id, limit, page }) as TData,
     ...options,
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1526,22 +1616,24 @@ export const useDoctorPublicServiceGetDoctorByIdRatingsSuspense = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
@@ -1653,6 +1745,8 @@ export const useSearchServiceGetDoctorSearchSuspense = <
   });
 /**
  * Fetch profile picture of user
+ * @param data The data for the request.
+ * @param data.userId
  * @returns string Returns profile picture data
  * @throws ApiError
  */
@@ -1661,12 +1755,17 @@ export const useCdnServiceGetUserByUserIdProfilePictureSuspense = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    userId,
+  }: {
+    userId: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useSuspenseQuery<TData, TError>({
-    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(queryKey),
-    queryFn: () => CdnService.getUserByUserIdProfilePicture() as TData,
+    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn({ userId }, queryKey),
+    queryFn: () => CdnService.getUserByUserIdProfilePicture({ userId }) as TData,
     ...options,
   });
 /**

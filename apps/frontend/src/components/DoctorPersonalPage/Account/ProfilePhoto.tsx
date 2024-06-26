@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -7,6 +7,8 @@ import { useToast } from "@/components/ui/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import ExpandableSection from "@/components/ExpandableSection/ExpandableSection";
+import { CdnService } from "@/api/generated/requests/services.gen";
+import { useUser } from "@/context/UserContext";
 
 const ProfilePhotoSchema = z.object({
   profilePhoto: z.any().refine((file) => file instanceof FileList && file.length > 0, {
@@ -15,7 +17,9 @@ const ProfilePhotoSchema = z.object({
 });
 
 const ProfilePhoto = () => {
+  const { userId } = useUser();
   const { toast } = useToast();
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | null>(null);
 
   type FormData = z.infer<typeof ProfilePhotoSchema>;
 
@@ -26,18 +30,42 @@ const ProfilePhoto = () => {
     },
   });
 
-  function onSubmit(data: FormData) {
-    // setFetchTrigger(prev => !prev);
-    const file = data.profilePhoto[0];
-    const formData = new FormData();
-    formData.append("profilePhoto", file);
+  useEffect(() => {
+    const fetchProfilePhoto = async () => {
+      try {
+        const response = await CdnService.getUserByUserIdProfilePicture({ userId });
+        setProfilePhotoUrl(response);
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error("Nepodarilo sa ziskat fotku z databazy", error);
+      }
+    };
 
+    fetchProfilePhoto();
+  }, [userId]);
+
+  const onSubmit = async (data: FormData) => {
+    const file = data.profilePhoto[0];
     // eslint-disable-next-line no-console
     console.log(file);
-    toast({
-      description: "Profilová fotka bola úspešne zmenená",
-    });
-  }
+
+    try {
+      await CdnService.postUserByUserIdProfilePicture({
+        userId,
+        file,
+      });
+      toast({
+        description: "Profilová fotka bola úspešne zmenená",
+      });
+      const response = await CdnService.getUserByUserIdProfilePicture({ userId });
+      setProfilePhotoUrl(response);
+    } catch (error) {
+      toast({
+        description: "Nepodarilo sa ulozit profilovu fotku",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <ExpandableSection
@@ -46,11 +74,11 @@ const ProfilePhoto = () => {
       triggerValue="Profilová fotka"
       className="mb-5 flex flex-col"
     >
-      {/* {profilePhotoUrl && (
+      {profilePhotoUrl && (
         <div className="mb-5">
-          <img src={profilePhotoUrl} alt="Profile Photo" className="w-32 h-32 rounded-full mx-auto" />
+          <img src={profilePhotoUrl} alt="Doctor" className="w-32 h-32 rounded-full mx-auto" />
         </div>
-      )} */}
+      )}
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
           <FormField
@@ -60,12 +88,7 @@ const ProfilePhoto = () => {
               <FormItem>
                 <FormLabel>Profilová fotka</FormLabel>
                 <FormControl>
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    placeholder="Vyberte fotku"
-                    onChange={(e) => field.onChange(e.target.files)}
-                  />
+                  <Input type="file" placeholder="Vyberte fotku" onChange={(e) => field.onChange(e.target.files)} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

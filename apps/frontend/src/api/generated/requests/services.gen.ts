@@ -4,29 +4,31 @@ import type { CancelablePromise } from "./core/CancelablePromise";
 import { OpenAPI } from "./core/OpenAPI";
 import { request as __request } from "./core/request";
 import type {
-  GetByUserLoginResponse,
-  PostByUserLoginData,
-  PostByUserLoginResponse,
-  PutByUserLoginData,
-  PutByUserLoginResponse,
+  GetLoginResponse,
+  PostLoginData,
+  PostLoginResponse,
+  PutLoginData,
+  PutLoginResponse,
   PostPatientRegisterData,
   PostPatientRegisterResponse,
   PostDoctorRegisterData,
   PostDoctorRegisterResponse,
-  GetByUserContactsData,
-  GetByUserContactsResponse,
-  PostByUserContactsData,
-  PostByUserContactsResponse,
-  PutByUserContactsData,
-  PutByUserContactsResponse,
-  DeleteByUserContactsByIdResponse,
-  GetByUserAddressesData,
-  GetByUserAddressesResponse,
-  PostByUserAddressesData,
-  PostByUserAddressesResponse,
-  PutByUserAddressesData,
-  PutByUserAddressesResponse,
-  DeleteByUserAddressesByIdResponse,
+  GetContactsData,
+  GetContactsResponse,
+  PostContactsData,
+  PostContactsResponse,
+  PutContactsData,
+  PutContactsResponse,
+  DeleteContactsByIdData,
+  DeleteContactsByIdResponse,
+  GetAddressesData,
+  GetAddressesResponse,
+  PostAddressesData,
+  PostAddressesResponse,
+  PutAddressesData,
+  PutAddressesResponse,
+  DeleteAddressesByIdData,
+  DeleteAddressesByIdResponse,
   GetPatientResponse,
   PutPatientData,
   PutPatientResponse,
@@ -36,14 +38,19 @@ import type {
   GetPatientAppointmentsResponse,
   PostPatientAppointmentsData,
   PostPatientAppointmentsResponse,
+  GetPatientAppointmentsByIdData,
   GetPatientAppointmentsByIdResponse,
+  DeletePatientAppointmentsByIdData,
   DeletePatientAppointmentsByIdResponse,
   GetPatientRatingsData,
   GetPatientRatingsResponse,
+  GetPatientRatingsByIdData,
   GetPatientRatingsByIdResponse,
   GetPatientLikesData,
   GetPatientLikesResponse,
+  PostPatientLikesByDoctorIdData,
   PostPatientLikesByDoctorIdResponse,
+  DeletePatientLikesByDoctorIdData,
   DeletePatientLikesByDoctorIdResponse,
   PostGuestAppointmentsData,
   PostGuestAppointmentsResponse,
@@ -65,6 +72,7 @@ import type {
   PostDoctorHoursExceptionsResponse,
   PutDoctorHoursExceptionsData,
   PutDoctorHoursExceptionsResponse,
+  DeleteDoctorHoursExceptionsByIdData,
   DeleteDoctorHoursExceptionsByIdResponse,
   GetDoctorAppointmentsData,
   GetDoctorAppointmentsResponse,
@@ -78,10 +86,13 @@ import type {
   PostDoctorServicesResponse,
   PutDoctorServicesData,
   PutDoctorServicesResponse,
+  DeleteDoctorServicesByIdData,
   DeleteDoctorServicesByIdResponse,
   GetDoctorRatingsData,
   GetDoctorRatingsResponse,
+  GetDoctorByIdData,
   GetDoctorByIdResponse,
+  GetDoctorByIdHoursData,
   GetDoctorByIdHoursResponse,
   GetDoctorByIdHoursExceptionsData,
   GetDoctorByIdHoursExceptionsResponse,
@@ -99,9 +110,11 @@ import type {
   GetDoctorSearchResponse,
   GetDataFocusResponse,
   GetDataCityResponse,
+  GetUserByUserIdProfilePictureData,
   GetUserByUserIdProfilePictureResponse,
   PostUserByUserIdProfilePictureData,
   PostUserByUserIdProfilePictureResponse,
+  DeleteUserByUserIdProfilePictureData,
   DeleteUserByUserIdProfilePictureResponse,
   GetDataEnumByNameByLocaleResponse,
 } from "./types.gen";
@@ -112,10 +125,11 @@ export class AuthService {
    * @returns unknown Returns username
    * @throws ApiError
    */
-  public static getByUserLogin(): CancelablePromise<GetByUserLoginResponse> {
+  public static getLogin(): CancelablePromise<GetLoginResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/login",
+      url: "/login",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Provided login credentials did not match any registered user",
@@ -130,12 +144,13 @@ export class AuthService {
    * @returns unknown User successfuly logged in and session Id was created
    * @throws ApiError
    */
-  public static postByUserLogin(data: PostByUserLoginData): CancelablePromise<PostByUserLoginResponse> {
+  public static postLogin(data: PostLoginData): CancelablePromise<PostLoginResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/login",
+      url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Provided login credentials did not match any registered user",
@@ -150,12 +165,13 @@ export class AuthService {
    * @returns unknown Successfuly updated login credentials
    * @throws ApiError
    */
-  public static putByUserLogin(data: PutByUserLoginData): CancelablePromise<PutByUserLoginResponse> {
+  public static putLogin(data: PutLoginData): CancelablePromise<PutLoginResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/login",
+      url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -176,6 +192,7 @@ export class AuthService {
       url: "/patient/register",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -196,6 +213,7 @@ export class AuthService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -212,12 +230,13 @@ export class PatientService {
    * @returns unknown Successfuly updated login credentials
    * @throws ApiError
    */
-  public static putByUserLogin(data: PutByUserLoginData): CancelablePromise<PutByUserLoginResponse> {
+  public static putLogin(data: PutLoginData): CancelablePromise<PutLoginResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/login",
+      url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -234,15 +253,16 @@ export class PatientService {
    * @returns unknown Returns contacts
    * @throws ApiError
    */
-  public static getByUserContacts(data: GetByUserContactsData = {}): CancelablePromise<GetByUserContactsResponse> {
+  public static getContacts(data: GetContactsData = {}): CancelablePromise<GetContactsResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/contacts",
+      url: "/contacts",
       query: {
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -257,12 +277,13 @@ export class PatientService {
    * @returns unknown Contacts successfuly created, returns created contacts
    * @throws ApiError
    */
-  public static postByUserContacts(data: PostByUserContactsData): CancelablePromise<PostByUserContactsResponse> {
+  public static postContacts(data: PostContactsData): CancelablePromise<PostContactsResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -277,12 +298,13 @@ export class PatientService {
    * @returns unknown Contacts successfuly updated, returns updated contacts
    * @throws ApiError
    */
-  public static putByUserContacts(data: PutByUserContactsData): CancelablePromise<PutByUserContactsResponse> {
+  public static putContacts(data: PutContactsData): CancelablePromise<PutContactsResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -293,13 +315,19 @@ export class PatientService {
 
   /**
    * Deletes contact with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Contact successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserContactsById(): CancelablePromise<DeleteByUserContactsByIdResponse> {
+  public static deleteContactsById(data: DeleteContactsByIdData): CancelablePromise<DeleteContactsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/contacts/{id}",
+      url: "/contacts/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -318,16 +346,17 @@ export class PatientService {
    * @returns unknown Returns addresses
    * @throws ApiError
    */
-  public static getByUserAddresses(data: GetByUserAddressesData = {}): CancelablePromise<GetByUserAddressesResponse> {
+  public static getAddresses(data: GetAddressesData = {}): CancelablePromise<GetAddressesResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/addresses",
+      url: "/addresses",
       query: {
         main: data.main,
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -342,12 +371,13 @@ export class PatientService {
    * @returns unknown Addresses successfuly created, returns created addresses
    * @throws ApiError
    */
-  public static postByUserAddresses(data: PostByUserAddressesData): CancelablePromise<PostByUserAddressesResponse> {
+  public static postAddresses(data: PostAddressesData): CancelablePromise<PostAddressesResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -362,12 +392,13 @@ export class PatientService {
    * @returns unknown Addresses successfuly updated, returns updated addresses
    * @throws ApiError
    */
-  public static putByUserAddresses(data: PutByUserAddressesData): CancelablePromise<PutByUserAddressesResponse> {
+  public static putAddresses(data: PutAddressesData): CancelablePromise<PutAddressesResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -378,13 +409,19 @@ export class PatientService {
 
   /**
    * Deletes address with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Address successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserAddressesById(): CancelablePromise<DeleteByUserAddressesByIdResponse> {
+  public static deleteAddressesById(data: DeleteAddressesByIdData): CancelablePromise<DeleteAddressesByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/addresses/{id}",
+      url: "/addresses/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -406,6 +443,7 @@ export class PatientService {
       url: "/patient/register",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -422,6 +460,7 @@ export class PatientService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -442,6 +481,7 @@ export class PatientService {
       url: "/patient",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -462,6 +502,7 @@ export class PatientService {
       url: "/patient/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -499,6 +540,7 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -521,6 +563,7 @@ export class PatientService {
       url: "/patient/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -530,13 +573,21 @@ export class PatientService {
 
   /**
    * Fetches appointment by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns appointment
    * @throws ApiError
    */
-  public static getPatientAppointmentsById(): CancelablePromise<GetPatientAppointmentsByIdResponse> {
+  public static getPatientAppointmentsById(
+    data: GetPatientAppointmentsByIdData,
+  ): CancelablePromise<GetPatientAppointmentsByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient/appointments/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -547,13 +598,21 @@ export class PatientService {
 
   /**
    * Deletes appointment by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Appointment successfuly deleted
    * @throws ApiError
    */
-  public static deletePatientAppointmentsById(): CancelablePromise<DeletePatientAppointmentsByIdResponse> {
+  public static deletePatientAppointmentsById(
+    data: DeletePatientAppointmentsByIdData,
+  ): CancelablePromise<DeletePatientAppointmentsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/patient/appointments/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -586,6 +645,7 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -595,13 +655,21 @@ export class PatientService {
 
   /**
    * Fetches rating by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns rating
    * @throws ApiError
    */
-  public static getPatientRatingsById(): CancelablePromise<GetPatientRatingsByIdResponse> {
+  public static getPatientRatingsById(
+    data: GetPatientRatingsByIdData,
+  ): CancelablePromise<GetPatientRatingsByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient/ratings/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -636,6 +704,7 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -645,13 +714,21 @@ export class PatientService {
 
   /**
    * Adds doctor to liked
+   * @param data The data for the request.
+   * @param data.doctorId
    * @returns unknown Doctor successfuly added to liked
    * @throws ApiError
    */
-  public static postPatientLikesByDoctorId(): CancelablePromise<PostPatientLikesByDoctorIdResponse> {
+  public static postPatientLikesByDoctorId(
+    data: PostPatientLikesByDoctorIdData,
+  ): CancelablePromise<PostPatientLikesByDoctorIdResponse> {
     return __request(OpenAPI, {
       method: "POST",
       url: "/patient/likes/{doctorId}",
+      path: {
+        doctorId: data.doctorId,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -662,13 +739,21 @@ export class PatientService {
 
   /**
    * Removes doctor with id from liked doctors of logged in patient
+   * @param data The data for the request.
+   * @param data.doctorId
    * @returns unknown Successfuly deleted
    * @throws ApiError
    */
-  public static deletePatientLikesByDoctorId(): CancelablePromise<DeletePatientLikesByDoctorIdResponse> {
+  public static deletePatientLikesByDoctorId(
+    data: DeletePatientLikesByDoctorIdData,
+  ): CancelablePromise<DeletePatientLikesByDoctorIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/patient/likes/{doctorId}",
+      path: {
+        doctorId: data.doctorId,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -692,6 +777,7 @@ export class PatientService {
       url: "/guest/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -707,12 +793,13 @@ export class DoctorService {
    * @returns unknown Successfuly updated login credentials
    * @throws ApiError
    */
-  public static putByUserLogin(data: PutByUserLoginData): CancelablePromise<PutByUserLoginResponse> {
+  public static putLogin(data: PutLoginData): CancelablePromise<PutLoginResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/login",
+      url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -729,15 +816,16 @@ export class DoctorService {
    * @returns unknown Returns contacts
    * @throws ApiError
    */
-  public static getByUserContacts(data: GetByUserContactsData = {}): CancelablePromise<GetByUserContactsResponse> {
+  public static getContacts(data: GetContactsData = {}): CancelablePromise<GetContactsResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/contacts",
+      url: "/contacts",
       query: {
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -752,12 +840,13 @@ export class DoctorService {
    * @returns unknown Contacts successfuly created, returns created contacts
    * @throws ApiError
    */
-  public static postByUserContacts(data: PostByUserContactsData): CancelablePromise<PostByUserContactsResponse> {
+  public static postContacts(data: PostContactsData): CancelablePromise<PostContactsResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -772,12 +861,13 @@ export class DoctorService {
    * @returns unknown Contacts successfuly updated, returns updated contacts
    * @throws ApiError
    */
-  public static putByUserContacts(data: PutByUserContactsData): CancelablePromise<PutByUserContactsResponse> {
+  public static putContacts(data: PutContactsData): CancelablePromise<PutContactsResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -788,13 +878,19 @@ export class DoctorService {
 
   /**
    * Deletes contact with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Contact successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserContactsById(): CancelablePromise<DeleteByUserContactsByIdResponse> {
+  public static deleteContactsById(data: DeleteContactsByIdData): CancelablePromise<DeleteContactsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/contacts/{id}",
+      url: "/contacts/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -813,16 +909,17 @@ export class DoctorService {
    * @returns unknown Returns addresses
    * @throws ApiError
    */
-  public static getByUserAddresses(data: GetByUserAddressesData = {}): CancelablePromise<GetByUserAddressesResponse> {
+  public static getAddresses(data: GetAddressesData = {}): CancelablePromise<GetAddressesResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/addresses",
+      url: "/addresses",
       query: {
         main: data.main,
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -837,12 +934,13 @@ export class DoctorService {
    * @returns unknown Addresses successfuly created, returns created addresses
    * @throws ApiError
    */
-  public static postByUserAddresses(data: PostByUserAddressesData): CancelablePromise<PostByUserAddressesResponse> {
+  public static postAddresses(data: PostAddressesData): CancelablePromise<PostAddressesResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -857,12 +955,13 @@ export class DoctorService {
    * @returns unknown Addresses successfuly updated, returns updated addresses
    * @throws ApiError
    */
-  public static putByUserAddresses(data: PutByUserAddressesData): CancelablePromise<PutByUserAddressesResponse> {
+  public static putAddresses(data: PutAddressesData): CancelablePromise<PutAddressesResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -873,13 +972,19 @@ export class DoctorService {
 
   /**
    * Deletes address with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Address successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserAddressesById(): CancelablePromise<DeleteByUserAddressesByIdResponse> {
+  public static deleteAddressesById(data: DeleteAddressesByIdData): CancelablePromise<DeleteAddressesByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/addresses/{id}",
+      url: "/addresses/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -901,6 +1006,7 @@ export class DoctorService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -917,6 +1023,7 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -937,6 +1044,7 @@ export class DoctorService {
       url: "/doctor",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -957,6 +1065,7 @@ export class DoctorService {
       url: "/doctor/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -973,6 +1082,7 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/hours",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -993,6 +1103,7 @@ export class DoctorService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1013,6 +1124,7 @@ export class DoctorService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1035,6 +1147,7 @@ export class DoctorService {
       url: "/doctor/hours/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1064,6 +1177,7 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1088,6 +1202,7 @@ export class DoctorService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1110,6 +1225,7 @@ export class DoctorService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1120,13 +1236,21 @@ export class DoctorService {
 
   /**
    * Deletes opening hours exception
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Successfuly deleted exception
    * @throws ApiError
    */
-  public static deleteDoctorHoursExceptionsById(): CancelablePromise<DeleteDoctorHoursExceptionsByIdResponse> {
+  public static deleteDoctorHoursExceptionsById(
+    data: DeleteDoctorHoursExceptionsByIdData,
+  ): CancelablePromise<DeleteDoctorHoursExceptionsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/doctor/hours/exceptions/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1163,6 +1287,7 @@ export class DoctorService {
         limit: data.limit,
         service: data.service,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1185,6 +1310,7 @@ export class DoctorService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1208,6 +1334,7 @@ export class DoctorService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1235,6 +1362,7 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1255,6 +1383,7 @@ export class DoctorService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1275,6 +1404,7 @@ export class DoctorService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1285,13 +1415,21 @@ export class DoctorService {
 
   /**
    * Deletes service with `id`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Successfuly deleted service
    * @throws ApiError
    */
-  public static deleteDoctorServicesById(): CancelablePromise<DeleteDoctorServicesByIdResponse> {
+  public static deleteDoctorServicesById(
+    data: DeleteDoctorServicesByIdData,
+  ): CancelablePromise<DeleteDoctorServicesByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/doctor/services/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1320,6 +1458,7 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1329,13 +1468,19 @@ export class DoctorService {
 
   /**
    * Get public data of doctor by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns public data of the doctor
    * @throws ApiError
    */
-  public static getDoctorById(): CancelablePromise<GetDoctorByIdResponse> {
+  public static getDoctorById(data: GetDoctorByIdData): CancelablePromise<GetDoctorByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1345,13 +1490,19 @@ export class DoctorService {
 
   /**
    * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns current opening hours with exceptions
    * @throws ApiError
    */
-  public static getDoctorByIdHours(): CancelablePromise<GetDoctorByIdHoursResponse> {
+  public static getDoctorByIdHours(data: GetDoctorByIdHoursData): CancelablePromise<GetDoctorByIdHoursResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/hours",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1362,6 +1513,7 @@ export class DoctorService {
   /**
    * Fetches current opening hours exceptions of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
    * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -1369,16 +1521,20 @@ export class DoctorService {
    * @throws ApiError
    */
   public static getDoctorByIdHoursExceptions(
-    data: GetDoctorByIdHoursExceptionsData = {},
+    data: GetDoctorByIdHoursExceptionsData,
   ): CancelablePromise<GetDoctorByIdHoursExceptionsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/hours/exceptions",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1390,6 +1546,7 @@ export class DoctorService {
    * Fetches currently occupied timeslots of doctor with id `id` on given date
    * @param data The data for the request.
    * @param data.date Returns only elements that have startTime on this date
+   * @param data.id
    * @returns string Returns requested timeslots
    * @throws ApiError
    */
@@ -1399,9 +1556,13 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/timeslots",
+      path: {
+        id: data.id,
+      },
       query: {
         date: data.date,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1412,6 +1573,7 @@ export class DoctorService {
   /**
    * Fetches available services of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.sort Sort by selected field, default is createdAt descending
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1420,17 +1582,21 @@ export class DoctorService {
    * @throws ApiError
    */
   public static getDoctorByIdServices(
-    data: GetDoctorByIdServicesData = {},
+    data: GetDoctorByIdServicesData,
   ): CancelablePromise<GetDoctorByIdServicesResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/services",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         sort: data.sort,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1441,6 +1607,7 @@ export class DoctorService {
   /**
    * Fetches addresses of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.main Only fetch main address or fetch every address except the main
    * @param data.order Sort order
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1449,17 +1616,21 @@ export class DoctorService {
    * @throws ApiError
    */
   public static getDoctorByIdAddresses(
-    data: GetDoctorByIdAddressesData = {},
+    data: GetDoctorByIdAddressesData,
   ): CancelablePromise<GetDoctorByIdAddressesResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/addresses",
+      path: {
+        id: data.id,
+      },
       query: {
         main: data.main,
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1470,21 +1641,26 @@ export class DoctorService {
   /**
    * Fetches contacts of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
    * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
    * @returns unknown Returns requested contacts
    * @throws ApiError
    */
   public static getDoctorByIdContacts(
-    data: GetDoctorByIdContactsData = {},
+    data: GetDoctorByIdContactsData,
   ): CancelablePromise<GetDoctorByIdContactsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/contacts",
+      path: {
+        id: data.id,
+      },
       query: {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1495,6 +1671,7 @@ export class DoctorService {
   /**
    * Fetches available ratings of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.sort Sort by this field, default is createdAt descending
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1502,18 +1679,20 @@ export class DoctorService {
    * @returns unknown Returns requested ratings
    * @throws ApiError
    */
-  public static getDoctorByIdRatings(
-    data: GetDoctorByIdRatingsData = {},
-  ): CancelablePromise<GetDoctorByIdRatingsResponse> {
+  public static getDoctorByIdRatings(data: GetDoctorByIdRatingsData): CancelablePromise<GetDoctorByIdRatingsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/ratings",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         sort: data.sort,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1555,6 +1734,7 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1570,6 +1750,7 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1585,6 +1766,7 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1602,15 +1784,16 @@ export class DoctorPrivateService {
    * @returns unknown Returns contacts
    * @throws ApiError
    */
-  public static getByUserContacts(data: GetByUserContactsData = {}): CancelablePromise<GetByUserContactsResponse> {
+  public static getContacts(data: GetContactsData = {}): CancelablePromise<GetContactsResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/contacts",
+      url: "/contacts",
       query: {
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1625,12 +1808,13 @@ export class DoctorPrivateService {
    * @returns unknown Contacts successfuly created, returns created contacts
    * @throws ApiError
    */
-  public static postByUserContacts(data: PostByUserContactsData): CancelablePromise<PostByUserContactsResponse> {
+  public static postContacts(data: PostContactsData): CancelablePromise<PostContactsResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1645,12 +1829,13 @@ export class DoctorPrivateService {
    * @returns unknown Contacts successfuly updated, returns updated contacts
    * @throws ApiError
    */
-  public static putByUserContacts(data: PutByUserContactsData): CancelablePromise<PutByUserContactsResponse> {
+  public static putContacts(data: PutContactsData): CancelablePromise<PutContactsResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/contacts",
+      url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1661,13 +1846,19 @@ export class DoctorPrivateService {
 
   /**
    * Deletes contact with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Contact successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserContactsById(): CancelablePromise<DeleteByUserContactsByIdResponse> {
+  public static deleteContactsById(data: DeleteContactsByIdData): CancelablePromise<DeleteContactsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/contacts/{id}",
+      url: "/contacts/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1686,16 +1877,17 @@ export class DoctorPrivateService {
    * @returns unknown Returns addresses
    * @throws ApiError
    */
-  public static getByUserAddresses(data: GetByUserAddressesData = {}): CancelablePromise<GetByUserAddressesResponse> {
+  public static getAddresses(data: GetAddressesData = {}): CancelablePromise<GetAddressesResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/{user}/addresses",
+      url: "/addresses",
       query: {
         main: data.main,
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1710,12 +1902,13 @@ export class DoctorPrivateService {
    * @returns unknown Addresses successfuly created, returns created addresses
    * @throws ApiError
    */
-  public static postByUserAddresses(data: PostByUserAddressesData): CancelablePromise<PostByUserAddressesResponse> {
+  public static postAddresses(data: PostAddressesData): CancelablePromise<PostAddressesResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1730,12 +1923,13 @@ export class DoctorPrivateService {
    * @returns unknown Addresses successfuly updated, returns updated addresses
    * @throws ApiError
    */
-  public static putByUserAddresses(data: PutByUserAddressesData): CancelablePromise<PutByUserAddressesResponse> {
+  public static putAddresses(data: PutAddressesData): CancelablePromise<PutAddressesResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/{user}/addresses",
+      url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1746,13 +1940,19 @@ export class DoctorPrivateService {
 
   /**
    * Deletes address with `id` for logged in `user`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Address successfuly deleted
    * @throws ApiError
    */
-  public static deleteByUserAddressesById(): CancelablePromise<DeleteByUserAddressesByIdResponse> {
+  public static deleteAddressesById(data: DeleteAddressesByIdData): CancelablePromise<DeleteAddressesByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/{user}/addresses/{id}",
+      url: "/addresses/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1774,6 +1974,7 @@ export class DoctorPrivateService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -1790,6 +1991,7 @@ export class DoctorPrivateService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1810,6 +2012,7 @@ export class DoctorPrivateService {
       url: "/doctor",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1830,6 +2033,7 @@ export class DoctorPrivateService {
       url: "/doctor/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1846,6 +2050,7 @@ export class DoctorPrivateService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/hours",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1866,6 +2071,7 @@ export class DoctorPrivateService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1886,6 +2092,7 @@ export class DoctorPrivateService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1908,6 +2115,7 @@ export class DoctorPrivateService {
       url: "/doctor/hours/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1937,6 +2145,7 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1961,6 +2170,7 @@ export class DoctorPrivateService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1983,6 +2193,7 @@ export class DoctorPrivateService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1993,13 +2204,21 @@ export class DoctorPrivateService {
 
   /**
    * Deletes opening hours exception
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Successfuly deleted exception
    * @throws ApiError
    */
-  public static deleteDoctorHoursExceptionsById(): CancelablePromise<DeleteDoctorHoursExceptionsByIdResponse> {
+  public static deleteDoctorHoursExceptionsById(
+    data: DeleteDoctorHoursExceptionsByIdData,
+  ): CancelablePromise<DeleteDoctorHoursExceptionsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/doctor/hours/exceptions/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2036,6 +2255,7 @@ export class DoctorPrivateService {
         limit: data.limit,
         service: data.service,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2058,6 +2278,7 @@ export class DoctorPrivateService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2081,6 +2302,7 @@ export class DoctorPrivateService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2108,6 +2330,7 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2128,6 +2351,7 @@ export class DoctorPrivateService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2148,6 +2372,7 @@ export class DoctorPrivateService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2158,13 +2383,21 @@ export class DoctorPrivateService {
 
   /**
    * Deletes service with `id`
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Successfuly deleted service
    * @throws ApiError
    */
-  public static deleteDoctorServicesById(): CancelablePromise<DeleteDoctorServicesByIdResponse> {
+  public static deleteDoctorServicesById(
+    data: DeleteDoctorServicesByIdData,
+  ): CancelablePromise<DeleteDoctorServicesByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/doctor/services/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2193,6 +2426,7 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2232,6 +2466,7 @@ export class AppointmentService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2254,6 +2489,7 @@ export class AppointmentService {
       url: "/patient/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2263,13 +2499,21 @@ export class AppointmentService {
 
   /**
    * Fetches appointment by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns appointment
    * @throws ApiError
    */
-  public static getPatientAppointmentsById(): CancelablePromise<GetPatientAppointmentsByIdResponse> {
+  public static getPatientAppointmentsById(
+    data: GetPatientAppointmentsByIdData,
+  ): CancelablePromise<GetPatientAppointmentsByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient/appointments/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2280,13 +2524,21 @@ export class AppointmentService {
 
   /**
    * Deletes appointment by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Appointment successfuly deleted
    * @throws ApiError
    */
-  public static deletePatientAppointmentsById(): CancelablePromise<DeletePatientAppointmentsByIdResponse> {
+  public static deletePatientAppointmentsById(
+    data: DeletePatientAppointmentsByIdData,
+  ): CancelablePromise<DeletePatientAppointmentsByIdResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/patient/appointments/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2310,6 +2562,7 @@ export class AppointmentService {
       url: "/guest/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2344,6 +2597,7 @@ export class AppointmentService {
         limit: data.limit,
         service: data.service,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2366,6 +2620,7 @@ export class AppointmentService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2389,6 +2644,7 @@ export class AppointmentService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2422,6 +2678,7 @@ export class RatingService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2431,13 +2688,21 @@ export class RatingService {
 
   /**
    * Fetches rating by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns rating
    * @throws ApiError
    */
-  public static getPatientRatingsById(): CancelablePromise<GetPatientRatingsByIdResponse> {
+  public static getPatientRatingsById(
+    data: GetPatientRatingsByIdData,
+  ): CancelablePromise<GetPatientRatingsByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient/ratings/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2466,6 +2731,7 @@ export class RatingService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2477,13 +2743,19 @@ export class RatingService {
 export class DoctorPublicService {
   /**
    * Get public data of doctor by id
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns public data of the doctor
    * @throws ApiError
    */
-  public static getDoctorById(): CancelablePromise<GetDoctorByIdResponse> {
+  public static getDoctorById(data: GetDoctorByIdData): CancelablePromise<GetDoctorByIdResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2493,13 +2765,19 @@ export class DoctorPublicService {
 
   /**
    * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+   * @param data The data for the request.
+   * @param data.id
    * @returns unknown Returns current opening hours with exceptions
    * @throws ApiError
    */
-  public static getDoctorByIdHours(): CancelablePromise<GetDoctorByIdHoursResponse> {
+  public static getDoctorByIdHours(data: GetDoctorByIdHoursData): CancelablePromise<GetDoctorByIdHoursResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/hours",
+      path: {
+        id: data.id,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2510,6 +2788,7 @@ export class DoctorPublicService {
   /**
    * Fetches current opening hours exceptions of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
    * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -2517,16 +2796,20 @@ export class DoctorPublicService {
    * @throws ApiError
    */
   public static getDoctorByIdHoursExceptions(
-    data: GetDoctorByIdHoursExceptionsData = {},
+    data: GetDoctorByIdHoursExceptionsData,
   ): CancelablePromise<GetDoctorByIdHoursExceptionsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/hours/exceptions",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2538,6 +2821,7 @@ export class DoctorPublicService {
    * Fetches currently occupied timeslots of doctor with id `id` on given date
    * @param data The data for the request.
    * @param data.date Returns only elements that have startTime on this date
+   * @param data.id
    * @returns string Returns requested timeslots
    * @throws ApiError
    */
@@ -2547,9 +2831,13 @@ export class DoctorPublicService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/timeslots",
+      path: {
+        id: data.id,
+      },
       query: {
         date: data.date,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2560,6 +2848,7 @@ export class DoctorPublicService {
   /**
    * Fetches available services of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.sort Sort by selected field, default is createdAt descending
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -2568,17 +2857,21 @@ export class DoctorPublicService {
    * @throws ApiError
    */
   public static getDoctorByIdServices(
-    data: GetDoctorByIdServicesData = {},
+    data: GetDoctorByIdServicesData,
   ): CancelablePromise<GetDoctorByIdServicesResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/services",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         sort: data.sort,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2589,6 +2882,7 @@ export class DoctorPublicService {
   /**
    * Fetches addresses of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.main Only fetch main address or fetch every address except the main
    * @param data.order Sort order
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -2597,17 +2891,21 @@ export class DoctorPublicService {
    * @throws ApiError
    */
   public static getDoctorByIdAddresses(
-    data: GetDoctorByIdAddressesData = {},
+    data: GetDoctorByIdAddressesData,
   ): CancelablePromise<GetDoctorByIdAddressesResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/addresses",
+      path: {
+        id: data.id,
+      },
       query: {
         main: data.main,
         order: data.order,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2618,21 +2916,26 @@ export class DoctorPublicService {
   /**
    * Fetches contacts of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
    * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
    * @returns unknown Returns requested contacts
    * @throws ApiError
    */
   public static getDoctorByIdContacts(
-    data: GetDoctorByIdContactsData = {},
+    data: GetDoctorByIdContactsData,
   ): CancelablePromise<GetDoctorByIdContactsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/contacts",
+      path: {
+        id: data.id,
+      },
       query: {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2643,6 +2946,7 @@ export class DoctorPublicService {
   /**
    * Fetches available ratings of doctor with id `id`
    * @param data The data for the request.
+   * @param data.id
    * @param data.order Sort order
    * @param data.sort Sort by this field, default is createdAt descending
    * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -2650,18 +2954,20 @@ export class DoctorPublicService {
    * @returns unknown Returns requested ratings
    * @throws ApiError
    */
-  public static getDoctorByIdRatings(
-    data: GetDoctorByIdRatingsData = {},
-  ): CancelablePromise<GetDoctorByIdRatingsResponse> {
+  public static getDoctorByIdRatings(data: GetDoctorByIdRatingsData): CancelablePromise<GetDoctorByIdRatingsResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/{id}/ratings",
+      path: {
+        id: data.id,
+      },
       query: {
         order: data.order,
         sort: data.sort,
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2678,6 +2984,7 @@ export class DoctorPublicService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2693,6 +3000,7 @@ export class DoctorPublicService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2735,6 +3043,7 @@ export class SearchService {
         page: data.page,
         limit: data.limit,
       },
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2745,13 +3054,21 @@ export class SearchService {
 export class CdnService {
   /**
    * Fetch profile picture of user
+   * @param data The data for the request.
+   * @param data.userId
    * @returns string Returns profile picture data
    * @throws ApiError
    */
-  public static getUserByUserIdProfilePicture(): CancelablePromise<GetUserByUserIdProfilePictureResponse> {
+  public static getUserByUserIdProfilePicture(
+    data: GetUserByUserIdProfilePictureData,
+  ): CancelablePromise<GetUserByUserIdProfilePictureResponse> {
     return __request(OpenAPI, {
       method: "GET",
       url: "/user/{userId}/profile-picture",
+      path: {
+        userId: data.userId,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2762,6 +3079,7 @@ export class CdnService {
    * Upload profile picture for user
    * @param data The data for the request.
    * @param data.requestBody
+   * @param data.userId
    * @returns unknown Profile picture successfuly uploaded
    * @throws ApiError
    */
@@ -2771,8 +3089,13 @@ export class CdnService {
     return __request(OpenAPI, {
       method: "POST",
       url: "/user/{userId}/profile-picture",
-      body: data.requestBody,
-      mediaType: "application/octet-stream",
+      path: {
+        userId: data.userId,
+      },
+      formData: {
+        file: data.file,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2782,13 +3105,21 @@ export class CdnService {
 
   /**
    * Delete profile picture for user
+   * @param data The data for the request.
+   * @param data.userId
    * @returns unknown Profile picture successfuly deleted
    * @throws ApiError
    */
-  public static deleteUserByUserIdProfilePicture(): CancelablePromise<DeleteUserByUserIdProfilePictureResponse> {
+  public static deleteUserByUserIdProfilePicture(
+    data: DeleteUserByUserIdProfilePictureData,
+  ): CancelablePromise<DeleteUserByUserIdProfilePictureResponse> {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/user/{userId}/profile-picture",
+      path: {
+        userId: data.userId,
+      },
+      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2809,6 +3140,7 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/enum/{name}/{locale}",
+      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Empty array if the enum was not found or some encountered some other error. Returns Slovak translation if the specified `locale` was not found",
@@ -2825,6 +3157,7 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2840,6 +3173,7 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
+      credentials: "include",
       errors: {
         400: "Bad request",
       },

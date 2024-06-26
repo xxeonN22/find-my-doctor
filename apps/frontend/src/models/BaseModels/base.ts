@@ -17,6 +17,7 @@ export type Contact = {
 };
 
 export type Address = {
+  id: number;
   state: string;
   city: string;
   street: string;

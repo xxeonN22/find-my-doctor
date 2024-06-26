@@ -2,10 +2,8 @@ import React, { Dispatch, SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import { isPostalCode, isMobilePhone, isEmail } from "validator";
-
 import { CaretLeftIcon } from "@radix-ui/react-icons";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
@@ -14,51 +12,20 @@ import SelectInputField from "@/components/SelectInputField/SelectInputField";
 import PasswordInput from "@/components/PasswordInput/PasswordInput";
 import { useToast } from "@/components/ui/use-toast";
 import { doctorSpecializations } from "@/mockData/PatHomePage/docFilterData";
-
-const formSchema = z.object({
-  degreeBefore: z.string({ message: "Toto pole je povinné" }).min(1, "Titul je povinný"),
-  degreeAfter: z.string(),
-  name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné"),
-  surname: z.string({ message: "Toto pole je povinné" }).min(1, "Priezvisko je povinné"),
-  email: z
-    .string({ message: "Toto pole je povinné" })
-    .min(1, "Email je povinný")
-    .refine(isEmail, "Emailová adresa je neplatná"),
-  contact: z
-    .string({ message: "Toto pole je povinné" })
-    .min(1, "Telefón je povinný")
-    .refine(isMobilePhone, "Telefónne číslo je neplatné"),
-  state: z.string({ message: "Toto pole je povinné" }).min(1, "Štát je povinný"),
-  city: z.string({ message: "Toto pole je povinné" }).min(1, "Mesto je povinné"),
-  street: z.string({ message: "Toto pole je povinné" }).min(1, "Ulica je povinná"),
-  zip: z
-    .string({ message: "Toto pole je povinné" })
-    .min(1, "Zip kód je povinný")
-    .refine((val) => isPostalCode(val, "any"), {
-      message: "Zip kód je neplatný",
-    }),
-  focus: z.string({ message: "Toto pole je povinné" }).min(1, "Toto pole je povinne"),
-  username: z.string({ message: "Toto pole je povinné" }).min(3, "Prihlasovacie meno musí mať aspoň 3 znaky").max(256),
-  password: z
-    .string({ message: "Toto pole je povinné" })
-    .min(8, "Heslo musí mať aspoň 8 znakov")
-    .max(40, "Heslo môže mať max 40 znakov"),
-  passwordConfirm: z
-    .string({ message: "Toto pole je povinné" })
-    .min(8, "Heslo musí mať aspoň 8 znakov")
-    .max(40, "Heslo môže mať max 40 znakov"),
-});
-
-type FormData = z.infer<typeof formSchema>;
+import { AuthService } from "@/api/generated/requests/services.gen";
+import { PostDoctorRegisterData } from "@/api/generated/requests/types.gen";
+import { RegisterDoctorSchema } from "@/validationSchemas/Register/RegistrationDoctorSchema";
 
 interface DoctorFormProps {
   setSelectedRole: Dispatch<SetStateAction<boolean>>;
 }
 
-function DoctorForm({ setSelectedRole }: DoctorFormProps): React.JSX.Element {
+const DoctorForm = ({ setSelectedRole }: DoctorFormProps) => {
+  const navigate = useNavigate();
+  type FormData = z.infer<typeof RegisterDoctorSchema>;
   const { toast } = useToast();
   const form = useForm<FormData>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(RegisterDoctorSchema),
     defaultValues: {
       degreeBefore: "",
       degreeAfter: "",
@@ -77,28 +44,51 @@ function DoctorForm({ setSelectedRole }: DoctorFormProps): React.JSX.Element {
     },
   });
 
-  const onSubmit = (values: FormData) => {
-    toast({
-      title: "Registrácia prebehla úspešne",
-    });
-    const BErequestBody = {
-      doctor: { degreeBefore: values.degreeBefore, degreeAfter: values.degreeAfter, focus: values.focus },
-      login: { username: values.username, password: values.password },
-      user: { name: values.name, surname: values.surname },
-      address: {
-        state: values.state,
-        city: values.city,
-        street: values.street,
-        zip: values.zip,
-        isMain: true,
-        info: "",
-      },
-      contacts: [
-        { kind: "PHONE", contact: values.contact, description: "" },
-        { kind: "EMAIL", contact: values.email, description: "" },
-      ],
-    };
-    return BErequestBody;
+  const onSubmit = async (data: FormData) => {
+    try {
+      const sendingObject: PostDoctorRegisterData["requestBody"] = {
+        doctor: {
+          degreeBefore: data.degreeBefore,
+          degreeAfter: data.degreeAfter,
+          focus: data.focus,
+        },
+        login: {
+          username: data.username,
+          password: data.password,
+        },
+        user: {
+          name: data.name,
+          surname: data.surname,
+        },
+        address: {
+          state: data.state,
+          city: data.city,
+          street: data.street,
+          zip: data.zip,
+          isMain: true,
+        },
+        contacts: [
+          {
+            kind: "PHONE",
+            contact: data.contact,
+          },
+          {
+            kind: "EMAIL",
+            contact: data.email,
+          },
+        ],
+      };
+
+      await AuthService.postDoctorRegister({ requestBody: sendingObject });
+      toast({
+        description: "Registrácia prebehla úspešne",
+      });
+      navigate("/login");
+    } catch (error) {
+      toast({
+        description: "Došlo k chybe pri registrácii. Skúste to znova.",
+      });
+    }
   };
 
   return (
@@ -151,6 +141,6 @@ function DoctorForm({ setSelectedRole }: DoctorFormProps): React.JSX.Element {
       </Form>
     </Card>
   );
-}
+};
 
 export default DoctorForm;

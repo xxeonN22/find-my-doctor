@@ -10,6 +10,7 @@ import Modal from "@/components/Modal/Modal.tsx";
 import DataInputField from "@/components/DataInputField/DataInputField.tsx";
 import { useToast } from "@/components/ui/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { DoctorService } from "@/api/generated/requests/services.gen";
 
 const AddAddressModal = () => {
   const { toast } = useToast();
@@ -30,7 +31,7 @@ const AddAddressModal = () => {
     name: "addresses",
   });
 
-  function onSubmit(data: FormData) {
+  async function onSubmit(data: FormData) {
     const serverData = data.addresses.map((address) => ({
       state: address.state,
       city: address.city,
@@ -40,13 +41,18 @@ const AddAddressModal = () => {
       info: address.info,
     }));
 
-    // eslint-disable-next-line no-console
-    console.log(serverData);
-
-    setIsAddingAddress(false);
-    toast({
-      description: "Nové adresy boli úspešne pridané",
-    });
+    try {
+      await DoctorService.postAddresses({ requestBody: serverData });
+      setIsAddingAddress(false);
+      toast({
+        description: "Nové adresy boli úspešne pridané",
+      });
+    } catch (error) {
+      toast({
+        description: "Nepodarilo sa pridat nove adresy.",
+        variant: "destructive",
+      });
+    }
   }
 
   const handleAddNewAddresses = () => {

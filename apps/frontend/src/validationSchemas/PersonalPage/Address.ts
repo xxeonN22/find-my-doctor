@@ -11,7 +11,6 @@ export const AddressSchema = z.object({
   street: streetSchema,
   zip: postalSchema,
   state: stateSchema,
-  info: z.string(),
 });
 
 export const NewAddressSchema = z.object({

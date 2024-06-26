@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { HomeIcon, PersonIcon, TimerIcon, HeartIcon } from "@radix-ui/react-icons";
 import { Outlet } from "react-router-dom";
 import TopNavbar from "@/components/Navbar/TopNavbar";
@@ -52,17 +52,28 @@ const patientIcons = [
 ];
 
 const Layout = () => {
-  const isLoggedIn = true;
-  const typeOfUser = "PATIENT";
+  const [iconsToShow, setIconsToShow] = useState(publicIcons);
 
-  let iconsToShow;
-  if (!isLoggedIn) {
-    iconsToShow = publicIcons;
-  } else if (typeOfUser === "PATIENT") {
-    iconsToShow = patientIcons;
-  } else {
-    iconsToShow = doctorIcons;
-  }
+  useEffect(() => {
+    const userData = localStorage.getItem("user");
+    if (userData) {
+      try {
+        const user = JSON.parse(userData);
+        const typeOfUser = user.userType;
+        if (typeOfUser === "DOCTOR") {
+          setIconsToShow(doctorIcons);
+        } else if (typeOfUser === "PATIENT") {
+          setIconsToShow(patientIcons);
+        }
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error("Failed to parse user data from localStorage", error);
+        setIconsToShow(publicIcons);
+      }
+    } else {
+      setIconsToShow(publicIcons);
+    }
+  }, []);
 
   return (
     <div className="flex flex-col">

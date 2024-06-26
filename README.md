@@ -58,7 +58,7 @@ npm run migrate -w apps/backend
 Step 6: Run minio database using docker
 
 ```
-docker run -d --name pb138-project-minio -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=user -e MINIO_ROOT_PASSWORD=examplepassword quay.io/minio/minio server /data --console-address ":9001"
+docker run -d --name pb138-project-minio -p 9000:9000 -p 9001:9001 -e MINIO_HOST=<your-ip-address> -e MINIO_ROOT_USER=user -e MINIO_ROOT_PASSWORD=examplepassword quay.io/minio/minio server /data --console-address ":9001"
 ```
 
 Step 7: Run the development version of the app

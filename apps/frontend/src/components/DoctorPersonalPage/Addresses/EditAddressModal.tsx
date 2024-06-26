@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button.tsx";
 import Modal from "@/components/Modal/Modal.tsx";
 import DataInputField from "@/components/DataInputField/DataInputField.tsx";
 import { useToast } from "@/components/ui/use-toast";
+import { DoctorService } from "@/api/generated/requests/services.gen";
 
 type EditAddressProps = {
   setIsEditing: (value: boolean) => void;
@@ -27,29 +28,36 @@ const EditAddressModal = ({ setIsEditing, editingAddress }: EditAddressProps) =>
       city: editingAddress?.city || "",
       state: editingAddress?.state || "",
       zip: editingAddress?.zip || "",
-      info: editingAddress?.info || "",
     },
   });
 
-  function onSubmit(data: FormData) {
-    const serverData = {
-      id: editingAddress?.id,
-      state: data.state,
-      city: data.city,
-      street: data.street,
-      zip: data.zip,
-      isMain: false,
-      info: data.info,
-    };
+  const onSubmit = async (data: FormData) => {
+    if (!editingAddress) return;
 
-    // eslint-disable-next-line no-console
-    console.log(serverData);
+    const serverData = [
+      {
+        id: editingAddress.id,
+        state: data.state,
+        city: data.city,
+        street: data.street,
+        zip: data.zip,
+        isMain: editingAddress.isMain,
+      },
+    ];
 
-    setIsEditing(false);
-    toast({
-      description: "Adresa bola úspešne upravená",
-    });
-  }
+    try {
+      await DoctorService.putAddresses({ requestBody: serverData });
+      setIsEditing(false);
+      toast({
+        description: "Adresa bola úspešne upravená",
+      });
+    } catch (error) {
+      toast({
+        description: "Nepodarilo sa upravit adresu.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <Modal onOpenChange={setIsEditing}>
@@ -59,7 +67,6 @@ const EditAddressModal = ({ setIsEditing, editingAddress }: EditAddressProps) =>
           <DataInputField form={form} name="city" label="Mesto" placeholder="Prešov..." />
           <DataInputField form={form} name="state" label="Štát" placeholder="Slovensko..." />
           <DataInputField form={form} name="zip" label="PSČ" placeholder="080 01..." />
-          <DataInputField form={form} name="info" label="Popis adresy" placeholder="Popis adresy..." />
           <Button type="submit" className="mx-auto">
             Upraviť adresu
           </Button>

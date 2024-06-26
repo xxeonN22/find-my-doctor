@@ -4,20 +4,28 @@ import { StarFilledIcon, HeartIcon, HeartFilledIcon, DrawingPinFilledIcon } from
 import CardContainer from "@/components/CardContainer/CardContainer";
 import { useToast } from "@/components/ui/use-toast";
 import { ServerDoctor } from "@/mockData/PatHomePage/doctorsdata";
+import { useUser } from "@/context/UserContext";
 
 interface DoctorCardProps {
   doctor: ServerDoctor;
 }
 
 const DoctorCard = ({ doctor }: DoctorCardProps) => {
+  const { username } = useUser();
   const { toast } = useToast();
 
   const handleHeartClick = (event: React.MouseEvent) => {
     event.stopPropagation();
     event.preventDefault();
-    toast({
-      description: "Zoznam obľúbených doktorov a doktoriek bol upravený.",
-    });
+    if (username === "") {
+      toast({
+        description: "Pre pridanie doktora medzi obľúbených doktorov musíte byť prihlásený",
+      });
+    } else {
+      toast({
+        description: "Zoznam obľúbených doktorov a doktoriek bol upravený.",
+      });
+    }
   };
 
   return (

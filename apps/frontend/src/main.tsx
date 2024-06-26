@@ -6,6 +6,7 @@ import ToastLayout from "@/components/Layout/ToastLayout.tsx";
 import { ThemeProvider } from "@/components/Theme/theme-provider";
 import router from "@/router";
 import "@/index.css";
+import { UserProvider } from "@/context/UserContext";
 
 const queryClient = new QueryClient();
 
@@ -13,11 +14,13 @@ const queryClient = new QueryClient();
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <ToastLayout>
-          <RouterProvider router={router} />
-        </ToastLayout>
-      </ThemeProvider>
+      <UserProvider>
+        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+          <ToastLayout>
+            <RouterProvider router={router} />
+          </ToastLayout>
+        </ThemeProvider>
+      </UserProvider>
     </QueryClientProvider>
   </React.StrictMode>,
 );

@@ -15,12 +15,7 @@ const Registration = () => {
         setSelectedRole={setSelectedRole}
       />
     );
-    if (selectedRole)
-      renderStep = patientSelected ? (
-        <PatientForm setSelectedRole={setSelectedRole} />
-      ) : (
-        <DoctorForm setSelectedRole={setSelectedRole} />
-      );
+    if (selectedRole) renderStep = patientSelected ? <PatientForm /> : <DoctorForm setSelectedRole={setSelectedRole} />;
     return renderStep;
   }, [selectedRole, patientSelected]);
 
