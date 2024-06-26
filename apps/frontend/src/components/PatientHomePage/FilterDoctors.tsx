@@ -10,14 +10,14 @@ interface FilterDoctorsProps {
 
 const FilterDoctors = ({ setOpen }: FilterDoctorsProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [specialization, setSpecialization] = useState(searchParams.get("specialization") || "");
+  const [specialization, setSpecialization] = useState(searchParams.get("focus") || "");
   const [city, setCity] = useState(searchParams.get("city") || "");
 
   const applyFilters = () => {
     const newParams = new URLSearchParams(searchParams);
 
     if (specialization) {
-      newParams.set("specialization", specialization);
+      newParams.set("focus", specialization);
     }
     if (city) {
       newParams.set("city", city);
@@ -28,7 +28,7 @@ const FilterDoctors = ({ setOpen }: FilterDoctorsProps) => {
   };
 
   useEffect(() => {
-    setSpecialization(searchParams.get("specialization") || "");
+    setSpecialization(searchParams.get("focus") || "");
     setCity(searchParams.get("city") || "");
   }, [searchParams]);
 

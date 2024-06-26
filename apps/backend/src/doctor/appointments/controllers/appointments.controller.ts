@@ -73,8 +73,8 @@ const readAppointments = async (req: Request, res: Response) => {
   }
 
   appointments.value.forEach((appointment) => {
-    deleteProps(appointment, ["serviceId", "doctorId", "patientId"]);
-    deleteProps(appointment.service, ["doctorId"]);
+    deleteProps(appointment, ["serviceId", "doctorId", "patientId", "deletedAt"]);
+    deleteProps(appointment.service, ["doctorId", "deletedAt"]);
     keepProps(appointment.patient, ["user"]);
     keepProps(appointment.patient.user, ["name", "surname"]);
   });
@@ -147,8 +147,8 @@ const updateAppointments = async (req: Request, res: Response) => {
   }
 
   appointments.value.forEach((appointment) => {
-    deleteProps(appointment, ["serviceId", "doctorId", "patientId"]);
-    deleteProps(appointment.service, ["doctorId"]);
+    deleteProps(appointment, ["serviceId", "doctorId", "patientId", "deletedAt"]);
+    deleteProps(appointment.service, ["doctorId", "deletedAt"]);
     keepProps(appointment.patient, ["user"]);
     keepProps(appointment.patient.user, ["name", "surname"]);
   });

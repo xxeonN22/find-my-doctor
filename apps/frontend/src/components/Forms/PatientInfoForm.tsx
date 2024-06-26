@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import InputPassword from "@/components/Input/InputPassword";
 
 const formSchema = z.object({
   name: z.string({ message: "Toto pole je povinné" }).min(1, "Meno je povinné"),
@@ -19,7 +19,6 @@ interface PatientInfoFormProps {
 }
 
 function PatientInfoForm({ aboveFormChildren, underFormChildren }: PatientInfoFormProps): React.JSX.Element {
-  const [currentPassword, setCurrentPassword] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -72,12 +71,7 @@ function PatientInfoForm({ aboveFormChildren, underFormChildren }: PatientInfoFo
                   <FormLabel>Aktuálne heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={currentPassword ? "text" : "password"} {...field} />
-                      {currentPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />

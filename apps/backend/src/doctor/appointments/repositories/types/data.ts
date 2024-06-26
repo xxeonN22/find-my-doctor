@@ -16,8 +16,8 @@ export type AppointmentReadManyResult = DbResult<AppointmentRead[]>;
 export type StartTimeFilter =
   | {
       startTime?: {
-        gt?: Date;
-        lt?: Date;
+        gte?: Date;
+        lte?: Date;
       };
     }
   | undefined;
@@ -34,7 +34,7 @@ export type TimeslotFilter = {
   doctorId: number;
   startTime?: {
     gte?: Date;
-    lt?: Date;
+    lte?: Date;
   };
   deletedAt: null;
 };
@@ -65,7 +65,7 @@ export type AppointmentDelete =
     }
   | {
       startTime: {
-        gt: Date;
-        lt: Date;
+        gte: Date;
+        lte: Date;
       };
     };

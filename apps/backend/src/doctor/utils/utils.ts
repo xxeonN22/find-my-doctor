@@ -99,8 +99,8 @@ export const buildAppointmentsDelete = (data: AppointmentDeleteRequest): Optiona
 
   return {
     startTime: {
-      gt: startEnd.start,
-      lt: startEnd.end,
+      gte: startEnd.start,
+      lte: startEnd.end,
     },
   };
 };

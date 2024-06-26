@@ -1,4 +1,5 @@
 import React from "react";
+import { MobileIcon, EnvelopeClosedIcon, DrawingPinIcon } from "@radix-ui/react-icons";
 
 interface ContactInfoProps {
   address: string;
@@ -10,14 +11,23 @@ interface ContactInfoProps {
 const ContactInfo = ({ address, email, phone, contactInfoClassName }: ContactInfoProps) => (
   <div className={contactInfoClassName}>
     <ul>
-      <li>
-        <span className="text-gray-400">pracovisko:</span> {address}
+      <li className="flex items-center gap-2 text-sm">
+        <span className="text-gray-400">
+          <DrawingPinIcon className="h-4 w-4" />
+        </span>{" "}
+        {address}
       </li>
-      <li>
-        <span className="text-gray-400">emailová adresa:</span> {email}
+      <li className="flex items-center gap-2 text-sm">
+        <span className="text-gray-400">
+          <EnvelopeClosedIcon className="h-4 w-4" />
+        </span>{" "}
+        {email}
       </li>
-      <li>
-        <span className="text-gray-400">telefonický kontakt:</span> {phone}
+      <li className="flex items-center gap-2 text-sm">
+        <span className="text-gray-400">
+          <MobileIcon className="h-4 w-4" />
+        </span>{" "}
+        {phone}
       </li>
     </ul>
   </div>

@@ -1,3 +1,6 @@
-import { OpeningHoursException } from "@prisma/client";
-
-export type HoursExcResult = Omit<OpeningHoursException, "doctorId">[];
+export type HoursExcResult = {
+  id?: number;
+  date: Date;
+  from: string;
+  to: string;
+}[];

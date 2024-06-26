@@ -7,6 +7,8 @@ tags:
     description: Endpoints for rating data
   - name: data
     description: Endpoints for fetching available data types (e.g. enums)
+  - name: cdn
+    description: Endpoints for content delivery
 
 components:
   schemas:
@@ -433,7 +435,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UsernameRequired'
+                allOf:
+                - $ref: '#/components/schemas/UsernameRequired'
+                - type: object
+                  properties:
+                    userId:
+                      type: number
+                  required:
+                  - userId
         "400":
           description: Bad request
         "401":
@@ -599,7 +608,7 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Contacts with some of the Ids not found, the rest were deleted
+          description: Contacts with some of the Ids not found
 
   addresses:
     summary: Endpoint for addresses of currently logged in `user`
@@ -735,8 +744,53 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
         "404":
-          description: Addresses with some of the Ids not found, the rest were deleted
+          description: Addresses with some of the Ids not found
   
+  profile-picture:
+    get:
+      summary: Fetch profile picture of user
+      tags:
+      - cdn
+      responses:
+        "200":
+          description: Returns profile picture data
+          content:
+            application/json:
+              schema:
+                type: string
+                format: url
+        "400":
+          description: Bad request
+    post:
+      summary: Upload profile picture for user
+      tags:
+      - cdn
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "200":
+          description: Profile picture successfuly uploaded
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+    delete:
+      summary: Delete profile picture for user
+      tags:
+      - cdn
+      responses:
+        "200":
+          description: Profile picture successfuly deleted
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+
   data/enum:
     get:
       summary: Fetches available valid values of an enum `name` and it's translation in `locale`

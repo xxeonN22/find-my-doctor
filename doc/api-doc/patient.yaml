@@ -30,9 +30,11 @@ components:
 
     PatientGetResponse:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+        - $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
         - type: object
           properties:
+            userId:
+              type: number
             login:
               type: object
               properties:
@@ -41,7 +43,7 @@ components:
               required:
               - username
           required:
-          - login
+          - userId
 
     PatientUpdateResponse:
       allOf:
@@ -168,6 +170,11 @@ components:
             doctor:
               type: object
               properties:
+                user:
+                  type: object
+                  properties:
+                    address:
+                      $ref: 'general.yaml#/components/schemas/AddressRequired'
                 stats:
                   type: object
                   properties:
@@ -626,6 +633,28 @@ paths:
       responses:
         "201":
           description: Doctors successfuly added to liked
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                    $ref: '#/components/schemas/LikesResponse'
+        "400":
+          description: Bad request
+        "401":
+          description: Did not receive session Id, could not authenticate user
+  likes/id:
+    post:
+      summary: Adds doctor to liked
+      tags:
+        - patient
+      responses:
+        "201":
+          description: Doctor successfuly added to liked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LikesResponse'
         "400":
           description: Bad request
         "401":

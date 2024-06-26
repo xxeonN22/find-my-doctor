@@ -1,7 +1,7 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import AccountInfo from "./AccountInfo";
 import PasswordChange from "@/components/PasswordChange/PassswordChange";
+import AccountInfo from "./AccountInfo";
 import ContactInfo from "./ContactInfo";
 
 const PatientProfilePage = () => (

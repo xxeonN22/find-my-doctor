@@ -193,10 +193,10 @@ export const generateAppointmentsData = (
     const duration = service.duration;
     const endTime = adjustEndTime(startTime, duration);
 
-    const isPast = faker.number.int({ max: 2 }) === 0;
+    const isPast = faker.number.int({ max: 3 }) === 0;
     const startDate = isPast ? faker.date.past() : faker.date.future();
 
-    startTime.setDate(startDate.getDate());
+    startTime.setFullYear(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
 
     if (endTime <= new Date(openingHours.to)) {
       appointments.push({

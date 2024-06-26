@@ -133,7 +133,7 @@ components:
     OpeningHours:
       allOf:
         - $ref: '#/components/schemas/DayRequired'
-        - $ref: '#/components/schemas/Hours'
+        - $ref: '#/components/schemas/HoursRequired'
 
     OpeningHoursPriv:
       allOf:
@@ -204,7 +204,7 @@ components:
       properties:
         doctor:
           allOf:
-          - $ref: '#/components/schemas/DegreesRequired'
+          - $ref: '#/components/schemas/Degrees'
           - type: object
             properties:
               focus:
@@ -265,6 +265,8 @@ components:
             properties:
               rating:
                 type: number
+            required:
+            - rating
           like:
             type: boolean
         required:
@@ -426,6 +428,12 @@ paths:
                 allOf:
                 - $ref: 'general.yaml#/components/schemas/Id'
                 - $ref: '#/components/schemas/DoctorRequired'
+                - type: object
+                  properties:
+                    userId:
+                      type: number
+                  required:
+                  - userId
         "400":
           description: Bad request
         "401":
@@ -492,8 +500,6 @@ paths:
           description: Did not receive session Id, could not authenticate user
     post:
       summary: Creates opening hours for doctor
-      description: |
-        **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
       tags:
         - doctor
         - doctor-private
@@ -623,7 +629,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                  $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
         "400":
           description: Bad request
         "401":
@@ -649,7 +655,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OpeningHoursExceptionPriv'
+                  $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
         "400":
           description: Bad request
         "401":
@@ -709,7 +715,7 @@ paths:
       - $ref: 'general.yaml#/components/parameters/Limit'
       - in: query
         name: service
-        description: Fetch only appointments that have this service id
+        description: Fetch only appointments that have this service name
         schema:
           type: number
       responses:
@@ -1014,7 +1020,7 @@ paths:
                   exceptions:
                     type: array
                     items:
-                      $ref: '#/components/schemas/OpeningHoursException'
+                      $ref: '#/components/schemas/OpeningHoursExceptionPrivRequired'
                   pagination:
                     $ref: 'general.yaml#/components/schemas/PaginationRequired'
                 required:
@@ -1040,7 +1046,8 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/TimeSlotRequired'
+                  type: string
+                  format: date-time
         "400":
           description: Bad request
         "404":
@@ -1150,12 +1157,10 @@ paths:
        - doctor
        - doctor-public
       parameters:
-        - $ref: 'general.yaml#/components/parameters/SortOrder'
-        - $ref: 'general.yaml#/components/parameters/SortByRating'
-        - $ref: 'general.yaml#/components/parameters/Date'
-        - $ref: 'general.yaml#/components/parameters/DivideByDate'
-        - $ref: 'general.yaml#/components/parameters/Page'
-        - $ref: 'general.yaml#/components/parameters/Limit'
+      - $ref: 'general.yaml#/components/parameters/SortOrder'
+      - $ref: 'general.yaml#/components/parameters/SortByRating'
+      - $ref: 'general.yaml#/components/parameters/Page'
+      - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
           description: Returns requested ratings
@@ -1227,7 +1232,7 @@ paths:
         - $ref: 'general.yaml#/components/parameters/Limit'
       responses:
         "200":
-          description: Returns requested doctors with their main address
+          description: Returns requested doctors with their main address (or whichever is the first if main one does not exist)
           content:
             application/json:
               schema:

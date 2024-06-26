@@ -8,6 +8,7 @@ export const updateMany = async (data: HoursExcUpdateMany): HoursExcResultMany =
       prisma.openingHoursException.update({
         where: {
           id: exc.id,
+          doctorId: exc.doctorId,
         },
         data: exc,
       }),

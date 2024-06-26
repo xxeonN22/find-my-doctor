@@ -22,6 +22,11 @@ export type FullName = {
   surname: string;
 };
 
+export type FullnameOptional = {
+  name?: string;
+  surname?: string;
+};
+
 export type GenericDeleteRequest = {
   ids: number[];
 };
@@ -57,10 +62,7 @@ export type FilterDeleted = {
 
 export type GenericDoctorNameFilter = {
   doctor?: {
-    user?: {
-      name?: string;
-      surname?: string;
-    } & FilterDeleted;
+    user?: FullnameSearch & FilterDeleted;
   };
   patientId: number;
 };
@@ -75,3 +77,8 @@ export type Optional<T> = T | undefined;
 export type CountResult = DbResult<number>;
 
 export type CountCallback<T> = (filter: T) => CountResult;
+
+export type FullnameSearch = {
+  name?: { contains: string; mode: "insensitive" };
+  surname?: { contains: string; mode: "insensitive" };
+};

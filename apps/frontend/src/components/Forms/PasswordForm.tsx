@@ -1,12 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
-
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import InputPassword from "@/components/Input/InputPassword";
 
 const formSchema = z
   .object({
@@ -38,10 +37,6 @@ interface PasswordFormProps {
 }
 
 function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProps): React.JSX.Element {
-  const [currentPassword, setCurrentPassword] = useState(false);
-  const [newPassword, setNewPassword] = useState(false);
-  const [newPasswordConfirm, setNewPasswordConfirm] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -83,12 +78,7 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Aktuálne heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={currentPassword ? "text" : "password"} {...field} />
-                      {currentPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={() => setCurrentPassword((prev) => !prev)} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -103,12 +93,7 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Nové heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={newPassword ? "text" : "password"} {...field} />
-                      {newPassword ? (
-                        <EyeOpenIcon className="cursor-pointer" onClick={() => setNewPassword((prev) => !prev)} />
-                      ) : (
-                        <EyeClosedIcon className="cursor-pointer" onClick={() => setNewPassword((prev) => !prev)} />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -123,18 +108,7 @@ function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProp
                   <FormLabel>Znova Heslo</FormLabel>
                   <FormControl>
                     <div className="flex items-center">
-                      <Input className={inputStyleClass} type={newPasswordConfirm ? "text" : "password"} {...field} />
-                      {newPasswordConfirm ? (
-                        <EyeOpenIcon
-                          className="cursor-pointer"
-                          onClick={() => setNewPasswordConfirm((prev) => !prev)}
-                        />
-                      ) : (
-                        <EyeClosedIcon
-                          className="cursor-pointer"
-                          onClick={() => setNewPasswordConfirm((prev) => !prev)}
-                        />
-                      )}
+                      <InputPassword className={inputStyleClass} field={field} />
                     </div>
                   </FormControl>
                   <FormMessage />

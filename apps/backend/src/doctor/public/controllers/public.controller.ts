@@ -12,6 +12,9 @@ import {
   handleRepositoryErrors,
   keepProps,
   parseRequest,
+  buildFullnameSearch,
+  authenticateUser,
+  getMainAddressOrFirst,
 } from "@/utils/utils";
 import { SearchFilter } from "../repositories/types/data";
 import { doctorPublicRepository } from "../repositories";
@@ -25,6 +28,7 @@ import { AddressResponse } from "@/user/address/controllers/types/data";
 import { userContactRepository } from "@/user/contact/repositories";
 import { ContactFilter } from "@/user/contact/repositories/types/data";
 import { ContactResponse } from "@/user/contact/controllers/types/data";
+import { patientLikedRepository } from "@/patient/likes/repositories";
 
 const searchDoctors = async (req: Request, res: Response) => {
   const request = await parseRequest(searchRequestSchema, req, res);
@@ -43,8 +47,7 @@ const searchDoctors = async (req: Request, res: Response) => {
 
   const filter: SearchFilter = {
     user: {
-      name: request.query.name,
-      surname: request.query.surname,
+      ...buildFullnameSearch(request.query),
       address: {
         some,
       },
@@ -73,7 +76,11 @@ const searchDoctors = async (req: Request, res: Response) => {
     return;
   }
 
-  const doctorsResponse: SearchResponse = doctors.value.map((doctor) => {
+  const patient = await authenticateUser(req, undefined);
+
+  const doctorsResponse: SearchResponse = [];
+  // eslint-disable-next-line no-restricted-syntax
+  for (const doctor of doctors.value) {
     const doc = structuredClone(doctor);
     deleteProps(doc, ["userId", "user"]);
     const user = structuredClone(doctor.user);
@@ -82,14 +89,31 @@ const searchDoctors = async (req: Request, res: Response) => {
       keepProps(doc.stats, ["rating"]);
     }
 
-    return {
+    let like = false;
+    if (patient) {
+      // eslint-disable-next-line no-await-in-loop
+      const liked = await patientLikedRepository.read(patient.id, doctor.id);
+      like = liked.isOk;
+    }
+
+    const address = getMainAddressOrFirst(doctor.user.address);
+    if (address) {
+      deleteProps(address, ["userId", "id"]);
+    }
+
+    doctorsResponse.push({
       ...doc,
+      degreeAfter: doc.degreeAfter ?? "",
       user: {
         ...user,
-        address: doctor.user.address.length > 0 ? doctor.user.address[0] : undefined,
+        address,
       },
-    };
-  });
+      stats: doc.stats ?? {
+        rating: 0,
+      },
+      like,
+    });
+  }
 
   res.status(200).send({
     doctors: doctorsResponse,
