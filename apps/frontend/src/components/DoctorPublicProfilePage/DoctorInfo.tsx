@@ -12,13 +12,13 @@ const DoctorInfo = () => {
   };
 
   return (
-    <div className="flex max-sm:flex-col items-center gap-2">
-      <div className="rounded-3xl bg-blue-100 w-48 h-48" />
+    <div className="flex flex-col gap-5 md:flex-row items-center">
+      <div className="flex flex-col items-center md:flex">
+        <span className="p-20 bg-gray-100 rounded-full" />
+        <h1>{`${doctorInfo.title} ${doctorInfo.name}`}</h1>
+        <h2 className="text-gray-400">{doctorInfo.specialization}</h2>
+      </div>
       <div className="flex flex-col gap-10">
-        <div className="text-center">
-          <h1>{`${doctorInfo.title} ${doctorInfo.name}`}</h1>
-          <h2 className="text-gray-400">{doctorInfo.specialization}</h2>
-        </div>
         <ContactInfo
           contactInfoClassName="max-sm:hidden"
           address={doctorInfo.site}

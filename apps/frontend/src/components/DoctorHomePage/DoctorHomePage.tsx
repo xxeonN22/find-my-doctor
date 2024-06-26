@@ -1,11 +1,12 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { BasicDatePicker } from "@/components/DatePickers/BasicDatePicker";
 import ReservationsList from "@/components/DoctorHomePage/ReservationsList";
-import { Button } from "@/components/ui/button";
+import MainContainer from "@/components/Layout/MainContainer.tsx";
+import CancelAllAppointments from "@/components/DoctorHomePage/CancelAllAppointments.tsx";
 import { appointments } from "@/mockData/DocHomePage/appointmentsdata";
 
 const DoctorHomePage = () => {
-  const [date, setDate] = React.useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(new Date());
 
   const upComingAppointments = useMemo(() => {
     if (!date) {
@@ -25,11 +26,11 @@ const DoctorHomePage = () => {
   }, [date]);
 
   return (
-    <>
+    <MainContainer className="flex flex-col items-center">
       <BasicDatePicker className="w-full mb-10" date={date} setDate={setDate} />
-      <ReservationsList className="mb-20" appointments={upComingAppointments} />
-      <Button className="self-center mt-20">Zrušiť všetky vyšetrenia pre aktuálny deň</Button>
-    </>
+      <ReservationsList className="w-full" appointments={upComingAppointments} />
+      <CancelAllAppointments numberOfAppointments={upComingAppointments.length} />
+    </MainContainer>
   );
 };
 

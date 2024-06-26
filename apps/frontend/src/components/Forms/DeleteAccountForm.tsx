@@ -1,0 +1,82 @@
+import React from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
+import InputPassword from "@/components/Input/InputPassword";
+
+const formSchema = z
+  .object({
+    password: z.string({ message: "Toto pole je povinné" }).min(8, "Heslo musí mať aspoň 8 znakov"),
+    confirmPassword: z.string({ message: "Toto pole je povinné" }).min(8, "Heslo musí mať aspoň 8 znakov"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Heslá sa nezhodujú",
+    path: ["confirmPassword"],
+  });
+
+interface DeleteFormProps {
+  aboveFormChildren: React.ReactNode;
+  underFormChildren: React.ReactNode;
+}
+
+function DeleteAccountForm({ aboveFormChildren, underFormChildren }: DeleteFormProps): React.JSX.Element {
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  const inputStyleClass = "w-full border-gray-300";
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const BEDeleteAccount = { password: values.password };
+    return BEDeleteAccount;
+  };
+
+  return (
+    <div className="flex flex-col items-center">
+      {aboveFormChildren}
+      <Form {...form}>
+        <form className="flex flex-col items-center" onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="sm:grid sm:grid-cols-2 gap-5 row-gap-2 content-center m-10">
+            <FormField
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <InputPassword className={inputStyleClass} field={field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              name="confirmPassword"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Potvrdiť heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <InputPassword className={inputStyleClass} field={field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          {underFormChildren}
+        </form>
+      </Form>
+    </div>
+  );
+}
+
+export default DeleteAccountForm;

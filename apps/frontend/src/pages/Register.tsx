@@ -1,9 +1,10 @@
 import React from "react";
 import AuthenticationLayout from "@/components/Layout/AuthenticationLayout";
+import Registration from "@/components/Registration/Registration";
 
 const Register = () => (
   <AuthenticationLayout>
-    <h1>Register</h1>
+    <Registration />
   </AuthenticationLayout>
 );
 

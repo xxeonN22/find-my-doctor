@@ -1,16 +1,35 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { EyeOpenIcon, EyeClosedIcon } from "@radix-ui/react-icons";
-
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import InputPassword from "@/components/Input/InputPassword";
 
-const formSchema = z.object({
-  password: z.string().min(5).max(256),
-});
+const formSchema = z
+  .object({
+    newUsername: z
+      .string({ message: "Toto pole je povinné" })
+      .min(3, "Prihlasovacie meno musí mať aspoň 3 znaky")
+      .max(50, "Prihlasovacie meno môže mať max 50 znakov"),
+    currentPassword: z
+      .string({ message: "Toto pole je povinné" })
+      .min(8, "Heslo musí mať aspoň 8 znakov")
+      .max(40, "Heslo môže mať max 40 znakov"),
+    newPassword: z
+      .string({ message: "Toto pole je povinné" })
+      .min(8, "Heslo musí mať aspoň 8 znakov")
+      .max(40, "Heslo môže mať max 40 znakov"),
+    newPasswordConfirm: z
+      .string({ message: "Toto pole je povinné" })
+      .min(8, "Heslo musí mať aspoň 8 znakov")
+      .max(40, "Heslo môže mať max 40 znakov"),
+  })
+  .refine((data) => data.newPassword === data.newPasswordConfirm, {
+    message: "Heslá sa nezhodujú",
+    path: ["newPasswordConfirm"],
+  });
 
 interface PasswordFormProps {
   aboveFormChildren: React.ReactNode;
@@ -18,88 +37,88 @@ interface PasswordFormProps {
 }
 
 function PasswordForm({ aboveFormChildren, underFormChildren }: PasswordFormProps): React.JSX.Element {
-  const [showPassword, setShowPassword] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      password: "",
+      newUsername: "",
+      currentPassword: "",
+      newPassword: "",
+      newPasswordConfirm: "",
     },
   });
 
-  const handlePasswordShow = () => {
-    setShowPassword((prev) => !prev);
-  };
-
   const inputStyleClass = "w-full border-gray-300";
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => values;
 
   return (
     <div className="flex flex-col items-center">
       {aboveFormChildren}
       <Form {...form}>
-        <div className="flex flex-col gap-5 content-center">
-          <FormField
-            name="currentPassword"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Aktuálne heslo</FormLabel>
-                <FormControl>
-                  <div className="flex items-center">
-                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <form className="flex flex-col items-center" onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="sm:grid sm:grid-cols-2 gap-5 row-gap-2 content-center">
+            <FormField
+              name="newUsername"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nové prihlasovacie meno</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <Input className={inputStyleClass} {...field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              name="currentPassword"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Aktuálne heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <InputPassword className={inputStyleClass} field={field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Nové heslo</FormLabel>
-                <FormControl>
-                  <div className="flex items-center">
-                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              name="newPassword"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nové heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <InputPassword className={inputStyleClass} field={field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            name="passwordAgain"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Znova Heslo</FormLabel>
-                <FormControl>
-                  <div className="flex items-center">
-                    <Input className={inputStyleClass} type={showPassword ? "text" : "password"} {...field} />
-                    {showPassword ? (
-                      <EyeOpenIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    ) : (
-                      <EyeClosedIcon className="cursor-pointer" onClick={handlePasswordShow} />
-                    )}
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
+            <FormField
+              name="newPasswordConfirm"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Znova Heslo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center">
+                      <InputPassword className={inputStyleClass} field={field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          {underFormChildren}
+        </form>
       </Form>
-      {underFormChildren}
     </div>
   );
 }

@@ -43,6 +43,7 @@ const registerDoctor = async (req: Request, res: Response) => {
     },
     address: {
       ...request.body.address,
+      isMain: request.body.address.isMain ?? true,
       info: request.body.address.info ?? null,
     },
     contacts: request.body.contacts.map((contact) => ({
