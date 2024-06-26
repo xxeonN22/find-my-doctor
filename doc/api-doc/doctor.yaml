@@ -428,6 +428,12 @@ paths:
                 allOf:
                 - $ref: 'general.yaml#/components/schemas/Id'
                 - $ref: '#/components/schemas/DoctorRequired'
+                - type: object
+                  properties:
+                    userId:
+                      type: number
+                  required:
+                  - userId
         "400":
           description: Bad request
         "401":

@@ -69,6 +69,7 @@ const readPatient = async (req: Request, res: Response) => {
   const result: ReadPatientResponse = {
     name: patient.value.user.name,
     surname: patient.value.user.surname,
+    userId: patient.value.userId,
   };
 
   if (patient.value.user.login) {

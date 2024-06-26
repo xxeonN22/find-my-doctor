@@ -33,6 +33,8 @@ components:
         - $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
         - type: object
           properties:
+            userId:
+              type: number
             login:
               type: object
               properties:
@@ -40,6 +42,8 @@ components:
                   type: string
               required:
               - username
+          required:
+          - userId
 
     PatientUpdateResponse:
       allOf:

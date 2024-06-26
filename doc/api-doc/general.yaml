@@ -433,7 +433,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UsernameRequired'
+                allOf:
+                - $ref: '#/components/schemas/UsernameRequired'
+                - type: object
+                  properties:
+                    userId:
+                      type: number
+                  required:
+                  - userId
         "400":
           description: Bad request
         "401":

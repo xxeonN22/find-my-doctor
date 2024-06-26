@@ -26,7 +26,7 @@ export const userRead = async (req: Request, res: Response) => {
   }
 
   if (result.value.login) {
-    keepProps(result.value.login, ["username"]);
+    keepProps(result.value.login, ["username", "userId"]);
   }
 
   res.status(200).send(result.value.login);
