@@ -4,7 +4,7 @@ export type Address = {
   city: string;
   street: string;
   zip: string;
-  isMain: boolean;
+  isMain?: boolean;
   info?: string;
 };
 

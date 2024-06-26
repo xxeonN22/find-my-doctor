@@ -13,25 +13,23 @@ import {
   RatingService,
   SearchService,
 } from "../requests/services.gen";
-export type AuthServiceGetByUserLoginDefaultResponse = Awaited<ReturnType<typeof AuthService.getByUserLogin>>;
-export type AuthServiceGetByUserLoginQueryResult<
-  TData = AuthServiceGetByUserLoginDefaultResponse,
+export type AuthServiceGetLoginDefaultResponse = Awaited<ReturnType<typeof AuthService.getLogin>>;
+export type AuthServiceGetLoginQueryResult<
+  TData = AuthServiceGetLoginDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const useAuthServiceGetByUserLoginKey = "AuthServiceGetByUserLogin";
-export const UseAuthServiceGetByUserLoginKeyFn = (queryKey?: Array<unknown>) => [
-  useAuthServiceGetByUserLoginKey,
+export const useAuthServiceGetLoginKey = "AuthServiceGetLogin";
+export const UseAuthServiceGetLoginKeyFn = (queryKey?: Array<unknown>) => [
+  useAuthServiceGetLoginKey,
   ...(queryKey ?? []),
 ];
-export type PatientServiceGetByUserContactsDefaultResponse = Awaited<
-  ReturnType<typeof PatientService.getByUserContacts>
->;
-export type PatientServiceGetByUserContactsQueryResult<
-  TData = PatientServiceGetByUserContactsDefaultResponse,
+export type PatientServiceGetContactsDefaultResponse = Awaited<ReturnType<typeof PatientService.getContacts>>;
+export type PatientServiceGetContactsQueryResult<
+  TData = PatientServiceGetContactsDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const usePatientServiceGetByUserContactsKey = "PatientServiceGetByUserContacts";
-export const UsePatientServiceGetByUserContactsKeyFn = (
+export const usePatientServiceGetContactsKey = "PatientServiceGetContacts";
+export const UsePatientServiceGetContactsKeyFn = (
   {
     limit,
     order,
@@ -42,16 +40,14 @@ export const UsePatientServiceGetByUserContactsKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [usePatientServiceGetByUserContactsKey, ...(queryKey ?? [{ limit, order, page }])];
-export type PatientServiceGetByUserAddressesDefaultResponse = Awaited<
-  ReturnType<typeof PatientService.getByUserAddresses>
->;
-export type PatientServiceGetByUserAddressesQueryResult<
-  TData = PatientServiceGetByUserAddressesDefaultResponse,
+) => [usePatientServiceGetContactsKey, ...(queryKey ?? [{ limit, order, page }])];
+export type PatientServiceGetAddressesDefaultResponse = Awaited<ReturnType<typeof PatientService.getAddresses>>;
+export type PatientServiceGetAddressesQueryResult<
+  TData = PatientServiceGetAddressesDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const usePatientServiceGetByUserAddressesKey = "PatientServiceGetByUserAddresses";
-export const UsePatientServiceGetByUserAddressesKeyFn = (
+export const usePatientServiceGetAddressesKey = "PatientServiceGetAddresses";
+export const UsePatientServiceGetAddressesKeyFn = (
   {
     limit,
     main,
@@ -64,7 +60,7 @@ export const UsePatientServiceGetByUserAddressesKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [usePatientServiceGetByUserAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
+) => [usePatientServiceGetAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
 export type PatientServiceGetPatientDefaultResponse = Awaited<ReturnType<typeof PatientService.getPatient>>;
 export type PatientServiceGetPatientQueryResult<
   TData = PatientServiceGetPatientDefaultResponse,
@@ -116,10 +112,14 @@ export type PatientServiceGetPatientAppointmentsByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const usePatientServiceGetPatientAppointmentsByIdKey = "PatientServiceGetPatientAppointmentsById";
-export const UsePatientServiceGetPatientAppointmentsByIdKeyFn = (queryKey?: Array<unknown>) => [
-  usePatientServiceGetPatientAppointmentsByIdKey,
-  ...(queryKey ?? []),
-];
+export const UsePatientServiceGetPatientAppointmentsByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [usePatientServiceGetPatientAppointmentsByIdKey, ...(queryKey ?? [{ id }])];
 export type PatientServiceGetPatientRatingsDefaultResponse = Awaited<
   ReturnType<typeof PatientService.getPatientRatings>
 >;
@@ -154,10 +154,14 @@ export type PatientServiceGetPatientRatingsByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const usePatientServiceGetPatientRatingsByIdKey = "PatientServiceGetPatientRatingsById";
-export const UsePatientServiceGetPatientRatingsByIdKeyFn = (queryKey?: Array<unknown>) => [
-  usePatientServiceGetPatientRatingsByIdKey,
-  ...(queryKey ?? []),
-];
+export const UsePatientServiceGetPatientRatingsByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [usePatientServiceGetPatientRatingsByIdKey, ...(queryKey ?? [{ id }])];
 export type PatientServiceGetPatientLikesDefaultResponse = Awaited<ReturnType<typeof PatientService.getPatientLikes>>;
 export type PatientServiceGetPatientLikesQueryResult<
   TData = PatientServiceGetPatientLikesDefaultResponse,
@@ -184,13 +188,13 @@ export const UsePatientServiceGetPatientLikesKeyFn = (
   } = {},
   queryKey?: Array<unknown>,
 ) => [usePatientServiceGetPatientLikesKey, ...(queryKey ?? [{ focus, limit, name, order, page, sort, surname }])];
-export type DoctorServiceGetByUserContactsDefaultResponse = Awaited<ReturnType<typeof DoctorService.getByUserContacts>>;
-export type DoctorServiceGetByUserContactsQueryResult<
-  TData = DoctorServiceGetByUserContactsDefaultResponse,
+export type DoctorServiceGetContactsDefaultResponse = Awaited<ReturnType<typeof DoctorService.getContacts>>;
+export type DoctorServiceGetContactsQueryResult<
+  TData = DoctorServiceGetContactsDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const useDoctorServiceGetByUserContactsKey = "DoctorServiceGetByUserContacts";
-export const UseDoctorServiceGetByUserContactsKeyFn = (
+export const useDoctorServiceGetContactsKey = "DoctorServiceGetContacts";
+export const UseDoctorServiceGetContactsKeyFn = (
   {
     limit,
     order,
@@ -201,16 +205,14 @@ export const UseDoctorServiceGetByUserContactsKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetByUserContactsKey, ...(queryKey ?? [{ limit, order, page }])];
-export type DoctorServiceGetByUserAddressesDefaultResponse = Awaited<
-  ReturnType<typeof DoctorService.getByUserAddresses>
->;
-export type DoctorServiceGetByUserAddressesQueryResult<
-  TData = DoctorServiceGetByUserAddressesDefaultResponse,
+) => [useDoctorServiceGetContactsKey, ...(queryKey ?? [{ limit, order, page }])];
+export type DoctorServiceGetAddressesDefaultResponse = Awaited<ReturnType<typeof DoctorService.getAddresses>>;
+export type DoctorServiceGetAddressesQueryResult<
+  TData = DoctorServiceGetAddressesDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const useDoctorServiceGetByUserAddressesKey = "DoctorServiceGetByUserAddresses";
-export const UseDoctorServiceGetByUserAddressesKeyFn = (
+export const useDoctorServiceGetAddressesKey = "DoctorServiceGetAddresses";
+export const UseDoctorServiceGetAddressesKeyFn = (
   {
     limit,
     main,
@@ -223,7 +225,7 @@ export const UseDoctorServiceGetByUserAddressesKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetByUserAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
+) => [useDoctorServiceGetAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
 export type DoctorServiceGetDoctorDefaultResponse = Awaited<ReturnType<typeof DoctorService.getDoctor>>;
 export type DoctorServiceGetDoctorQueryResult<
   TData = DoctorServiceGetDoctorDefaultResponse,
@@ -340,10 +342,14 @@ export type DoctorServiceGetDoctorByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useDoctorServiceGetDoctorByIdKey = "DoctorServiceGetDoctorById";
-export const UseDoctorServiceGetDoctorByIdKeyFn = (queryKey?: Array<unknown>) => [
-  useDoctorServiceGetDoctorByIdKey,
-  ...(queryKey ?? []),
-];
+export const UseDoctorServiceGetDoctorByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useDoctorServiceGetDoctorByIdKey, ...(queryKey ?? [{ id }])];
 export type DoctorServiceGetDoctorByIdHoursDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdHours>
 >;
@@ -352,10 +358,14 @@ export type DoctorServiceGetDoctorByIdHoursQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useDoctorServiceGetDoctorByIdHoursKey = "DoctorServiceGetDoctorByIdHours";
-export const UseDoctorServiceGetDoctorByIdHoursKeyFn = (queryKey?: Array<unknown>) => [
-  useDoctorServiceGetDoctorByIdHoursKey,
-  ...(queryKey ?? []),
-];
+export const UseDoctorServiceGetDoctorByIdHoursKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useDoctorServiceGetDoctorByIdHoursKey, ...(queryKey ?? [{ id }])];
 export type DoctorServiceGetDoctorByIdHoursExceptionsDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdHoursExceptions>
 >;
@@ -366,16 +376,18 @@ export type DoctorServiceGetDoctorByIdHoursExceptionsQueryResult<
 export const useDoctorServiceGetDoctorByIdHoursExceptionsKey = "DoctorServiceGetDoctorByIdHoursExceptions";
 export const UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn = (
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdHoursExceptionsKey, ...(queryKey ?? [{ limit, order, page }])];
+) => [useDoctorServiceGetDoctorByIdHoursExceptionsKey, ...(queryKey ?? [{ id, limit, order, page }])];
 export type DoctorServiceGetDoctorByIdTimeslotsDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdTimeslots>
 >;
@@ -387,11 +399,13 @@ export const useDoctorServiceGetDoctorByIdTimeslotsKey = "DoctorServiceGetDoctor
 export const UseDoctorServiceGetDoctorByIdTimeslotsKeyFn = (
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date }])];
+) => [useDoctorServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id }])];
 export type DoctorServiceGetDoctorByIdServicesDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdServices>
 >;
@@ -402,18 +416,20 @@ export type DoctorServiceGetDoctorByIdServicesQueryResult<
 export const useDoctorServiceGetDoctorByIdServicesKey = "DoctorServiceGetDoctorByIdServices";
 export const UseDoctorServiceGetDoctorByIdServicesKeyFn = (
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdServicesKey, ...(queryKey ?? [{ limit, order, page, sort }])];
+) => [useDoctorServiceGetDoctorByIdServicesKey, ...(queryKey ?? [{ id, limit, order, page, sort }])];
 export type DoctorServiceGetDoctorByIdAddressesDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdAddresses>
 >;
@@ -424,18 +440,20 @@ export type DoctorServiceGetDoctorByIdAddressesQueryResult<
 export const useDoctorServiceGetDoctorByIdAddressesKey = "DoctorServiceGetDoctorByIdAddresses";
 export const UseDoctorServiceGetDoctorByIdAddressesKeyFn = (
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
+) => [useDoctorServiceGetDoctorByIdAddressesKey, ...(queryKey ?? [{ id, limit, main, order, page }])];
 export type DoctorServiceGetDoctorByIdContactsDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdContacts>
 >;
@@ -446,14 +464,16 @@ export type DoctorServiceGetDoctorByIdContactsQueryResult<
 export const useDoctorServiceGetDoctorByIdContactsKey = "DoctorServiceGetDoctorByIdContacts";
 export const UseDoctorServiceGetDoctorByIdContactsKeyFn = (
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdContactsKey, ...(queryKey ?? [{ limit, page }])];
+) => [useDoctorServiceGetDoctorByIdContactsKey, ...(queryKey ?? [{ id, limit, page }])];
 export type DoctorServiceGetDoctorByIdRatingsDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdRatings>
 >;
@@ -464,18 +484,20 @@ export type DoctorServiceGetDoctorByIdRatingsQueryResult<
 export const useDoctorServiceGetDoctorByIdRatingsKey = "DoctorServiceGetDoctorByIdRatings";
 export const UseDoctorServiceGetDoctorByIdRatingsKeyFn = (
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdRatingsKey, ...(queryKey ?? [{ limit, order, page, sort }])];
+) => [useDoctorServiceGetDoctorByIdRatingsKey, ...(queryKey ?? [{ id, limit, order, page, sort }])];
 export type DoctorServiceGetDoctorSearchDefaultResponse = Awaited<ReturnType<typeof DoctorService.getDoctorSearch>>;
 export type DoctorServiceGetDoctorSearchQueryResult<
   TData = DoctorServiceGetDoctorSearchDefaultResponse,
@@ -533,15 +555,15 @@ export const UseDoctorServiceGetDataCityKeyFn = (queryKey?: Array<unknown>) => [
   useDoctorServiceGetDataCityKey,
   ...(queryKey ?? []),
 ];
-export type DoctorPrivateServiceGetByUserContactsDefaultResponse = Awaited<
-  ReturnType<typeof DoctorPrivateService.getByUserContacts>
+export type DoctorPrivateServiceGetContactsDefaultResponse = Awaited<
+  ReturnType<typeof DoctorPrivateService.getContacts>
 >;
-export type DoctorPrivateServiceGetByUserContactsQueryResult<
-  TData = DoctorPrivateServiceGetByUserContactsDefaultResponse,
+export type DoctorPrivateServiceGetContactsQueryResult<
+  TData = DoctorPrivateServiceGetContactsDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const useDoctorPrivateServiceGetByUserContactsKey = "DoctorPrivateServiceGetByUserContacts";
-export const UseDoctorPrivateServiceGetByUserContactsKeyFn = (
+export const useDoctorPrivateServiceGetContactsKey = "DoctorPrivateServiceGetContacts";
+export const UseDoctorPrivateServiceGetContactsKeyFn = (
   {
     limit,
     order,
@@ -552,16 +574,16 @@ export const UseDoctorPrivateServiceGetByUserContactsKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [useDoctorPrivateServiceGetByUserContactsKey, ...(queryKey ?? [{ limit, order, page }])];
-export type DoctorPrivateServiceGetByUserAddressesDefaultResponse = Awaited<
-  ReturnType<typeof DoctorPrivateService.getByUserAddresses>
+) => [useDoctorPrivateServiceGetContactsKey, ...(queryKey ?? [{ limit, order, page }])];
+export type DoctorPrivateServiceGetAddressesDefaultResponse = Awaited<
+  ReturnType<typeof DoctorPrivateService.getAddresses>
 >;
-export type DoctorPrivateServiceGetByUserAddressesQueryResult<
-  TData = DoctorPrivateServiceGetByUserAddressesDefaultResponse,
+export type DoctorPrivateServiceGetAddressesQueryResult<
+  TData = DoctorPrivateServiceGetAddressesDefaultResponse,
   TError = unknown,
 > = UseQueryResult<TData, TError>;
-export const useDoctorPrivateServiceGetByUserAddressesKey = "DoctorPrivateServiceGetByUserAddresses";
-export const UseDoctorPrivateServiceGetByUserAddressesKeyFn = (
+export const useDoctorPrivateServiceGetAddressesKey = "DoctorPrivateServiceGetAddresses";
+export const UseDoctorPrivateServiceGetAddressesKeyFn = (
   {
     limit,
     main,
@@ -574,7 +596,7 @@ export const UseDoctorPrivateServiceGetByUserAddressesKeyFn = (
     page?: number;
   } = {},
   queryKey?: Array<unknown>,
-) => [useDoctorPrivateServiceGetByUserAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
+) => [useDoctorPrivateServiceGetAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
 export type DoctorPrivateServiceGetDoctorDefaultResponse = Awaited<ReturnType<typeof DoctorPrivateService.getDoctor>>;
 export type DoctorPrivateServiceGetDoctorQueryResult<
   TData = DoctorPrivateServiceGetDoctorDefaultResponse,
@@ -735,10 +757,14 @@ export type AppointmentServiceGetPatientAppointmentsByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useAppointmentServiceGetPatientAppointmentsByIdKey = "AppointmentServiceGetPatientAppointmentsById";
-export const UseAppointmentServiceGetPatientAppointmentsByIdKeyFn = (queryKey?: Array<unknown>) => [
-  useAppointmentServiceGetPatientAppointmentsByIdKey,
-  ...(queryKey ?? []),
-];
+export const UseAppointmentServiceGetPatientAppointmentsByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useAppointmentServiceGetPatientAppointmentsByIdKey, ...(queryKey ?? [{ id }])];
 export type AppointmentServiceGetDoctorAppointmentsDefaultResponse = Awaited<
   ReturnType<typeof AppointmentService.getDoctorAppointments>
 >;
@@ -802,10 +828,14 @@ export type RatingServiceGetPatientRatingsByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useRatingServiceGetPatientRatingsByIdKey = "RatingServiceGetPatientRatingsById";
-export const UseRatingServiceGetPatientRatingsByIdKeyFn = (queryKey?: Array<unknown>) => [
-  useRatingServiceGetPatientRatingsByIdKey,
-  ...(queryKey ?? []),
-];
+export const UseRatingServiceGetPatientRatingsByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useRatingServiceGetPatientRatingsByIdKey, ...(queryKey ?? [{ id }])];
 export type RatingServiceGetDoctorRatingsDefaultResponse = Awaited<ReturnType<typeof RatingService.getDoctorRatings>>;
 export type RatingServiceGetDoctorRatingsQueryResult<
   TData = RatingServiceGetDoctorRatingsDefaultResponse,
@@ -834,10 +864,14 @@ export type DoctorPublicServiceGetDoctorByIdQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useDoctorPublicServiceGetDoctorByIdKey = "DoctorPublicServiceGetDoctorById";
-export const UseDoctorPublicServiceGetDoctorByIdKeyFn = (queryKey?: Array<unknown>) => [
-  useDoctorPublicServiceGetDoctorByIdKey,
-  ...(queryKey ?? []),
-];
+export const UseDoctorPublicServiceGetDoctorByIdKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useDoctorPublicServiceGetDoctorByIdKey, ...(queryKey ?? [{ id }])];
 export type DoctorPublicServiceGetDoctorByIdHoursDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdHours>
 >;
@@ -846,10 +880,14 @@ export type DoctorPublicServiceGetDoctorByIdHoursQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useDoctorPublicServiceGetDoctorByIdHoursKey = "DoctorPublicServiceGetDoctorByIdHours";
-export const UseDoctorPublicServiceGetDoctorByIdHoursKeyFn = (queryKey?: Array<unknown>) => [
-  useDoctorPublicServiceGetDoctorByIdHoursKey,
-  ...(queryKey ?? []),
-];
+export const UseDoctorPublicServiceGetDoctorByIdHoursKeyFn = (
+  {
+    id,
+  }: {
+    id: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useDoctorPublicServiceGetDoctorByIdHoursKey, ...(queryKey ?? [{ id }])];
 export type DoctorPublicServiceGetDoctorByIdHoursExceptionsDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdHoursExceptions>
 >;
@@ -860,16 +898,18 @@ export type DoctorPublicServiceGetDoctorByIdHoursExceptionsQueryResult<
 export const useDoctorPublicServiceGetDoctorByIdHoursExceptionsKey = "DoctorPublicServiceGetDoctorByIdHoursExceptions";
 export const UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn = (
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdHoursExceptionsKey, ...(queryKey ?? [{ limit, order, page }])];
+) => [useDoctorPublicServiceGetDoctorByIdHoursExceptionsKey, ...(queryKey ?? [{ id, limit, order, page }])];
 export type DoctorPublicServiceGetDoctorByIdTimeslotsDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdTimeslots>
 >;
@@ -881,11 +921,13 @@ export const useDoctorPublicServiceGetDoctorByIdTimeslotsKey = "DoctorPublicServ
 export const UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn = (
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date }])];
+) => [useDoctorPublicServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id }])];
 export type DoctorPublicServiceGetDoctorByIdServicesDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdServices>
 >;
@@ -896,18 +938,20 @@ export type DoctorPublicServiceGetDoctorByIdServicesQueryResult<
 export const useDoctorPublicServiceGetDoctorByIdServicesKey = "DoctorPublicServiceGetDoctorByIdServices";
 export const UseDoctorPublicServiceGetDoctorByIdServicesKeyFn = (
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdServicesKey, ...(queryKey ?? [{ limit, order, page, sort }])];
+) => [useDoctorPublicServiceGetDoctorByIdServicesKey, ...(queryKey ?? [{ id, limit, order, page, sort }])];
 export type DoctorPublicServiceGetDoctorByIdAddressesDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdAddresses>
 >;
@@ -918,18 +962,20 @@ export type DoctorPublicServiceGetDoctorByIdAddressesQueryResult<
 export const useDoctorPublicServiceGetDoctorByIdAddressesKey = "DoctorPublicServiceGetDoctorByIdAddresses";
 export const UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn = (
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdAddressesKey, ...(queryKey ?? [{ limit, main, order, page }])];
+) => [useDoctorPublicServiceGetDoctorByIdAddressesKey, ...(queryKey ?? [{ id, limit, main, order, page }])];
 export type DoctorPublicServiceGetDoctorByIdContactsDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdContacts>
 >;
@@ -940,14 +986,16 @@ export type DoctorPublicServiceGetDoctorByIdContactsQueryResult<
 export const useDoctorPublicServiceGetDoctorByIdContactsKey = "DoctorPublicServiceGetDoctorByIdContacts";
 export const UseDoctorPublicServiceGetDoctorByIdContactsKeyFn = (
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdContactsKey, ...(queryKey ?? [{ limit, page }])];
+) => [useDoctorPublicServiceGetDoctorByIdContactsKey, ...(queryKey ?? [{ id, limit, page }])];
 export type DoctorPublicServiceGetDoctorByIdRatingsDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdRatings>
 >;
@@ -958,18 +1006,20 @@ export type DoctorPublicServiceGetDoctorByIdRatingsQueryResult<
 export const useDoctorPublicServiceGetDoctorByIdRatingsKey = "DoctorPublicServiceGetDoctorByIdRatings";
 export const UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn = (
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdRatingsKey, ...(queryKey ?? [{ limit, order, page, sort }])];
+) => [useDoctorPublicServiceGetDoctorByIdRatingsKey, ...(queryKey ?? [{ id, limit, order, page, sort }])];
 export type DoctorPublicServiceGetDataFocusDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDataFocus>
 >;
@@ -1037,10 +1087,14 @@ export type CdnServiceGetUserByUserIdProfilePictureQueryResult<
   TError = unknown,
 > = UseQueryResult<TData, TError>;
 export const useCdnServiceGetUserByUserIdProfilePictureKey = "CdnServiceGetUserByUserIdProfilePicture";
-export const UseCdnServiceGetUserByUserIdProfilePictureKeyFn = (queryKey?: Array<unknown>) => [
-  useCdnServiceGetUserByUserIdProfilePictureKey,
-  ...(queryKey ?? []),
-];
+export const UseCdnServiceGetUserByUserIdProfilePictureKeyFn = (
+  {
+    userId,
+  }: {
+    userId: number;
+  },
+  queryKey?: Array<unknown>,
+) => [useCdnServiceGetUserByUserIdProfilePictureKey, ...(queryKey ?? [{ userId }])];
 export type DataServiceGetDataEnumByNameByLocaleDefaultResponse = Awaited<
   ReturnType<typeof DataService.getDataEnumByNameByLocale>
 >;
@@ -1073,15 +1127,11 @@ export const UseDataServiceGetDataCityKeyFn = (queryKey?: Array<unknown>) => [
   useDataServiceGetDataCityKey,
   ...(queryKey ?? []),
 ];
-export type AuthServicePostByUserLoginMutationResult = Awaited<ReturnType<typeof AuthService.postByUserLogin>>;
+export type AuthServicePostLoginMutationResult = Awaited<ReturnType<typeof AuthService.postLogin>>;
 export type AuthServicePostPatientRegisterMutationResult = Awaited<ReturnType<typeof AuthService.postPatientRegister>>;
 export type AuthServicePostDoctorRegisterMutationResult = Awaited<ReturnType<typeof AuthService.postDoctorRegister>>;
-export type PatientServicePostByUserContactsMutationResult = Awaited<
-  ReturnType<typeof PatientService.postByUserContacts>
->;
-export type PatientServicePostByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof PatientService.postByUserAddresses>
->;
+export type PatientServicePostContactsMutationResult = Awaited<ReturnType<typeof PatientService.postContacts>>;
+export type PatientServicePostAddressesMutationResult = Awaited<ReturnType<typeof PatientService.postAddresses>>;
 export type PatientServicePostPatientRegisterMutationResult = Awaited<
   ReturnType<typeof PatientService.postPatientRegister>
 >;
@@ -1097,12 +1147,8 @@ export type PatientServicePostPatientLikesByDoctorIdMutationResult = Awaited<
 export type PatientServicePostGuestAppointmentsMutationResult = Awaited<
   ReturnType<typeof PatientService.postGuestAppointments>
 >;
-export type DoctorServicePostByUserContactsMutationResult = Awaited<
-  ReturnType<typeof DoctorService.postByUserContacts>
->;
-export type DoctorServicePostByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof DoctorService.postByUserAddresses>
->;
+export type DoctorServicePostContactsMutationResult = Awaited<ReturnType<typeof DoctorService.postContacts>>;
+export type DoctorServicePostAddressesMutationResult = Awaited<ReturnType<typeof DoctorService.postAddresses>>;
 export type DoctorServicePostDoctorRegisterMutationResult = Awaited<
   ReturnType<typeof DoctorService.postDoctorRegister>
 >;
@@ -1120,11 +1166,11 @@ export type DoctorServicePostDoctorAppointmentsDeleteMutationResult = Awaited<
 export type DoctorServicePostDoctorServicesMutationResult = Awaited<
   ReturnType<typeof DoctorService.postDoctorServices>
 >;
-export type DoctorPrivateServicePostByUserContactsMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.postByUserContacts>
+export type DoctorPrivateServicePostContactsMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.postContacts>
 >;
-export type DoctorPrivateServicePostByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.postByUserAddresses>
+export type DoctorPrivateServicePostAddressesMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.postAddresses>
 >;
 export type DoctorPrivateServicePostDoctorRegisterMutationResult = Awaited<
   ReturnType<typeof DoctorPrivateService.postDoctorRegister>
@@ -1159,20 +1205,14 @@ export type AppointmentServicePostDoctorAppointmentsDeleteMutationResult = Await
 export type CdnServicePostUserByUserIdProfilePictureMutationResult = Awaited<
   ReturnType<typeof CdnService.postUserByUserIdProfilePicture>
 >;
-export type AuthServicePutByUserLoginMutationResult = Awaited<ReturnType<typeof AuthService.putByUserLogin>>;
-export type PatientServicePutByUserLoginMutationResult = Awaited<ReturnType<typeof PatientService.putByUserLogin>>;
-export type PatientServicePutByUserContactsMutationResult = Awaited<
-  ReturnType<typeof PatientService.putByUserContacts>
->;
-export type PatientServicePutByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof PatientService.putByUserAddresses>
->;
+export type AuthServicePutLoginMutationResult = Awaited<ReturnType<typeof AuthService.putLogin>>;
+export type PatientServicePutLoginMutationResult = Awaited<ReturnType<typeof PatientService.putLogin>>;
+export type PatientServicePutContactsMutationResult = Awaited<ReturnType<typeof PatientService.putContacts>>;
+export type PatientServicePutAddressesMutationResult = Awaited<ReturnType<typeof PatientService.putAddresses>>;
 export type PatientServicePutPatientMutationResult = Awaited<ReturnType<typeof PatientService.putPatient>>;
-export type DoctorServicePutByUserLoginMutationResult = Awaited<ReturnType<typeof DoctorService.putByUserLogin>>;
-export type DoctorServicePutByUserContactsMutationResult = Awaited<ReturnType<typeof DoctorService.putByUserContacts>>;
-export type DoctorServicePutByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof DoctorService.putByUserAddresses>
->;
+export type DoctorServicePutLoginMutationResult = Awaited<ReturnType<typeof DoctorService.putLogin>>;
+export type DoctorServicePutContactsMutationResult = Awaited<ReturnType<typeof DoctorService.putContacts>>;
+export type DoctorServicePutAddressesMutationResult = Awaited<ReturnType<typeof DoctorService.putAddresses>>;
 export type DoctorServicePutDoctorMutationResult = Awaited<ReturnType<typeof DoctorService.putDoctor>>;
 export type DoctorServicePutDoctorHoursMutationResult = Awaited<ReturnType<typeof DoctorService.putDoctorHours>>;
 export type DoctorServicePutDoctorHoursExceptionsMutationResult = Awaited<
@@ -1182,11 +1222,11 @@ export type DoctorServicePutDoctorAppointmentsMutationResult = Awaited<
   ReturnType<typeof DoctorService.putDoctorAppointments>
 >;
 export type DoctorServicePutDoctorServicesMutationResult = Awaited<ReturnType<typeof DoctorService.putDoctorServices>>;
-export type DoctorPrivateServicePutByUserContactsMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.putByUserContacts>
+export type DoctorPrivateServicePutContactsMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.putContacts>
 >;
-export type DoctorPrivateServicePutByUserAddressesMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.putByUserAddresses>
+export type DoctorPrivateServicePutAddressesMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.putAddresses>
 >;
 export type DoctorPrivateServicePutDoctorMutationResult = Awaited<ReturnType<typeof DoctorPrivateService.putDoctor>>;
 export type DoctorPrivateServicePutDoctorHoursMutationResult = Awaited<
@@ -1204,11 +1244,11 @@ export type DoctorPrivateServicePutDoctorServicesMutationResult = Awaited<
 export type AppointmentServicePutDoctorAppointmentsMutationResult = Awaited<
   ReturnType<typeof AppointmentService.putDoctorAppointments>
 >;
-export type PatientServiceDeleteByUserContactsByIdMutationResult = Awaited<
-  ReturnType<typeof PatientService.deleteByUserContactsById>
+export type PatientServiceDeleteContactsByIdMutationResult = Awaited<
+  ReturnType<typeof PatientService.deleteContactsById>
 >;
-export type PatientServiceDeleteByUserAddressesByIdMutationResult = Awaited<
-  ReturnType<typeof PatientService.deleteByUserAddressesById>
+export type PatientServiceDeleteAddressesByIdMutationResult = Awaited<
+  ReturnType<typeof PatientService.deleteAddressesById>
 >;
 export type PatientServiceDeletePatientAppointmentsByIdMutationResult = Awaited<
   ReturnType<typeof PatientService.deletePatientAppointmentsById>
@@ -1216,11 +1256,11 @@ export type PatientServiceDeletePatientAppointmentsByIdMutationResult = Awaited<
 export type PatientServiceDeletePatientLikesByDoctorIdMutationResult = Awaited<
   ReturnType<typeof PatientService.deletePatientLikesByDoctorId>
 >;
-export type DoctorServiceDeleteByUserContactsByIdMutationResult = Awaited<
-  ReturnType<typeof DoctorService.deleteByUserContactsById>
+export type DoctorServiceDeleteContactsByIdMutationResult = Awaited<
+  ReturnType<typeof DoctorService.deleteContactsById>
 >;
-export type DoctorServiceDeleteByUserAddressesByIdMutationResult = Awaited<
-  ReturnType<typeof DoctorService.deleteByUserAddressesById>
+export type DoctorServiceDeleteAddressesByIdMutationResult = Awaited<
+  ReturnType<typeof DoctorService.deleteAddressesById>
 >;
 export type DoctorServiceDeleteDoctorHoursExceptionsByIdMutationResult = Awaited<
   ReturnType<typeof DoctorService.deleteDoctorHoursExceptionsById>
@@ -1228,11 +1268,11 @@ export type DoctorServiceDeleteDoctorHoursExceptionsByIdMutationResult = Awaited
 export type DoctorServiceDeleteDoctorServicesByIdMutationResult = Awaited<
   ReturnType<typeof DoctorService.deleteDoctorServicesById>
 >;
-export type DoctorPrivateServiceDeleteByUserContactsByIdMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.deleteByUserContactsById>
+export type DoctorPrivateServiceDeleteContactsByIdMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.deleteContactsById>
 >;
-export type DoctorPrivateServiceDeleteByUserAddressesByIdMutationResult = Awaited<
-  ReturnType<typeof DoctorPrivateService.deleteByUserAddressesById>
+export type DoctorPrivateServiceDeleteAddressesByIdMutationResult = Awaited<
+  ReturnType<typeof DoctorPrivateService.deleteAddressesById>
 >;
 export type DoctorPrivateServiceDeleteDoctorHoursExceptionsByIdMutationResult = Awaited<
   ReturnType<typeof DoctorPrivateService.deleteDoctorHoursExceptionsById>

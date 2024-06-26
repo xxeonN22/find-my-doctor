@@ -19,11 +19,8 @@ import * as Common from "./common";
  * @returns unknown Returns username
  * @throws ApiError
  */
-export const prefetchUseAuthServiceGetByUserLogin = (queryClient: QueryClient) =>
-  queryClient.prefetchQuery({
-    queryKey: Common.UseAuthServiceGetByUserLoginKeyFn(),
-    queryFn: () => AuthService.getByUserLogin(),
-  });
+export const prefetchUseAuthServiceGetLogin = (queryClient: QueryClient) =>
+  queryClient.prefetchQuery({ queryKey: Common.UseAuthServiceGetLoginKeyFn(), queryFn: () => AuthService.getLogin() });
 /**
  * Fetches contacts of logged in `user`
  * @param data The data for the request.
@@ -33,7 +30,7 @@ export const prefetchUseAuthServiceGetByUserLogin = (queryClient: QueryClient) =
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const prefetchUsePatientServiceGetByUserContacts = (
+export const prefetchUsePatientServiceGetContacts = (
   queryClient: QueryClient,
   {
     limit,
@@ -46,8 +43,8 @@ export const prefetchUsePatientServiceGetByUserContacts = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UsePatientServiceGetByUserContactsKeyFn({ limit, order, page }),
-    queryFn: () => PatientService.getByUserContacts({ limit, order, page }),
+    queryKey: Common.UsePatientServiceGetContactsKeyFn({ limit, order, page }),
+    queryFn: () => PatientService.getContacts({ limit, order, page }),
   });
 /**
  * Fetches addresses of logged in `user`
@@ -59,7 +56,7 @@ export const prefetchUsePatientServiceGetByUserContacts = (
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const prefetchUsePatientServiceGetByUserAddresses = (
+export const prefetchUsePatientServiceGetAddresses = (
   queryClient: QueryClient,
   {
     limit,
@@ -74,8 +71,8 @@ export const prefetchUsePatientServiceGetByUserAddresses = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UsePatientServiceGetByUserAddressesKeyFn({ limit, main, order, page }),
-    queryFn: () => PatientService.getByUserAddresses({ limit, main, order, page }),
+    queryKey: Common.UsePatientServiceGetAddressesKeyFn({ limit, main, order, page }),
+    queryFn: () => PatientService.getAddresses({ limit, main, order, page }),
   });
 /**
  * Get personal details of currently logged in patient
@@ -138,13 +135,22 @@ export const prefetchUsePatientServiceGetPatientAppointments = (
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
-export const prefetchUsePatientServiceGetPatientAppointmentsById = (queryClient: QueryClient) =>
+export const prefetchUsePatientServiceGetPatientAppointmentsById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn(),
-    queryFn: () => PatientService.getPatientAppointmentsById(),
+    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn({ id }),
+    queryFn: () => PatientService.getPatientAppointmentsById({ id }),
   });
 /**
  * Fetches patient's ratings with optional filters and ordering
@@ -182,13 +188,22 @@ export const prefetchUsePatientServiceGetPatientRatings = (
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
-export const prefetchUsePatientServiceGetPatientRatingsById = (queryClient: QueryClient) =>
+export const prefetchUsePatientServiceGetPatientRatingsById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn(),
-    queryFn: () => PatientService.getPatientRatingsById(),
+    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn({ id }),
+    queryFn: () => PatientService.getPatientRatingsById({ id }),
   });
 /**
  * Fetches patient's liked doctors with optional filters and ordering
@@ -236,7 +251,7 @@ export const prefetchUsePatientServiceGetPatientLikes = (
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const prefetchUseDoctorServiceGetByUserContacts = (
+export const prefetchUseDoctorServiceGetContacts = (
   queryClient: QueryClient,
   {
     limit,
@@ -249,8 +264,8 @@ export const prefetchUseDoctorServiceGetByUserContacts = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetByUserContactsKeyFn({ limit, order, page }),
-    queryFn: () => DoctorService.getByUserContacts({ limit, order, page }),
+    queryKey: Common.UseDoctorServiceGetContactsKeyFn({ limit, order, page }),
+    queryFn: () => DoctorService.getContacts({ limit, order, page }),
   });
 /**
  * Fetches addresses of logged in `user`
@@ -262,7 +277,7 @@ export const prefetchUseDoctorServiceGetByUserContacts = (
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const prefetchUseDoctorServiceGetByUserAddresses = (
+export const prefetchUseDoctorServiceGetAddresses = (
   queryClient: QueryClient,
   {
     limit,
@@ -277,8 +292,8 @@ export const prefetchUseDoctorServiceGetByUserAddresses = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetByUserAddressesKeyFn({ limit, main, order, page }),
-    queryFn: () => DoctorService.getByUserAddresses({ limit, main, order, page }),
+    queryKey: Common.UseDoctorServiceGetAddressesKeyFn({ limit, main, order, page }),
+    queryFn: () => DoctorService.getAddresses({ limit, main, order, page }),
   });
 /**
  * Fetches personal details of logged in doctor
@@ -423,27 +438,46 @@ export const prefetchUseDoctorServiceGetDoctorRatings = (
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
-export const prefetchUseDoctorServiceGetDoctorById = (queryClient: QueryClient) =>
+export const prefetchUseDoctorServiceGetDoctorById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn(),
-    queryFn: () => DoctorService.getDoctorById(),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn({ id }),
+    queryFn: () => DoctorService.getDoctorById({ id }),
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
-export const prefetchUseDoctorServiceGetDoctorByIdHours = (queryClient: QueryClient) =>
+export const prefetchUseDoctorServiceGetDoctorByIdHours = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn(),
-    queryFn: () => DoctorService.getDoctorByIdHours(),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn({ id }),
+    queryFn: () => DoctorService.getDoctorByIdHours({ id }),
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -453,23 +487,26 @@ export const prefetchUseDoctorServiceGetDoctorByIdHours = (queryClient: QueryCli
 export const prefetchUseDoctorServiceGetDoctorByIdHoursExceptions = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }),
-    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ limit, order, page }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }),
+    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ id, limit, order, page }),
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -477,17 +514,20 @@ export const prefetchUseDoctorServiceGetDoctorByIdTimeslots = (
   queryClient: QueryClient,
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date }),
-    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date, id }),
+    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date, id }),
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -498,24 +538,27 @@ export const prefetchUseDoctorServiceGetDoctorByIdTimeslots = (
 export const prefetchUseDoctorServiceGetDoctorByIdServices = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }),
-    queryFn: () => DoctorService.getDoctorByIdServices({ limit, order, page, sort }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }),
+    queryFn: () => DoctorService.getDoctorByIdServices({ id, limit, order, page, sort }),
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -526,24 +569,27 @@ export const prefetchUseDoctorServiceGetDoctorByIdServices = (
 export const prefetchUseDoctorServiceGetDoctorByIdAddresses = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }),
-    queryFn: () => DoctorService.getDoctorByIdAddresses({ limit, main, order, page }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }),
+    queryFn: () => DoctorService.getDoctorByIdAddresses({ id, limit, main, order, page }),
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -552,20 +598,23 @@ export const prefetchUseDoctorServiceGetDoctorByIdAddresses = (
 export const prefetchUseDoctorServiceGetDoctorByIdContacts = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ limit, page }),
-    queryFn: () => DoctorService.getDoctorByIdContacts({ limit, page }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ id, limit, page }),
+    queryFn: () => DoctorService.getDoctorByIdContacts({ id, limit, page }),
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -576,20 +625,22 @@ export const prefetchUseDoctorServiceGetDoctorByIdContacts = (
 export const prefetchUseDoctorServiceGetDoctorByIdRatings = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }),
-    queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }),
+    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }),
+    queryFn: () => DoctorService.getDoctorByIdRatings({ id, limit, order, page, sort }),
   });
 /**
  * Fetches doctors with optional filters and ordering
@@ -682,7 +733,7 @@ export const prefetchUseDoctorServiceGetDataCity = (queryClient: QueryClient) =>
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const prefetchUseDoctorPrivateServiceGetByUserContacts = (
+export const prefetchUseDoctorPrivateServiceGetContacts = (
   queryClient: QueryClient,
   {
     limit,
@@ -695,8 +746,8 @@ export const prefetchUseDoctorPrivateServiceGetByUserContacts = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserContactsKeyFn({ limit, order, page }),
-    queryFn: () => DoctorPrivateService.getByUserContacts({ limit, order, page }),
+    queryKey: Common.UseDoctorPrivateServiceGetContactsKeyFn({ limit, order, page }),
+    queryFn: () => DoctorPrivateService.getContacts({ limit, order, page }),
   });
 /**
  * Fetches addresses of logged in `user`
@@ -708,7 +759,7 @@ export const prefetchUseDoctorPrivateServiceGetByUserContacts = (
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const prefetchUseDoctorPrivateServiceGetByUserAddresses = (
+export const prefetchUseDoctorPrivateServiceGetAddresses = (
   queryClient: QueryClient,
   {
     limit,
@@ -723,8 +774,8 @@ export const prefetchUseDoctorPrivateServiceGetByUserAddresses = (
   } = {},
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserAddressesKeyFn({ limit, main, order, page }),
-    queryFn: () => DoctorPrivateService.getByUserAddresses({ limit, main, order, page }),
+    queryKey: Common.UseDoctorPrivateServiceGetAddressesKeyFn({ limit, main, order, page }),
+    queryFn: () => DoctorPrivateService.getAddresses({ limit, main, order, page }),
   });
 /**
  * Fetches personal details of logged in doctor
@@ -926,13 +977,22 @@ export const prefetchUseAppointmentServiceGetPatientAppointments = (
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
-export const prefetchUseAppointmentServiceGetPatientAppointmentsById = (queryClient: QueryClient) =>
+export const prefetchUseAppointmentServiceGetPatientAppointmentsById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn(),
-    queryFn: () => AppointmentService.getPatientAppointmentsById(),
+    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn({ id }),
+    queryFn: () => AppointmentService.getPatientAppointmentsById({ id }),
   });
 /**
  * Fetches appointments of currently logged in doctor
@@ -1015,13 +1075,22 @@ export const prefetchUseRatingServiceGetPatientRatings = (
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
-export const prefetchUseRatingServiceGetPatientRatingsById = (queryClient: QueryClient) =>
+export const prefetchUseRatingServiceGetPatientRatingsById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn(),
-    queryFn: () => RatingService.getPatientRatingsById(),
+    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn({ id }),
+    queryFn: () => RatingService.getPatientRatingsById({ id }),
   });
 /**
  * Fetches ratings of logged in doctor
@@ -1053,27 +1122,46 @@ export const prefetchUseRatingServiceGetDoctorRatings = (
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
-export const prefetchUseDoctorPublicServiceGetDoctorById = (queryClient: QueryClient) =>
+export const prefetchUseDoctorPublicServiceGetDoctorById = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn(),
-    queryFn: () => DoctorPublicService.getDoctorById(),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn({ id }),
+    queryFn: () => DoctorPublicService.getDoctorById({ id }),
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
-export const prefetchUseDoctorPublicServiceGetDoctorByIdHours = (queryClient: QueryClient) =>
+export const prefetchUseDoctorPublicServiceGetDoctorByIdHours = (
+  queryClient: QueryClient,
+  {
+    id,
+  }: {
+    id: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn(),
-    queryFn: () => DoctorPublicService.getDoctorByIdHours(),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn({ id }),
+    queryFn: () => DoctorPublicService.getDoctorByIdHours({ id }),
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -1083,23 +1171,26 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdHours = (queryClient: Qu
 export const prefetchUseDoctorPublicServiceGetDoctorByIdHoursExceptions = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }),
-    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ limit, order, page }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }),
+    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ id, limit, order, page }),
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -1107,17 +1198,20 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdTimeslots = (
   queryClient: QueryClient,
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date }),
-    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date, id }),
+    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date, id }),
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1128,24 +1222,27 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdTimeslots = (
 export const prefetchUseDoctorPublicServiceGetDoctorByIdServices = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }),
-    queryFn: () => DoctorPublicService.getDoctorByIdServices({ limit, order, page, sort }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }),
+    queryFn: () => DoctorPublicService.getDoctorByIdServices({ id, limit, order, page, sort }),
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1156,24 +1253,27 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdServices = (
 export const prefetchUseDoctorPublicServiceGetDoctorByIdAddresses = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }),
-    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ limit, main, order, page }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }),
+    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ id, limit, main, order, page }),
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -1182,20 +1282,23 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdAddresses = (
 export const prefetchUseDoctorPublicServiceGetDoctorByIdContacts = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ limit, page }),
-    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ limit, page }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ id, limit, page }),
+    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ id, limit, page }),
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1206,20 +1309,22 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdContacts = (
 export const prefetchUseDoctorPublicServiceGetDoctorByIdRatings = (
   queryClient: QueryClient,
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
 ) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }),
-    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }),
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }),
+    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ id, limit, order, page, sort }),
   });
 /**
  * Fetches all of the "specializations" of all available doctors
@@ -1305,13 +1410,22 @@ export const prefetchUseSearchServiceGetDoctorSearch = (
   });
 /**
  * Fetch profile picture of user
+ * @param data The data for the request.
+ * @param data.userId
  * @returns string Returns profile picture data
  * @throws ApiError
  */
-export const prefetchUseCdnServiceGetUserByUserIdProfilePicture = (queryClient: QueryClient) =>
+export const prefetchUseCdnServiceGetUserByUserIdProfilePicture = (
+  queryClient: QueryClient,
+  {
+    userId,
+  }: {
+    userId: number;
+  },
+) =>
   queryClient.prefetchQuery({
-    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(),
-    queryFn: () => CdnService.getUserByUserIdProfilePicture(),
+    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn({ userId }),
+    queryFn: () => CdnService.getUserByUserIdProfilePicture({ userId }),
   });
 /**
  * Fetches available valid values of an enum `name` and it's translation in `locale`

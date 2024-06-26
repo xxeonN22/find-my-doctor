@@ -10,7 +10,12 @@ import { DataRouter } from "./data/data.router";
 export const createServer = (): Express => {
   const app = express();
 
-  app.use(cors());
+  app.use(
+    cors({
+      origin: "http://localhost:3001",
+      credentials: true,
+    }),
+  );
 
   app.use(json());
   app.use(urlencoded({ extended: true }));

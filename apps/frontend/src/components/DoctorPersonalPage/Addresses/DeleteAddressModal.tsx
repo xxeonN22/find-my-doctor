@@ -3,6 +3,7 @@ import { Address } from "@/models/PersonalPage/AddressesType.ts";
 import Modal from "@/components/Modal/Modal.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { useToast } from "@/components/ui/use-toast";
+import { DoctorService } from "@/api/generated/requests/services.gen";
 
 type DeleteAddressProps = {
   setIsDeleting: (value: boolean) => void;
@@ -12,11 +13,21 @@ type DeleteAddressProps = {
 const DeleteAddressModal = ({ setIsDeleting, deletingAddress }: DeleteAddressProps) => {
   const { toast } = useToast();
 
-  const handleDeleteAddress = () => {
-    setIsDeleting(false);
-    toast({
-      description: "Adresa bola úspešne odstránená",
-    });
+  const handleDeleteAddress = async () => {
+    if (!deletingAddress) return;
+
+    try {
+      await DoctorService.deleteAddressesById({ id: deletingAddress.id });
+      setIsDeleting(false);
+      toast({
+        description: "Adresa bola úspešne odstránená",
+      });
+    } catch (error) {
+      toast({
+        description: "Nepodarilo sa odstranit adresu.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (

@@ -3,12 +3,13 @@ import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/Layout/Layout";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import Auth from "./components/Layout/Auth";
 
 const DoctorProfilePage = lazy(() => import("@/pages/DoctorProfilePage"));
 const AccountPage = lazy(() => import("@/pages/AccountPage"));
 const PatientAppointmentsPage = lazy(() => import("@/pages/PatientAppointmentsPage.tsx"));
 const FavoriteDoctorsPage = lazy(() => import("@/pages/FavoriteDoctors"));
-const LoginPage = lazy(() => import("@/pages/Login"));
+const LoginPage = lazy(() => import("@/pages/LoginPage"));
 const RegisterPage = lazy(() => import("@/pages/Register"));
 
 const router = createBrowserRouter([
@@ -32,7 +33,9 @@ const router = createBrowserRouter([
         path: "/account",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <AccountPage />
+            <Auth>
+              <AccountPage />
+            </Auth>
           </Suspense>
         ),
       },
@@ -40,7 +43,9 @@ const router = createBrowserRouter([
         path: "/reservations",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <PatientAppointmentsPage />
+            <Auth>
+              <PatientAppointmentsPage />
+            </Auth>
           </Suspense>
         ),
       },
@@ -48,7 +53,9 @@ const router = createBrowserRouter([
         path: "/favorite-doctors",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <FavoriteDoctorsPage />
+            <Auth>
+              <FavoriteDoctorsPage />
+            </Auth>
           </Suspense>
         ),
       },

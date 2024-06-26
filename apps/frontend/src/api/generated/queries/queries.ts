@@ -19,8 +19,8 @@ import * as Common from "./common";
  * @returns unknown Returns username
  * @throws ApiError
  */
-export const useAuthServiceGetByUserLogin = <
-  TData = Common.AuthServiceGetByUserLoginDefaultResponse,
+export const useAuthServiceGetLogin = <
+  TData = Common.AuthServiceGetLoginDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -28,8 +28,8 @@ export const useAuthServiceGetByUserLogin = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseAuthServiceGetByUserLoginKeyFn(queryKey),
-    queryFn: () => AuthService.getByUserLogin() as TData,
+    queryKey: Common.UseAuthServiceGetLoginKeyFn(queryKey),
+    queryFn: () => AuthService.getLogin() as TData,
     ...options,
   });
 /**
@@ -41,8 +41,8 @@ export const useAuthServiceGetByUserLogin = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const usePatientServiceGetByUserContacts = <
-  TData = Common.PatientServiceGetByUserContactsDefaultResponse,
+export const usePatientServiceGetContacts = <
+  TData = Common.PatientServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -59,8 +59,8 @@ export const usePatientServiceGetByUserContacts = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => PatientService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UsePatientServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => PatientService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -73,8 +73,8 @@ export const usePatientServiceGetByUserContacts = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const usePatientServiceGetByUserAddresses = <
-  TData = Common.PatientServiceGetByUserAddressesDefaultResponse,
+export const usePatientServiceGetAddresses = <
+  TData = Common.PatientServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -93,8 +93,8 @@ export const usePatientServiceGetByUserAddresses = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => PatientService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UsePatientServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => PatientService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -167,6 +167,8 @@ export const usePatientServiceGetPatientAppointments = <
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
@@ -175,12 +177,17 @@ export const usePatientServiceGetPatientAppointmentsById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn(queryKey),
-    queryFn: () => PatientService.getPatientAppointmentsById() as TData,
+    queryKey: Common.UsePatientServiceGetPatientAppointmentsByIdKeyFn({ id }, queryKey),
+    queryFn: () => PatientService.getPatientAppointmentsById({ id }) as TData,
     ...options,
   });
 /**
@@ -225,6 +232,8 @@ export const usePatientServiceGetPatientRatings = <
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
@@ -233,12 +242,17 @@ export const usePatientServiceGetPatientRatingsById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn(queryKey),
-    queryFn: () => PatientService.getPatientRatingsById() as TData,
+    queryKey: Common.UsePatientServiceGetPatientRatingsByIdKeyFn({ id }, queryKey),
+    queryFn: () => PatientService.getPatientRatingsById({ id }) as TData,
     ...options,
   });
 /**
@@ -296,8 +310,8 @@ export const usePatientServiceGetPatientLikes = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const useDoctorServiceGetByUserContacts = <
-  TData = Common.DoctorServiceGetByUserContactsDefaultResponse,
+export const useDoctorServiceGetContacts = <
+  TData = Common.DoctorServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -314,8 +328,8 @@ export const useDoctorServiceGetByUserContacts = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => DoctorService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -328,8 +342,8 @@ export const useDoctorServiceGetByUserContacts = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const useDoctorServiceGetByUserAddresses = <
-  TData = Common.DoctorServiceGetByUserAddressesDefaultResponse,
+export const useDoctorServiceGetAddresses = <
+  TData = Common.DoctorServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -348,8 +362,8 @@ export const useDoctorServiceGetByUserAddresses = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => DoctorService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -538,6 +552,8 @@ export const useDoctorServiceGetDoctorRatings = <
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
@@ -546,16 +562,23 @@ export const useDoctorServiceGetDoctorById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn(queryKey),
-    queryFn: () => DoctorService.getDoctorById() as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdKeyFn({ id }, queryKey),
+    queryFn: () => DoctorService.getDoctorById({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
@@ -564,17 +587,23 @@ export const useDoctorServiceGetDoctorByIdHours = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn(queryKey),
-    queryFn: () => DoctorService.getDoctorByIdHours() as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursKeyFn({ id }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdHours({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -587,26 +616,29 @@ export const useDoctorServiceGetDoctorByIdHoursExceptions = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdHoursExceptions({ id, limit, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -617,20 +649,23 @@ export const useDoctorServiceGetDoctorByIdTimeslots = <
 >(
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date, id }) as TData,
     ...options,
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -644,27 +679,30 @@ export const useDoctorServiceGetDoctorByIdServices = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdServices({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdServices({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -678,27 +716,30 @@ export const useDoctorServiceGetDoctorByIdAddresses = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdAddresses({ id, limit, main, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -710,23 +751,26 @@ export const useDoctorServiceGetDoctorByIdContacts = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ limit, page }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdContacts({ limit, page }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdContactsKeyFn({ id, limit, page }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdContacts({ id, limit, page }) as TData,
     ...options,
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -740,22 +784,24 @@ export const useDoctorServiceGetDoctorByIdRatings = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdRatings({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
@@ -874,8 +920,8 @@ export const useDoctorServiceGetDataCity = <
  * @returns unknown Returns contacts
  * @throws ApiError
  */
-export const useDoctorPrivateServiceGetByUserContacts = <
-  TData = Common.DoctorPrivateServiceGetByUserContactsDefaultResponse,
+export const useDoctorPrivateServiceGetContacts = <
+  TData = Common.DoctorPrivateServiceGetContactsDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -892,8 +938,8 @@ export const useDoctorPrivateServiceGetByUserContacts = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserContactsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorPrivateService.getByUserContacts({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorPrivateServiceGetContactsKeyFn({ limit, order, page }, queryKey),
+    queryFn: () => DoctorPrivateService.getContacts({ limit, order, page }) as TData,
     ...options,
   });
 /**
@@ -906,8 +952,8 @@ export const useDoctorPrivateServiceGetByUserContacts = <
  * @returns unknown Returns addresses
  * @throws ApiError
  */
-export const useDoctorPrivateServiceGetByUserAddresses = <
-  TData = Common.DoctorPrivateServiceGetByUserAddressesDefaultResponse,
+export const useDoctorPrivateServiceGetAddresses = <
+  TData = Common.DoctorPrivateServiceGetAddressesDefaultResponse,
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
@@ -926,8 +972,8 @@ export const useDoctorPrivateServiceGetByUserAddresses = <
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPrivateServiceGetByUserAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorPrivateService.getByUserAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorPrivateServiceGetAddressesKeyFn({ limit, main, order, page }, queryKey),
+    queryFn: () => DoctorPrivateService.getAddresses({ limit, main, order, page }) as TData,
     ...options,
   });
 /**
@@ -1167,6 +1213,8 @@ export const useAppointmentServiceGetPatientAppointments = <
   });
 /**
  * Fetches appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns appointment
  * @throws ApiError
  */
@@ -1175,12 +1223,17 @@ export const useAppointmentServiceGetPatientAppointmentsById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn(queryKey),
-    queryFn: () => AppointmentService.getPatientAppointmentsById() as TData,
+    queryKey: Common.UseAppointmentServiceGetPatientAppointmentsByIdKeyFn({ id }, queryKey),
+    queryFn: () => AppointmentService.getPatientAppointmentsById({ id }) as TData,
     ...options,
   });
 /**
@@ -1272,6 +1325,8 @@ export const useRatingServiceGetPatientRatings = <
   });
 /**
  * Fetches rating by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns rating
  * @throws ApiError
  */
@@ -1280,12 +1335,17 @@ export const useRatingServiceGetPatientRatingsById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn(queryKey),
-    queryFn: () => RatingService.getPatientRatingsById() as TData,
+    queryKey: Common.UseRatingServiceGetPatientRatingsByIdKeyFn({ id }, queryKey),
+    queryFn: () => RatingService.getPatientRatingsById({ id }) as TData,
     ...options,
   });
 /**
@@ -1324,6 +1384,8 @@ export const useRatingServiceGetDoctorRatings = <
   });
 /**
  * Get public data of doctor by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns public data of the doctor
  * @throws ApiError
  */
@@ -1332,16 +1394,23 @@ export const useDoctorPublicServiceGetDoctorById = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn(queryKey),
-    queryFn: () => DoctorPublicService.getDoctorById() as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdKeyFn({ id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorById({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Returns current opening hours with exceptions
  * @throws ApiError
  */
@@ -1350,17 +1419,23 @@ export const useDoctorPublicServiceGetDoctorByIdHours = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    id,
+  }: {
+    id: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn(queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdHours() as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursKeyFn({ id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdHours({ id }) as TData,
     ...options,
   });
 /**
  * Fetches current opening hours exceptions of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
@@ -1373,26 +1448,29 @@ export const useDoctorPublicServiceGetDoctorByIdHoursExceptions = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ limit, order, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ limit, order, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdHoursExceptionsKeyFn({ id, limit, order, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdHoursExceptions({ id, limit, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.id
  * @returns string Returns requested timeslots
  * @throws ApiError
  */
@@ -1403,20 +1481,23 @@ export const useDoctorPublicServiceGetDoctorByIdTimeslots = <
 >(
   {
     date,
+    id,
   }: {
     date: string;
+    id: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date, id }) as TData,
     ...options,
   });
 /**
  * Fetches available services of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by selected field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1430,27 +1511,30 @@ export const useDoctorPublicServiceGetDoctorByIdServices = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "serviceName" | "createdAt" | "duration";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdServices({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdServicesKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdServices({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
  * Fetches addresses of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.main Only fetch main address or fetch every address except the main
  * @param data.order Sort order
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1464,27 +1548,30 @@ export const useDoctorPublicServiceGetDoctorByIdAddresses = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     main,
     order,
     page,
   }: {
+    id: number;
     limit?: number;
     main?: boolean;
     order?: "asc" | "desc";
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ limit, main, order, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ limit, main, order, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdAddressesKeyFn({ id, limit, main, order, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdAddresses({ id, limit, main, order, page }) as TData,
     ...options,
   });
 /**
  * Fetches contacts of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
  * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
  * @returns unknown Returns requested contacts
@@ -1496,23 +1583,26 @@ export const useDoctorPublicServiceGetDoctorByIdContacts = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     page,
   }: {
+    id: number;
     limit?: number;
     page?: number;
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ limit, page }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ limit, page }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdContactsKeyFn({ id, limit, page }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdContacts({ id, limit, page }) as TData,
     ...options,
   });
 /**
  * Fetches available ratings of doctor with id `id`
  * @param data The data for the request.
+ * @param data.id
  * @param data.order Sort order
  * @param data.sort Sort by this field, default is createdAt descending
  * @param data.page Which page should be fetched, first page is used if out of range or not supplied
@@ -1526,22 +1616,24 @@ export const useDoctorPublicServiceGetDoctorByIdRatings = <
   TQueryKey extends Array<unknown> = unknown[],
 >(
   {
+    id,
     limit,
     order,
     page,
     sort,
   }: {
+    id: number;
     limit?: number;
     order?: "asc" | "desc";
     page?: number;
     sort?: "name" | "surname" | "createdAt" | "rating";
-  } = {},
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ id, limit, order, page, sort }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdRatings({ id, limit, order, page, sort }) as TData,
     ...options,
   });
 /**
@@ -1653,6 +1745,8 @@ export const useSearchServiceGetDoctorSearch = <
   });
 /**
  * Fetch profile picture of user
+ * @param data The data for the request.
+ * @param data.userId
  * @returns string Returns profile picture data
  * @throws ApiError
  */
@@ -1661,12 +1755,17 @@ export const useCdnServiceGetUserByUserIdProfilePicture = <
   TError = unknown,
   TQueryKey extends Array<unknown> = unknown[],
 >(
+  {
+    userId,
+  }: {
+    userId: number;
+  },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(queryKey),
-    queryFn: () => CdnService.getUserByUserIdProfilePicture() as TData,
+    queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn({ userId }, queryKey),
+    queryFn: () => CdnService.getUserByUserIdProfilePicture({ userId }) as TData,
     ...options,
   });
 /**
@@ -1732,8 +1831,8 @@ export const useDataServiceGetDataCity = <
  * @returns unknown User successfuly logged in and session Id was created
  * @throws ApiError
  */
-export const useAuthServicePostByUserLogin = <
-  TData = Common.AuthServicePostByUserLoginMutationResult,
+export const useAuthServicePostLogin = <
+  TData = Common.AuthServicePostLoginMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -1757,7 +1856,7 @@ export const useAuthServicePostByUserLogin = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => AuthService.postByUserLogin({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => AuthService.postLogin({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -1873,8 +1972,8 @@ export const useAuthServicePostDoctorRegister = <
  * @returns unknown Contacts successfuly created, returns created contacts
  * @throws ApiError
  */
-export const usePatientServicePostByUserContacts = <
-  TData = Common.PatientServicePostByUserContactsMutationResult,
+export const usePatientServicePostContacts = <
+  TData = Common.PatientServicePostContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -1904,7 +2003,7 @@ export const usePatientServicePostByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => PatientService.postByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => PatientService.postContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -1914,8 +2013,8 @@ export const usePatientServicePostByUserContacts = <
  * @returns unknown Addresses successfuly created, returns created addresses
  * @throws ApiError
  */
-export const usePatientServicePostByUserAddresses = <
-  TData = Common.PatientServicePostByUserAddressesMutationResult,
+export const usePatientServicePostAddresses = <
+  TData = Common.PatientServicePostAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -1953,7 +2052,7 @@ export const usePatientServicePostByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => PatientService.postByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => PatientService.postAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -2082,6 +2181,8 @@ export const usePatientServicePostPatientAppointments = <
   });
 /**
  * Adds doctor to liked
+ * @param data The data for the request.
+ * @param data.doctorId
  * @returns unknown Doctor successfuly added to liked
  * @throws ApiError
  */
@@ -2090,10 +2191,27 @@ export const usePatientServicePostPatientLikesByDoctorId = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        doctorId: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => PatientService.postPatientLikesByDoctorId() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      doctorId: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ doctorId }) => PatientService.postPatientLikesByDoctorId({ doctorId }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -2154,8 +2272,8 @@ export const usePatientServicePostGuestAppointments = <
  * @returns unknown Contacts successfuly created, returns created contacts
  * @throws ApiError
  */
-export const useDoctorServicePostByUserContacts = <
-  TData = Common.DoctorServicePostByUserContactsMutationResult,
+export const useDoctorServicePostContacts = <
+  TData = Common.DoctorServicePostContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -2185,7 +2303,7 @@ export const useDoctorServicePostByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => DoctorService.postByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorService.postContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -2195,8 +2313,8 @@ export const useDoctorServicePostByUserContacts = <
  * @returns unknown Addresses successfuly created, returns created addresses
  * @throws ApiError
  */
-export const useDoctorServicePostByUserAddresses = <
-  TData = Common.DoctorServicePostByUserAddressesMutationResult,
+export const useDoctorServicePostAddresses = <
+  TData = Common.DoctorServicePostAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -2234,7 +2352,7 @@ export const useDoctorServicePostByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => DoctorService.postByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorService.postAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -2520,8 +2638,8 @@ export const useDoctorServicePostDoctorServices = <
  * @returns unknown Contacts successfuly created, returns created contacts
  * @throws ApiError
  */
-export const useDoctorPrivateServicePostByUserContacts = <
-  TData = Common.DoctorPrivateServicePostByUserContactsMutationResult,
+export const useDoctorPrivateServicePostContacts = <
+  TData = Common.DoctorPrivateServicePostContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -2551,8 +2669,7 @@ export const useDoctorPrivateServicePostByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) =>
-      DoctorPrivateService.postByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorPrivateService.postContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -2562,8 +2679,8 @@ export const useDoctorPrivateServicePostByUserContacts = <
  * @returns unknown Addresses successfuly created, returns created addresses
  * @throws ApiError
  */
-export const useDoctorPrivateServicePostByUserAddresses = <
-  TData = Common.DoctorPrivateServicePostByUserAddressesMutationResult,
+export const useDoctorPrivateServicePostAddresses = <
+  TData = Common.DoctorPrivateServicePostAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -2601,8 +2718,7 @@ export const useDoctorPrivateServicePostByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) =>
-      DoctorPrivateService.postByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorPrivateService.postAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3018,6 +3134,7 @@ export const useAppointmentServicePostDoctorAppointmentsDelete = <
  * Upload profile picture for user
  * @param data The data for the request.
  * @param data.requestBody
+ * @param data.userId
  * @returns unknown Profile picture successfuly uploaded
  * @throws ApiError
  */
@@ -3032,6 +3149,7 @@ export const useCdnServicePostUserByUserIdProfilePicture = <
       TError,
       {
         requestBody: Blob | File;
+        userId: number;
       },
       TContext
     >,
@@ -3043,11 +3161,12 @@ export const useCdnServicePostUserByUserIdProfilePicture = <
     TError,
     {
       requestBody: Blob | File;
+      userId: number;
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) =>
-      CdnService.postUserByUserIdProfilePicture({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody, userId }) =>
+      CdnService.postUserByUserIdProfilePicture({ requestBody, userId }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3057,8 +3176,8 @@ export const useCdnServicePostUserByUserIdProfilePicture = <
  * @returns unknown Successfuly updated login credentials
  * @throws ApiError
  */
-export const useAuthServicePutByUserLogin = <
-  TData = Common.AuthServicePutByUserLoginMutationResult,
+export const useAuthServicePutLogin = <
+  TData = Common.AuthServicePutLoginMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3082,7 +3201,7 @@ export const useAuthServicePutByUserLogin = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => AuthService.putByUserLogin({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => AuthService.putLogin({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3092,8 +3211,8 @@ export const useAuthServicePutByUserLogin = <
  * @returns unknown Successfuly updated login credentials
  * @throws ApiError
  */
-export const usePatientServicePutByUserLogin = <
-  TData = Common.PatientServicePutByUserLoginMutationResult,
+export const usePatientServicePutLogin = <
+  TData = Common.PatientServicePutLoginMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3117,7 +3236,7 @@ export const usePatientServicePutByUserLogin = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => PatientService.putByUserLogin({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => PatientService.putLogin({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3127,8 +3246,8 @@ export const usePatientServicePutByUserLogin = <
  * @returns unknown Contacts successfuly updated, returns updated contacts
  * @throws ApiError
  */
-export const usePatientServicePutByUserContacts = <
-  TData = Common.PatientServicePutByUserContactsMutationResult,
+export const usePatientServicePutContacts = <
+  TData = Common.PatientServicePutContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3152,7 +3271,7 @@ export const usePatientServicePutByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => PatientService.putByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => PatientService.putContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3162,8 +3281,8 @@ export const usePatientServicePutByUserContacts = <
  * @returns unknown Addresses successfuly updated, returns updated addresses
  * @throws ApiError
  */
-export const usePatientServicePutByUserAddresses = <
-  TData = Common.PatientServicePutByUserAddressesMutationResult,
+export const usePatientServicePutAddresses = <
+  TData = Common.PatientServicePutAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3201,7 +3320,7 @@ export const usePatientServicePutByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => PatientService.putByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => PatientService.putAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3246,8 +3365,8 @@ export const usePatientServicePutPatient = <
  * @returns unknown Successfuly updated login credentials
  * @throws ApiError
  */
-export const useDoctorServicePutByUserLogin = <
-  TData = Common.DoctorServicePutByUserLoginMutationResult,
+export const useDoctorServicePutLogin = <
+  TData = Common.DoctorServicePutLoginMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3271,7 +3390,7 @@ export const useDoctorServicePutByUserLogin = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => DoctorService.putByUserLogin({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorService.putLogin({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3281,8 +3400,8 @@ export const useDoctorServicePutByUserLogin = <
  * @returns unknown Contacts successfuly updated, returns updated contacts
  * @throws ApiError
  */
-export const useDoctorServicePutByUserContacts = <
-  TData = Common.DoctorServicePutByUserContactsMutationResult,
+export const useDoctorServicePutContacts = <
+  TData = Common.DoctorServicePutContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3306,7 +3425,7 @@ export const useDoctorServicePutByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => DoctorService.putByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorService.putContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3316,8 +3435,8 @@ export const useDoctorServicePutByUserContacts = <
  * @returns unknown Addresses successfuly updated, returns updated addresses
  * @throws ApiError
  */
-export const useDoctorServicePutByUserAddresses = <
-  TData = Common.DoctorServicePutByUserAddressesMutationResult,
+export const useDoctorServicePutAddresses = <
+  TData = Common.DoctorServicePutAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3355,7 +3474,7 @@ export const useDoctorServicePutByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) => DoctorService.putByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorService.putAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3557,8 +3676,8 @@ export const useDoctorServicePutDoctorServices = <
  * @returns unknown Contacts successfuly updated, returns updated contacts
  * @throws ApiError
  */
-export const useDoctorPrivateServicePutByUserContacts = <
-  TData = Common.DoctorPrivateServicePutByUserContactsMutationResult,
+export const useDoctorPrivateServicePutContacts = <
+  TData = Common.DoctorPrivateServicePutContactsMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3582,8 +3701,7 @@ export const useDoctorPrivateServicePutByUserContacts = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) =>
-      DoctorPrivateService.putByUserContacts({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorPrivateService.putContacts({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3593,8 +3711,8 @@ export const useDoctorPrivateServicePutByUserContacts = <
  * @returns unknown Addresses successfuly updated, returns updated addresses
  * @throws ApiError
  */
-export const useDoctorPrivateServicePutByUserAddresses = <
-  TData = Common.DoctorPrivateServicePutByUserAddressesMutationResult,
+export const useDoctorPrivateServicePutAddresses = <
+  TData = Common.DoctorPrivateServicePutAddressesMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
@@ -3632,8 +3750,7 @@ export const useDoctorPrivateServicePutByUserAddresses = <
     },
     TContext
   >({
-    mutationFn: ({ requestBody }) =>
-      DoctorPrivateService.putByUserAddresses({ requestBody }) as unknown as Promise<TData>,
+    mutationFn: ({ requestBody }) => DoctorPrivateService.putAddresses({ requestBody }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -3872,38 +3989,72 @@ export const useAppointmentServicePutDoctorAppointments = <
   });
 /**
  * Deletes contact with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Contact successfuly deleted
  * @throws ApiError
  */
-export const usePatientServiceDeleteByUserContactsById = <
-  TData = Common.PatientServiceDeleteByUserContactsByIdMutationResult,
+export const usePatientServiceDeleteContactsById = <
+  TData = Common.PatientServiceDeleteContactsByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => PatientService.deleteByUserContactsById() as unknown as Promise<TData>,
-    ...options,
-  });
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({ mutationFn: ({ id }) => PatientService.deleteContactsById({ id }) as unknown as Promise<TData>, ...options });
 /**
  * Deletes address with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Address successfuly deleted
  * @throws ApiError
  */
-export const usePatientServiceDeleteByUserAddressesById = <
-  TData = Common.PatientServiceDeleteByUserAddressesByIdMutationResult,
+export const usePatientServiceDeleteAddressesById = <
+  TData = Common.PatientServiceDeleteAddressesByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => PatientService.deleteByUserAddressesById() as unknown as Promise<TData>,
-    ...options,
-  });
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({ mutationFn: ({ id }) => PatientService.deleteAddressesById({ id }) as unknown as Promise<TData>, ...options });
 /**
  * Deletes appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Appointment successfuly deleted
  * @throws ApiError
  */
@@ -3912,14 +4063,33 @@ export const usePatientServiceDeletePatientAppointmentsById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => PatientService.deletePatientAppointmentsById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => PatientService.deletePatientAppointmentsById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Removes doctor with id from liked doctors of logged in patient
+ * @param data The data for the request.
+ * @param data.doctorId
  * @returns unknown Successfuly deleted
  * @throws ApiError
  */
@@ -3928,46 +4098,98 @@ export const usePatientServiceDeletePatientLikesByDoctorId = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        doctorId: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => PatientService.deletePatientLikesByDoctorId() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      doctorId: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ doctorId }) =>
+      PatientService.deletePatientLikesByDoctorId({ doctorId }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes contact with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Contact successfuly deleted
  * @throws ApiError
  */
-export const useDoctorServiceDeleteByUserContactsById = <
-  TData = Common.DoctorServiceDeleteByUserContactsByIdMutationResult,
+export const useDoctorServiceDeleteContactsById = <
+  TData = Common.DoctorServiceDeleteContactsByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorService.deleteByUserContactsById() as unknown as Promise<TData>,
-    ...options,
-  });
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({ mutationFn: ({ id }) => DoctorService.deleteContactsById({ id }) as unknown as Promise<TData>, ...options });
 /**
  * Deletes address with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Address successfuly deleted
  * @throws ApiError
  */
-export const useDoctorServiceDeleteByUserAddressesById = <
-  TData = Common.DoctorServiceDeleteByUserAddressesByIdMutationResult,
+export const useDoctorServiceDeleteAddressesById = <
+  TData = Common.DoctorServiceDeleteAddressesByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorService.deleteByUserAddressesById() as unknown as Promise<TData>,
-    ...options,
-  });
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({ mutationFn: ({ id }) => DoctorService.deleteAddressesById({ id }) as unknown as Promise<TData>, ...options });
 /**
  * Deletes opening hours exception
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Successfuly deleted exception
  * @throws ApiError
  */
@@ -3976,14 +4198,33 @@ export const useDoctorServiceDeleteDoctorHoursExceptionsById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorService.deleteDoctorHoursExceptionsById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorService.deleteDoctorHoursExceptionsById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes service with `id`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Successfuly deleted service
  * @throws ApiError
  */
@@ -3992,46 +4233,103 @@ export const useDoctorServiceDeleteDoctorServicesById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorService.deleteDoctorServicesById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorService.deleteDoctorServicesById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes contact with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Contact successfuly deleted
  * @throws ApiError
  */
-export const useDoctorPrivateServiceDeleteByUserContactsById = <
-  TData = Common.DoctorPrivateServiceDeleteByUserContactsByIdMutationResult,
+export const useDoctorPrivateServiceDeleteContactsById = <
+  TData = Common.DoctorPrivateServiceDeleteContactsByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorPrivateService.deleteByUserContactsById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorPrivateService.deleteContactsById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes address with `id` for logged in `user`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Address successfuly deleted
  * @throws ApiError
  */
-export const useDoctorPrivateServiceDeleteByUserAddressesById = <
-  TData = Common.DoctorPrivateServiceDeleteByUserAddressesByIdMutationResult,
+export const useDoctorPrivateServiceDeleteAddressesById = <
+  TData = Common.DoctorPrivateServiceDeleteAddressesByIdMutationResult,
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorPrivateService.deleteByUserAddressesById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorPrivateService.deleteAddressesById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes opening hours exception
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Successfuly deleted exception
  * @throws ApiError
  */
@@ -4040,14 +4338,33 @@ export const useDoctorPrivateServiceDeleteDoctorHoursExceptionsById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorPrivateService.deleteDoctorHoursExceptionsById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorPrivateService.deleteDoctorHoursExceptionsById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes service with `id`
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Successfuly deleted service
  * @throws ApiError
  */
@@ -4056,14 +4373,33 @@ export const useDoctorPrivateServiceDeleteDoctorServicesById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => DoctorPrivateService.deleteDoctorServicesById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => DoctorPrivateService.deleteDoctorServicesById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Deletes appointment by id
+ * @param data The data for the request.
+ * @param data.id
  * @returns unknown Appointment successfuly deleted
  * @throws ApiError
  */
@@ -4072,14 +4408,33 @@ export const useAppointmentServiceDeletePatientAppointmentsById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        id: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => AppointmentService.deletePatientAppointmentsById() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      id: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ id }) => AppointmentService.deletePatientAppointmentsById({ id }) as unknown as Promise<TData>,
     ...options,
   });
 /**
  * Delete profile picture for user
+ * @param data The data for the request.
+ * @param data.userId
  * @returns unknown Profile picture successfuly deleted
  * @throws ApiError
  */
@@ -4088,9 +4443,26 @@ export const useCdnServiceDeleteUserByUserIdProfilePicture = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<
+      TData,
+      TError,
+      {
+        userId: number;
+      },
+      TContext
+    >,
+    "mutationFn"
+  >,
 ) =>
-  useMutation<TData, TError, void, TContext>({
-    mutationFn: () => CdnService.deleteUserByUserIdProfilePicture() as unknown as Promise<TData>,
+  useMutation<
+    TData,
+    TError,
+    {
+      userId: number;
+    },
+    TContext
+  >({
+    mutationFn: ({ userId }) => CdnService.deleteUserByUserIdProfilePicture({ userId }) as unknown as Promise<TData>,
     ...options,
   });

@@ -195,7 +195,7 @@ export const sendRequest = async <T>(
     method: options.method,
     signal: controller.signal,
     url,
-    withCredentials: config.WITH_CREDENTIALS,
+    withCredentials: config.WITH_CREDENTIALS || options.credentials === "include",
   };
 
   onCancel(() => controller.abort());

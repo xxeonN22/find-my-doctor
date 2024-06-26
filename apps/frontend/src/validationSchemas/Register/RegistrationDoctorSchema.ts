@@ -21,7 +21,7 @@ export const RegisterDoctorSchema = z
     name: firstNameSchema,
     surname: lastNameSchema,
     email: emailSchema,
-    telephoneNumber: telephoneNumberSchema,
+    contact: telephoneNumberSchema,
     city: citySchema,
     street: streetSchema,
     zip: postalSchema,
@@ -31,9 +31,9 @@ export const RegisterDoctorSchema = z
       message: "Prihlasovacie meno musí obsahovať aspoň 3 znaky",
     }),
     password: passwordSchema,
-    repeatPassword: passwordSchema,
+    passwordConfirm: passwordSchema,
   })
-  .refine((data) => data.password === data.repeatPassword, {
+  .refine((data) => data.password === data.passwordConfirm, {
     message: "Heslá sa nezhodujú",
     path: ["repeatPassword"],
   });
