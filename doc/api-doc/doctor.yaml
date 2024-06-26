@@ -976,6 +976,12 @@ paths:
 
   ##### DOCTOR PUBLIC PAGE
   doctor:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Get public data of doctor by id
       tags:
@@ -993,6 +999,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   hours:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches current opening hours of doctor with id `id` with exceptions (during this day onward)
       tags:
@@ -1012,6 +1024,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   hours/exceptions:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches current opening hours exceptions of doctor with id `id`
       tags:
@@ -1043,6 +1061,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   timeslots:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches currently occupied timeslots of doctor with id `id` on given date
       tags:
@@ -1065,6 +1089,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   services:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches available services of doctor with id `id`
       parameters:
@@ -1097,6 +1127,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   addresses:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches addresses of doctor with id `id`
       tags:
@@ -1133,6 +1169,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   contacts:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches contacts of doctor with id `id`
       tags:
@@ -1163,6 +1205,12 @@ paths:
         "404":
           description: Doctor with id `id` does not exist
   ratings:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches available ratings of doctor with id `id`
       tags:
