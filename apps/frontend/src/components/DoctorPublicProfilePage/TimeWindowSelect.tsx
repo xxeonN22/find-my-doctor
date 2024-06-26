@@ -48,17 +48,19 @@ const TimeWindowSelect = ({ selectedTime, setSelectedTime }: TimeWindowsProps) =
 
   const paginatedRatings = fakeData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
   return (
-    <div className="flex gap-10 flex-wrap justify-center">
+    <div className="grid grid-cols-4 gap-2 md:grid-cols-6">
       {paginatedRatings.map((data) => (
         <Button
           onClick={() => setSelectedTime(data)}
-          className={`flex w-20 h-10 text-white rounded-sm justify-center items-center cursor-pointer ${selectedTime === data ? "bg-primary" : "bg-red-300"}`}
+          type="button"
+          variant="outline"
           key={data}
+          className={`transition-all duration-300 ease-in  hover:bg-primary hover:text-white ${selectedTime === data ? "bg-primary text-white" : ""}`}
         >
-          <p>{data}</p>
+          {data}
         </Button>
       ))}
-      <Paging className="" totalItems={fakeData.length} itemsPerPage={itemsPerPage} onPageChange={setCurrentPage} />
+      <Paging className="col-span-4 mt-5 md:col-span-6" totalPages={fakeData.length} onPageChange={setCurrentPage} />
     </div>
   );
 };
