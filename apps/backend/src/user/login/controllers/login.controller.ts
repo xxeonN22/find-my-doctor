@@ -29,7 +29,12 @@ export const userRead = async (req: Request, res: Response) => {
     keepProps(result.value.login, ["username", "userId"]);
   }
 
-  res.status(200).send(result.value.login);
+  const response = {
+    ...result.value.login,
+    userType: req.session.userType,
+  };
+
+  res.status(200).send(response);
 };
 
 export const userLogin = async (req: Request, res: Response) => {
@@ -54,7 +59,15 @@ export const userLogin = async (req: Request, res: Response) => {
     return;
   }
 
+  const user = await userLoginRepository.readUserLogin(login.value.userId);
+  if (user.isErr) {
+    handleRepositoryErrors(user.error, res);
+    return;
+  }
+
   req.session.userId = login.value.userId;
+  req.session.userType = user.value.userType;
+
   res.status(201).send();
 };
 
