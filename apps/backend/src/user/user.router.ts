@@ -15,16 +15,16 @@ UserRouter.post("/user/:userId/profile-picture", profilePictureController.upload
 UserRouter.get("/user/:userId/profile-picture", profilePictureController.getProfilePictureUrl);
 UserRouter.delete("/user/:userId/profile-picture", profilePictureController.deleteProfilePicture);
 
-UserRouter.get("/:user/login", userLoginController.userRead);
-UserRouter.post("/:user/login", userLoginController.userLogin);
-UserRouter.put("/:user/login", userLoginController.userLoginUpdate);
+UserRouter.get("/login", userLoginController.userRead);
+UserRouter.post("/login", userLoginController.userLogin);
+UserRouter.put("/login", userLoginController.userLoginUpdate);
 
-UserRouter.post("/:user/addresses", userAddressController.createAddresses);
-UserRouter.get("/:user/addresses", userAddressController.readAddresses);
-UserRouter.put("/:user/addresses", userAddressController.updateAddresses);
-UserRouter.delete("/:user/addresses/:id", userAddressController.deleteAddress);
+UserRouter.post("/addresses", userAddressController.createAddresses);
+UserRouter.get("/addresses", userAddressController.readAddresses);
+UserRouter.put("/addresses", userAddressController.updateAddresses);
+UserRouter.delete("/addresses/:id", userAddressController.deleteAddress);
 
-UserRouter.post("/:user/contacts", userContactController.createContacts);
-UserRouter.get("/:user/contacts", userContactController.readContacts);
-UserRouter.put("/:user/contacts", userContactController.updateContacts);
-UserRouter.delete("/:user/contacts/:id", userContactController.deleteContact);
+UserRouter.post("/contacts", userContactController.createContacts);
+UserRouter.get("/contacts", userContactController.readContacts);
+UserRouter.put("/contacts", userContactController.updateContacts);
+UserRouter.delete("/contacts/:id", userContactController.deleteContact);
