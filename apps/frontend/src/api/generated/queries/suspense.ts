@@ -1,7 +1,7 @@
 // generated with @7nohe/openapi-react-query-codegen@1.4.1 
 
 import { UseQueryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { AppointmentService, AuthService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
+import { AppointmentService, AuthService, CdnService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
 import * as Common from "./common";
 /**
 * Fetches `username` of logged in user
@@ -190,7 +190,7 @@ export const useDoctorServiceGetDoctorHoursExceptionsSuspense = <TData = Common.
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -265,7 +265,7 @@ export const useDoctorServiceGetDoctorByIdHoursExceptionsSuspense = <TData = Com
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const useDoctorServiceGetDoctorByIdTimeslotsSuspense = <TData = Common.DoctorServiceGetDoctorByIdTimeslotsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date }: {
@@ -320,21 +320,17 @@ export const useDoctorServiceGetDoctorByIdContactsSuspense = <TData = Common.Doc
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const useDoctorServiceGetDoctorByIdRatingsSuspense = <TData = Common.DoctorServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const useDoctorServiceGetDoctorByIdRatingsSuspense = <TData = Common.DoctorServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }, queryKey), queryFn: () => DoctorService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) as TData, ...options });
+} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey), queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }) as TData, ...options });
 /**
 * Fetches doctors with optional filters and ordering
 * @param data The data for the request.
@@ -349,7 +345,7 @@ export const useDoctorServiceGetDoctorByIdRatingsSuspense = <TData = Common.Doct
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const useDoctorServiceGetDoctorSearchSuspense = <TData = Common.DoctorServiceGetDoctorSearchDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -444,7 +440,7 @@ export const useDoctorPrivateServiceGetDoctorHoursExceptionsSuspense = <TData = 
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -528,7 +524,7 @@ export const useAppointmentServiceGetPatientAppointmentsByIdSuspense = <TData = 
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -613,7 +609,7 @@ export const useDoctorPublicServiceGetDoctorByIdHoursExceptionsSuspense = <TData
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const useDoctorPublicServiceGetDoctorByIdTimeslotsSuspense = <TData = Common.DoctorPublicServiceGetDoctorByIdTimeslotsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date }: {
@@ -668,21 +664,17 @@ export const useDoctorPublicServiceGetDoctorByIdContactsSuspense = <TData = Comm
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const useDoctorPublicServiceGetDoctorByIdRatingsSuspense = <TData = Common.DoctorPublicServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const useDoctorPublicServiceGetDoctorByIdRatingsSuspense = <TData = Common.DoctorPublicServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }, queryKey), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) as TData, ...options });
+} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }) as TData, ...options });
 /**
 * Fetches all of the "specializations" of all available doctors
 * @returns string Returns "specializations"
@@ -709,7 +701,7 @@ export const useDoctorPublicServiceGetDataCitySuspense = <TData = Common.DoctorP
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const useSearchServiceGetDoctorSearchSuspense = <TData = Common.SearchServiceGetDoctorSearchDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -725,6 +717,12 @@ export const useSearchServiceGetDoctorSearchSuspense = <TData = Common.SearchSer
   surname?: string;
   zip?: string;
 } = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseSearchServiceGetDoctorSearchKeyFn({ city, focus, limit, name, order, page, sort, state, street, surname, zip }, queryKey), queryFn: () => SearchService.getDoctorSearch({ city, focus, limit, name, order, page, sort, state, street, surname, zip }) as TData, ...options });
+/**
+* Fetch profile picture of user
+* @returns string Returns profile picture data
+* @throws ApiError
+*/
+export const useCdnServiceGetUserByUserIdProfilePictureSuspense = <TData = Common.CdnServiceGetUserByUserIdProfilePictureDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>(queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useSuspenseQuery<TData, TError>({ queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(queryKey), queryFn: () => CdnService.getUserByUserIdProfilePicture() as TData, ...options });
 /**
 * Fetches available valid values of an enum `name` and it's translation in `locale`
 * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)

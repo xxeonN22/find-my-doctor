@@ -1,7 +1,7 @@
 // generated with @7nohe/openapi-react-query-codegen@1.4.1 
 
 import { type QueryClient } from "@tanstack/react-query";
-import { AppointmentService, AuthService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
+import { AppointmentService, AuthService, CdnService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
 import * as Common from "./common";
 /**
 * Fetches `username` of logged in user
@@ -190,7 +190,7 @@ export const prefetchUseDoctorServiceGetDoctorHoursExceptions = (queryClient: Qu
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -265,7 +265,7 @@ export const prefetchUseDoctorServiceGetDoctorByIdHoursExceptions = (queryClient
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const prefetchUseDoctorServiceGetDoctorByIdTimeslots = (queryClient: QueryClient, { date }: {
@@ -320,21 +320,17 @@ export const prefetchUseDoctorServiceGetDoctorByIdContacts = (queryClient: Query
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const prefetchUseDoctorServiceGetDoctorByIdRatings = (queryClient: QueryClient, { date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const prefetchUseDoctorServiceGetDoctorByIdRatings = (queryClient: QueryClient, { limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}) => queryClient.prefetchQuery({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }), queryFn: () => DoctorService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) });
+} = {}) => queryClient.prefetchQuery({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }), queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }) });
 /**
 * Fetches doctors with optional filters and ordering
 * @param data The data for the request.
@@ -349,7 +345,7 @@ export const prefetchUseDoctorServiceGetDoctorByIdRatings = (queryClient: QueryC
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const prefetchUseDoctorServiceGetDoctorSearch = (queryClient: QueryClient, { city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -444,7 +440,7 @@ export const prefetchUseDoctorPrivateServiceGetDoctorHoursExceptions = (queryCli
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -528,7 +524,7 @@ export const prefetchUseAppointmentServiceGetPatientAppointmentsById = (queryCli
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -613,7 +609,7 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdHoursExceptions = (query
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const prefetchUseDoctorPublicServiceGetDoctorByIdTimeslots = (queryClient: QueryClient, { date }: {
@@ -668,21 +664,17 @@ export const prefetchUseDoctorPublicServiceGetDoctorByIdContacts = (queryClient:
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const prefetchUseDoctorPublicServiceGetDoctorByIdRatings = (queryClient: QueryClient, { date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const prefetchUseDoctorPublicServiceGetDoctorByIdRatings = (queryClient: QueryClient, { limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}) => queryClient.prefetchQuery({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) });
+} = {}) => queryClient.prefetchQuery({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }) });
 /**
 * Fetches all of the "specializations" of all available doctors
 * @returns string Returns "specializations"
@@ -709,7 +701,7 @@ export const prefetchUseDoctorPublicServiceGetDataCity = (queryClient: QueryClie
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const prefetchUseSearchServiceGetDoctorSearch = (queryClient: QueryClient, { city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -725,6 +717,12 @@ export const prefetchUseSearchServiceGetDoctorSearch = (queryClient: QueryClient
   surname?: string;
   zip?: string;
 } = {}) => queryClient.prefetchQuery({ queryKey: Common.UseSearchServiceGetDoctorSearchKeyFn({ city, focus, limit, name, order, page, sort, state, street, surname, zip }), queryFn: () => SearchService.getDoctorSearch({ city, focus, limit, name, order, page, sort, state, street, surname, zip }) });
+/**
+* Fetch profile picture of user
+* @returns string Returns profile picture data
+* @throws ApiError
+*/
+export const prefetchUseCdnServiceGetUserByUserIdProfilePicture = (queryClient: QueryClient) => queryClient.prefetchQuery({ queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(), queryFn: () => CdnService.getUserByUserIdProfilePicture() });
 /**
 * Fetches available valid values of an enum `name` and it's translation in `locale`
 * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)

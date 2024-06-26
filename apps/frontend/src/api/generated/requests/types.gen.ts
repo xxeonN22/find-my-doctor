@@ -4,6 +4,8 @@ export type GetByUserLoginResponse = {
     username?: string;
 } & {
     [key: string]: unknown;
+} & {
+    userId: number;
 };
 
 export type PostByUserLoginData = {
@@ -305,7 +307,10 @@ export type GetPatientResponse = {
     name?: string;
     surname?: string;
 } & {
-    login: {
+    [key: string]: unknown;
+} & {
+    userId: number;
+    login?: {
         username: string;
     };
 };
@@ -667,6 +672,18 @@ export type GetPatientLikesResponse = {
 };
 } & {
     doctor: {
+        user?: {
+            address?: {
+    state?: string;
+    city?: string;
+    street?: string;
+    zip?: string;
+    isMain?: boolean;
+    info?: string;
+} & {
+    [key: string]: unknown;
+};
+        };
         stats: {
             rating: string;
         };
@@ -702,6 +719,18 @@ export type PostPatientLikesByDoctorIdResponse = {
 };
 } & {
     doctor: {
+        user?: {
+            address?: {
+    state?: string;
+    city?: string;
+    street?: string;
+    zip?: string;
+    isMain?: boolean;
+    info?: string;
+} & {
+    [key: string]: unknown;
+};
+        };
         stats: {
             rating: string;
         };
@@ -812,6 +841,8 @@ export type GetDoctorResponse = {
     stats?: {
         rating: number;
     };
+} & {
+    userId: number;
 };
 
 export type PutDoctorData = {
@@ -819,8 +850,6 @@ export type PutDoctorData = {
         doctor?: {
     degreeBefore?: string;
     degreeAfter?: string;
-} & {
-    [key: string]: unknown;
 } & {
     focus?: string;
 };
@@ -878,6 +907,8 @@ export type PostDoctorHoursData = {
 } & {
     from?: string;
     to?: string;
+} & {
+    [key: string]: unknown;
 })>;
 };
 
@@ -987,6 +1018,11 @@ export type PostDoctorHoursExceptionsResponse = Array<({
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
 
 export type PutDoctorHoursExceptionsData = {
@@ -1007,6 +1043,11 @@ export type PutDoctorHoursExceptionsResponse = Array<({
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
 
 export type DeleteDoctorHoursExceptionsByIdResponse = unknown;
@@ -1033,7 +1074,7 @@ export type GetDoctorAppointmentsData = {
      */
     page?: number;
     /**
-     * Fetch only appointments that have this service id
+     * Fetch only appointments that have this service name
      */
     service?: number;
     /**
@@ -1304,6 +1345,8 @@ export type GetDoctorByIdHoursResponse = Array<({
 } & {
     from?: string;
     to?: string;
+} & {
+    [key: string]: unknown;
 })>;
 
 export type GetDoctorByIdHoursExceptionsData = {
@@ -1323,10 +1366,17 @@ export type GetDoctorByIdHoursExceptionsData = {
 
 export type GetDoctorByIdHoursExceptionsResponse = {
     exceptions: Array<({
+    id: number;
+} & {
     from?: string;
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
     pagination: {
     page?: number;
@@ -1343,12 +1393,7 @@ export type GetDoctorByIdTimeslotsData = {
     date: string;
 };
 
-export type GetDoctorByIdTimeslotsResponse = Array<({
-    startTime?: string;
-    endTime?: string;
-} & {
-    [key: string]: unknown;
-})>;
+export type GetDoctorByIdTimeslotsResponse = Array<(string)>;
 
 export type GetDoctorByIdServicesData = {
     /**
@@ -1461,14 +1506,6 @@ export type GetDoctorByIdContactsResponse = {
 };
 
 export type GetDoctorByIdRatingsData = {
-    /**
-     * Either returns only elements on this date or can be paired with `before` or `after`
-     */
-    date?: string;
-    /**
-     * Returns only elements `before` or `after` set date, usage without date does not alter results
-     */
-    divide?: 'before' | 'after';
     /**
      * Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
      */
@@ -1589,7 +1626,7 @@ export type GetDoctorSearchResponse = {
 };
 };
     stats: {
-        rating?: number;
+        rating: number;
     };
     like: boolean;
 })>;
@@ -1604,6 +1641,16 @@ export type GetDoctorSearchResponse = {
 export type GetDataFocusResponse = Array<(string)>;
 
 export type GetDataCityResponse = Array<(string)>;
+
+export type GetUserByUserIdProfilePictureResponse = string;
+
+export type PostUserByUserIdProfilePictureData = {
+    requestBody: (Blob | File);
+};
+
+export type PostUserByUserIdProfilePictureResponse = unknown;
+
+export type DeleteUserByUserIdProfilePictureResponse = unknown;
 
 export type GetDataEnumByNameByLocaleResponse = Array<{
     value: string;
@@ -1621,6 +1668,8 @@ export type $OpenApiTs = {
     username?: string;
 } & {
     [key: string]: unknown;
+} & {
+    userId: number;
 };
                 /**
                  * Bad request
@@ -1967,7 +2016,10 @@ export type $OpenApiTs = {
     name?: string;
     surname?: string;
 } & {
-    login: {
+    [key: string]: unknown;
+} & {
+    userId: number;
+    login?: {
         username: string;
     };
 };
@@ -2361,6 +2413,18 @@ export type $OpenApiTs = {
 };
 } & {
     doctor: {
+        user?: {
+            address?: {
+    state?: string;
+    city?: string;
+    street?: string;
+    zip?: string;
+    isMain?: boolean;
+    info?: string;
+} & {
+    [key: string]: unknown;
+};
+        };
         stats: {
             rating: string;
         };
@@ -2412,6 +2476,18 @@ export type $OpenApiTs = {
 };
 } & {
     doctor: {
+        user?: {
+            address?: {
+    state?: string;
+    city?: string;
+    street?: string;
+    zip?: string;
+    isMain?: boolean;
+    info?: string;
+} & {
+    [key: string]: unknown;
+};
+        };
         stats: {
             rating: string;
         };
@@ -2542,6 +2618,8 @@ export type $OpenApiTs = {
     stats?: {
         rating: number;
     };
+} & {
+    userId: number;
 };
                 /**
                  * Bad request
@@ -2758,6 +2836,11 @@ export type $OpenApiTs = {
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
                 /**
                  * Bad request
@@ -2782,6 +2865,11 @@ export type $OpenApiTs = {
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
                 /**
                  * Bad request
@@ -3163,6 +3251,8 @@ export type $OpenApiTs = {
 } & {
     from?: string;
     to?: string;
+} & {
+    [key: string]: unknown;
 })>;
                 /**
                  * Bad request
@@ -3184,10 +3274,17 @@ export type $OpenApiTs = {
                  */
                 200: {
                     exceptions: Array<({
+    id: number;
+} & {
     from?: string;
     to?: string;
 } & {
     date: string;
+} & {
+    from?: string;
+    to?: string;
+} & {
+    [key: string]: unknown;
 })>;
                     pagination: {
     page?: number;
@@ -3214,12 +3311,7 @@ export type $OpenApiTs = {
                 /**
                  * Returns requested timeslots
                  */
-                200: Array<({
-    startTime?: string;
-    endTime?: string;
-} & {
-    [key: string]: unknown;
-})>;
+                200: Array<(string)>;
                 /**
                  * Bad request
                  */
@@ -3392,7 +3484,7 @@ export type $OpenApiTs = {
             req: GetDoctorSearchData;
             res: {
                 /**
-                 * Returns requested doctors with their main address
+                 * Returns requested doctors with their main address (or whichever is the first if main one does not exist)
                  */
                 200: {
                     doctors: Array<({
@@ -3422,7 +3514,7 @@ export type $OpenApiTs = {
 };
 };
     stats: {
-        rating?: number;
+        rating: number;
     };
     like: boolean;
 })>;
@@ -3465,6 +3557,53 @@ export type $OpenApiTs = {
                  * Bad request
                  */
                 400: unknown;
+            };
+        };
+    };
+    '/user/{userId}/profile-picture': {
+        get: {
+            res: {
+                /**
+                 * Returns profile picture data
+                 */
+                200: string;
+                /**
+                 * Bad request
+                 */
+                400: unknown;
+            };
+        };
+        post: {
+            req: PostUserByUserIdProfilePictureData;
+            res: {
+                /**
+                 * Profile picture successfuly uploaded
+                 */
+                200: unknown;
+                /**
+                 * Bad request
+                 */
+                400: unknown;
+                /**
+                 * Did not receive session Id, could not authenticate user
+                 */
+                401: unknown;
+            };
+        };
+        delete: {
+            res: {
+                /**
+                 * Profile picture successfuly deleted
+                 */
+                200: unknown;
+                /**
+                 * Bad request
+                 */
+                400: unknown;
+                /**
+                 * Did not receive session Id, could not authenticate user
+                 */
+                401: unknown;
             };
         };
     };

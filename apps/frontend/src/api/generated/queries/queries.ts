@@ -1,7 +1,7 @@
 // generated with @7nohe/openapi-react-query-codegen@1.4.1 
 
 import { UseMutationOptions, UseQueryOptions, useMutation, useQuery } from "@tanstack/react-query";
-import { AppointmentService, AuthService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
+import { AppointmentService, AuthService, CdnService, DataService, DoctorPrivateService, DoctorPublicService, DoctorService, PatientService, RatingService, SearchService } from "../requests/services.gen";
 import * as Common from "./common";
 /**
 * Fetches `username` of logged in user
@@ -190,7 +190,7 @@ export const useDoctorServiceGetDoctorHoursExceptions = <TData = Common.DoctorSe
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -265,7 +265,7 @@ export const useDoctorServiceGetDoctorByIdHoursExceptions = <TData = Common.Doct
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const useDoctorServiceGetDoctorByIdTimeslots = <TData = Common.DoctorServiceGetDoctorByIdTimeslotsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date }: {
@@ -320,21 +320,17 @@ export const useDoctorServiceGetDoctorByIdContacts = <TData = Common.DoctorServi
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const useDoctorServiceGetDoctorByIdRatings = <TData = Common.DoctorServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const useDoctorServiceGetDoctorByIdRatings = <TData = Common.DoctorServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }, queryKey), queryFn: () => DoctorService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) as TData, ...options });
+} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseDoctorServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey), queryFn: () => DoctorService.getDoctorByIdRatings({ limit, order, page, sort }) as TData, ...options });
 /**
 * Fetches doctors with optional filters and ordering
 * @param data The data for the request.
@@ -349,7 +345,7 @@ export const useDoctorServiceGetDoctorByIdRatings = <TData = Common.DoctorServic
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const useDoctorServiceGetDoctorSearch = <TData = Common.DoctorServiceGetDoctorSearchDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -444,7 +440,7 @@ export const useDoctorPrivateServiceGetDoctorHoursExceptions = <TData = Common.D
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -528,7 +524,7 @@ export const useAppointmentServiceGetPatientAppointmentsById = <TData = Common.A
 * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @param data.service Fetch only appointments that have this service id
+* @param data.service Fetch only appointments that have this service name
 * @returns unknown Returns requested appointments
 * @throws ApiError
 */
@@ -613,7 +609,7 @@ export const useDoctorPublicServiceGetDoctorByIdHoursExceptions = <TData = Commo
 * Fetches currently occupied timeslots of doctor with id `id` on given date
 * @param data The data for the request.
 * @param data.date Returns only elements that have startTime on this date
-* @returns unknown Returns requested timeslots
+* @returns string Returns requested timeslots
 * @throws ApiError
 */
 export const useDoctorPublicServiceGetDoctorByIdTimeslots = <TData = Common.DoctorPublicServiceGetDoctorByIdTimeslotsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date }: {
@@ -668,21 +664,17 @@ export const useDoctorPublicServiceGetDoctorByIdContacts = <TData = Common.Docto
 * @param data The data for the request.
 * @param data.order Sort order
 * @param data.sort Sort by this field, default is createdAt descending
-* @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-* @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
 * @returns unknown Returns requested ratings
 * @throws ApiError
 */
-export const useDoctorPublicServiceGetDoctorByIdRatings = <TData = Common.DoctorPublicServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ date, divide, limit, order, page, sort }: {
-  date?: string;
-  divide?: "before" | "after";
+export const useDoctorPublicServiceGetDoctorByIdRatings = <TData = Common.DoctorPublicServiceGetDoctorByIdRatingsDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ limit, order, page, sort }: {
   limit?: number;
   order?: "asc" | "desc";
   page?: number;
   sort?: "name" | "surname" | "createdAt" | "rating";
-} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ date, divide, limit, order, page, sort }, queryKey), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ date, divide, limit, order, page, sort }) as TData, ...options });
+} = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseDoctorPublicServiceGetDoctorByIdRatingsKeyFn({ limit, order, page, sort }, queryKey), queryFn: () => DoctorPublicService.getDoctorByIdRatings({ limit, order, page, sort }) as TData, ...options });
 /**
 * Fetches all of the "specializations" of all available doctors
 * @returns string Returns "specializations"
@@ -709,7 +701,7 @@ export const useDoctorPublicServiceGetDataCity = <TData = Common.DoctorPublicSer
 * @param data.zip Zip code in doctor's address info
 * @param data.page Which page should be fetched, first page is used if out of range or not supplied
 * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-* @returns unknown Returns requested doctors with their main address
+* @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
 * @throws ApiError
 */
 export const useSearchServiceGetDoctorSearch = <TData = Common.SearchServiceGetDoctorSearchDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>({ city, focus, limit, name, order, page, sort, state, street, surname, zip }: {
@@ -725,6 +717,12 @@ export const useSearchServiceGetDoctorSearch = <TData = Common.SearchServiceGetD
   surname?: string;
   zip?: string;
 } = {}, queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseSearchServiceGetDoctorSearchKeyFn({ city, focus, limit, name, order, page, sort, state, street, surname, zip }, queryKey), queryFn: () => SearchService.getDoctorSearch({ city, focus, limit, name, order, page, sort, state, street, surname, zip }) as TData, ...options });
+/**
+* Fetch profile picture of user
+* @returns string Returns profile picture data
+* @throws ApiError
+*/
+export const useCdnServiceGetUserByUserIdProfilePicture = <TData = Common.CdnServiceGetUserByUserIdProfilePictureDefaultResponse, TError = unknown, TQueryKey extends Array<unknown> = unknown[]>(queryKey?: TQueryKey, options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">) => useQuery<TData, TError>({ queryKey: Common.UseCdnServiceGetUserByUserIdProfilePictureKeyFn(queryKey), queryFn: () => CdnService.getUserByUserIdProfilePicture() as TData, ...options });
 /**
 * Fetches available valid values of an enum `name` and it's translation in `locale`
 * **NOTE**: For `locale` use IETF BCP 47 language tags (e.g. for Slovak locale use sk_SK)
@@ -909,17 +907,15 @@ export const useDoctorServicePostDoctorDelete = <TData = Common.DoctorServicePos
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorService.postDoctorDelete({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Creates opening hours for doctor
-* **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
-*
 * @param data The data for the request.
 * @param data.requestBody
 * @returns unknown Successfuly created opening hours
 * @throws ApiError
 */
 export const useDoctorServicePostDoctorHours = <TData = Common.DoctorServicePostDoctorHoursMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, {
-  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; })[];
+  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; } & { [key: string]: unknown; })[];
 }, TContext>, "mutationFn">) => useMutation<TData, TError, {
-  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; })[];
+  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; } & { [key: string]: unknown; })[];
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorService.postDoctorHours({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Deletes opening hours
@@ -1022,17 +1018,15 @@ export const useDoctorPrivateServicePostDoctorDelete = <TData = Common.DoctorPri
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorPrivateService.postDoctorDelete({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Creates opening hours for doctor
-* **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
-*
 * @param data The data for the request.
 * @param data.requestBody
 * @returns unknown Successfuly created opening hours
 * @throws ApiError
 */
 export const useDoctorPrivateServicePostDoctorHours = <TData = Common.DoctorPrivateServicePostDoctorHoursMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, {
-  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; })[];
+  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; } & { [key: string]: unknown; })[];
 }, TContext>, "mutationFn">) => useMutation<TData, TError, {
-  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; })[];
+  requestBody: ({ day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela"; } & { [key: string]: unknown; } & { from?: string; to?: string; } & { [key: string]: unknown; })[];
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorPrivateService.postDoctorHours({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Deletes opening hours
@@ -1122,6 +1116,18 @@ export const useAppointmentServicePostDoctorAppointmentsDelete = <TData = Common
 }, TContext>, "mutationFn">) => useMutation<TData, TError, {
   requestBody: { ids?: number[]; date?: string; };
 }, TContext>({ mutationFn: ({ requestBody }) => AppointmentService.postDoctorAppointmentsDelete({ requestBody }) as unknown as Promise<TData>, ...options });
+/**
+* Upload profile picture for user
+* @param data The data for the request.
+* @param data.requestBody
+* @returns unknown Profile picture successfuly uploaded
+* @throws ApiError
+*/
+export const useCdnServicePostUserByUserIdProfilePicture = <TData = Common.CdnServicePostUserByUserIdProfilePictureMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, {
+  requestBody: Blob | File;
+}, TContext>, "mutationFn">) => useMutation<TData, TError, {
+  requestBody: Blob | File;
+}, TContext>({ mutationFn: ({ requestBody }) => CdnService.postUserByUserIdProfilePicture({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Update login credentials for user of type `user`
 * @param data The data for the request.
@@ -1226,9 +1232,9 @@ export const useDoctorServicePutByUserAddresses = <TData = Common.DoctorServiceP
 * @throws ApiError
 */
 export const useDoctorServicePutDoctor = <TData = Common.DoctorServicePutDoctorMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, {
-  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { [key: string]: unknown; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
+  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
 }, TContext>, "mutationFn">) => useMutation<TData, TError, {
-  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { [key: string]: unknown; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
+  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorService.putDoctor({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Updates opening hours
@@ -1310,9 +1316,9 @@ export const useDoctorPrivateServicePutByUserAddresses = <TData = Common.DoctorP
 * @throws ApiError
 */
 export const useDoctorPrivateServicePutDoctor = <TData = Common.DoctorPrivateServicePutDoctorMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, {
-  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { [key: string]: unknown; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
+  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
 }, TContext>, "mutationFn">) => useMutation<TData, TError, {
-  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { [key: string]: unknown; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
+  requestBody: { doctor?: { degreeBefore?: string; degreeAfter?: string; } & { focus?: string; }; user?: { name?: string; surname?: string; }; login: { password: string; }; };
 }, TContext>({ mutationFn: ({ requestBody }) => DoctorPrivateService.putDoctor({ requestBody }) as unknown as Promise<TData>, ...options });
 /**
 * Updates opening hours
@@ -1452,3 +1458,9 @@ export const useDoctorPrivateServiceDeleteDoctorServicesById = <TData = Common.D
 * @throws ApiError
 */
 export const useAppointmentServiceDeletePatientAppointmentsById = <TData = Common.AppointmentServiceDeletePatientAppointmentsByIdMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">) => useMutation<TData, TError, void, TContext>({ mutationFn: () => AppointmentService.deletePatientAppointmentsById() as unknown as Promise<TData>, ...options });
+/**
+* Delete profile picture for user
+* @returns unknown Profile picture successfuly deleted
+* @throws ApiError
+*/
+export const useCdnServiceDeleteUserByUserIdProfilePicture = <TData = Common.CdnServiceDeleteUserByUserIdProfilePictureMutationResult, TError = unknown, TContext = unknown>(options?: Omit<UseMutationOptions<TData, TError, void, TContext>, "mutationFn">) => useMutation<TData, TError, void, TContext>({ mutationFn: () => CdnService.deleteUserByUserIdProfilePicture() as unknown as Promise<TData>, ...options });

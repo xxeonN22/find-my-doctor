@@ -3,7 +3,7 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { GetByUserLoginResponse, PostByUserLoginData, PostByUserLoginResponse, PutByUserLoginData, PutByUserLoginResponse, PostPatientRegisterData, PostPatientRegisterResponse, PostDoctorRegisterData, PostDoctorRegisterResponse, GetByUserContactsData, GetByUserContactsResponse, PostByUserContactsData, PostByUserContactsResponse, PutByUserContactsData, PutByUserContactsResponse, DeleteByUserContactsByIdResponse, GetByUserAddressesData, GetByUserAddressesResponse, PostByUserAddressesData, PostByUserAddressesResponse, PutByUserAddressesData, PutByUserAddressesResponse, DeleteByUserAddressesByIdResponse, GetPatientResponse, PutPatientData, PutPatientResponse, PostPatientDeleteData, PostPatientDeleteResponse, GetPatientAppointmentsData, GetPatientAppointmentsResponse, PostPatientAppointmentsData, PostPatientAppointmentsResponse, GetPatientAppointmentsByIdResponse, DeletePatientAppointmentsByIdResponse, GetPatientRatingsData, GetPatientRatingsResponse, GetPatientRatingsByIdResponse, GetPatientLikesData, GetPatientLikesResponse, PostPatientLikesByDoctorIdResponse, DeletePatientLikesByDoctorIdResponse, PostGuestAppointmentsData, PostGuestAppointmentsResponse, GetDoctorResponse, PutDoctorData, PutDoctorResponse, PostDoctorDeleteData, PostDoctorDeleteResponse, GetDoctorHoursResponse, PostDoctorHoursData, PostDoctorHoursResponse, PutDoctorHoursData, PutDoctorHoursResponse, PostDoctorHoursDeleteData, PostDoctorHoursDeleteResponse, GetDoctorHoursExceptionsData, GetDoctorHoursExceptionsResponse, PostDoctorHoursExceptionsData, PostDoctorHoursExceptionsResponse, PutDoctorHoursExceptionsData, PutDoctorHoursExceptionsResponse, DeleteDoctorHoursExceptionsByIdResponse, GetDoctorAppointmentsData, GetDoctorAppointmentsResponse, PutDoctorAppointmentsData, PutDoctorAppointmentsResponse, PostDoctorAppointmentsDeleteData, PostDoctorAppointmentsDeleteResponse, GetDoctorServicesData, GetDoctorServicesResponse, PostDoctorServicesData, PostDoctorServicesResponse, PutDoctorServicesData, PutDoctorServicesResponse, DeleteDoctorServicesByIdResponse, GetDoctorRatingsData, GetDoctorRatingsResponse, GetDoctorByIdResponse, GetDoctorByIdHoursResponse, GetDoctorByIdHoursExceptionsData, GetDoctorByIdHoursExceptionsResponse, GetDoctorByIdTimeslotsData, GetDoctorByIdTimeslotsResponse, GetDoctorByIdServicesData, GetDoctorByIdServicesResponse, GetDoctorByIdAddressesData, GetDoctorByIdAddressesResponse, GetDoctorByIdContactsData, GetDoctorByIdContactsResponse, GetDoctorByIdRatingsData, GetDoctorByIdRatingsResponse, GetDoctorSearchData, GetDoctorSearchResponse, GetDataFocusResponse, GetDataCityResponse, GetDataEnumByNameByLocaleResponse } from './types.gen';
+import type { GetByUserLoginResponse, PostByUserLoginData, PostByUserLoginResponse, PutByUserLoginData, PutByUserLoginResponse, PostPatientRegisterData, PostPatientRegisterResponse, PostDoctorRegisterData, PostDoctorRegisterResponse, GetByUserContactsData, GetByUserContactsResponse, PostByUserContactsData, PostByUserContactsResponse, PutByUserContactsData, PutByUserContactsResponse, DeleteByUserContactsByIdResponse, GetByUserAddressesData, GetByUserAddressesResponse, PostByUserAddressesData, PostByUserAddressesResponse, PutByUserAddressesData, PutByUserAddressesResponse, DeleteByUserAddressesByIdResponse, GetPatientResponse, PutPatientData, PutPatientResponse, PostPatientDeleteData, PostPatientDeleteResponse, GetPatientAppointmentsData, GetPatientAppointmentsResponse, PostPatientAppointmentsData, PostPatientAppointmentsResponse, GetPatientAppointmentsByIdResponse, DeletePatientAppointmentsByIdResponse, GetPatientRatingsData, GetPatientRatingsResponse, GetPatientRatingsByIdResponse, GetPatientLikesData, GetPatientLikesResponse, PostPatientLikesByDoctorIdResponse, DeletePatientLikesByDoctorIdResponse, PostGuestAppointmentsData, PostGuestAppointmentsResponse, GetDoctorResponse, PutDoctorData, PutDoctorResponse, PostDoctorDeleteData, PostDoctorDeleteResponse, GetDoctorHoursResponse, PostDoctorHoursData, PostDoctorHoursResponse, PutDoctorHoursData, PutDoctorHoursResponse, PostDoctorHoursDeleteData, PostDoctorHoursDeleteResponse, GetDoctorHoursExceptionsData, GetDoctorHoursExceptionsResponse, PostDoctorHoursExceptionsData, PostDoctorHoursExceptionsResponse, PutDoctorHoursExceptionsData, PutDoctorHoursExceptionsResponse, DeleteDoctorHoursExceptionsByIdResponse, GetDoctorAppointmentsData, GetDoctorAppointmentsResponse, PutDoctorAppointmentsData, PutDoctorAppointmentsResponse, PostDoctorAppointmentsDeleteData, PostDoctorAppointmentsDeleteResponse, GetDoctorServicesData, GetDoctorServicesResponse, PostDoctorServicesData, PostDoctorServicesResponse, PutDoctorServicesData, PutDoctorServicesResponse, DeleteDoctorServicesByIdResponse, GetDoctorRatingsData, GetDoctorRatingsResponse, GetDoctorByIdResponse, GetDoctorByIdHoursResponse, GetDoctorByIdHoursExceptionsData, GetDoctorByIdHoursExceptionsResponse, GetDoctorByIdTimeslotsData, GetDoctorByIdTimeslotsResponse, GetDoctorByIdServicesData, GetDoctorByIdServicesResponse, GetDoctorByIdAddressesData, GetDoctorByIdAddressesResponse, GetDoctorByIdContactsData, GetDoctorByIdContactsResponse, GetDoctorByIdRatingsData, GetDoctorByIdRatingsResponse, GetDoctorSearchData, GetDoctorSearchResponse, GetDataFocusResponse, GetDataCityResponse, GetUserByUserIdProfilePictureResponse, PostUserByUserIdProfilePictureData, PostUserByUserIdProfilePictureResponse, DeleteUserByUserIdProfilePictureResponse, GetDataEnumByNameByLocaleResponse } from './types.gen';
 
 export class AuthService {
     /**
@@ -877,8 +877,6 @@ export class DoctorService {
     
     /**
      * Creates opening hours for doctor
-     * **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
-     *
      * @param data The data for the request.
      * @param data.requestBody
      * @returns unknown Successfuly created opening hours
@@ -1033,7 +1031,7 @@ export class DoctorService {
      * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-     * @param data.service Fetch only appointments that have this service id
+     * @param data.service Fetch only appointments that have this service name
      * @returns unknown Returns requested appointments
      * @throws ApiError
      */
@@ -1271,7 +1269,7 @@ export class DoctorService {
      * Fetches currently occupied timeslots of doctor with id `id` on given date
      * @param data The data for the request.
      * @param data.date Returns only elements that have startTime on this date
-     * @returns unknown Returns requested timeslots
+     * @returns string Returns requested timeslots
      * @throws ApiError
      */
     public static getDoctorByIdTimeslots(data: GetDoctorByIdTimeslotsData): CancelablePromise<GetDoctorByIdTimeslotsResponse> {
@@ -1370,8 +1368,6 @@ export class DoctorService {
      * @param data The data for the request.
      * @param data.order Sort order
      * @param data.sort Sort by this field, default is createdAt descending
-     * @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-     * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
      * @returns unknown Returns requested ratings
@@ -1384,8 +1380,6 @@ export class DoctorService {
             query: {
                 order: data.order,
                 sort: data.sort,
-                date: data.date,
-                divide: data.divide,
                 page: data.page,
                 limit: data.limit
             },
@@ -1410,7 +1404,7 @@ export class DoctorService {
      * @param data.zip Zip code in doctor's address info
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-     * @returns unknown Returns requested doctors with their main address
+     * @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
      * @throws ApiError
      */
     public static getDoctorSearch(data: GetDoctorSearchData = {}): CancelablePromise<GetDoctorSearchResponse> {
@@ -1731,8 +1725,6 @@ export class DoctorPrivateService {
     
     /**
      * Creates opening hours for doctor
-     * **NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead
-     *
      * @param data The data for the request.
      * @param data.requestBody
      * @returns unknown Successfuly created opening hours
@@ -1887,7 +1879,7 @@ export class DoctorPrivateService {
      * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-     * @param data.service Fetch only appointments that have this service id
+     * @param data.service Fetch only appointments that have this service name
      * @returns unknown Returns requested appointments
      * @throws ApiError
      */
@@ -2184,7 +2176,7 @@ export class AppointmentService {
      * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-     * @param data.service Fetch only appointments that have this service id
+     * @param data.service Fetch only appointments that have this service name
      * @returns unknown Returns requested appointments
      * @throws ApiError
      */
@@ -2391,7 +2383,7 @@ export class DoctorPublicService {
      * Fetches currently occupied timeslots of doctor with id `id` on given date
      * @param data The data for the request.
      * @param data.date Returns only elements that have startTime on this date
-     * @returns unknown Returns requested timeslots
+     * @returns string Returns requested timeslots
      * @throws ApiError
      */
     public static getDoctorByIdTimeslots(data: GetDoctorByIdTimeslotsData): CancelablePromise<GetDoctorByIdTimeslotsResponse> {
@@ -2490,8 +2482,6 @@ export class DoctorPublicService {
      * @param data The data for the request.
      * @param data.order Sort order
      * @param data.sort Sort by this field, default is createdAt descending
-     * @param data.date Either returns only elements on this date or can be paired with `before` or `after`
-     * @param data.divide Returns only elements `before` or `after` set date, usage without date does not alter results
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
      * @returns unknown Returns requested ratings
@@ -2504,8 +2494,6 @@ export class DoctorPublicService {
             query: {
                 order: data.order,
                 sort: data.sort,
-                date: data.date,
-                divide: data.divide,
                 page: data.page,
                 limit: data.limit
             },
@@ -2563,7 +2551,7 @@ export class SearchService {
      * @param data.zip Zip code in doctor's address info
      * @param data.page Which page should be fetched, first page is used if out of range or not supplied
      * @param data.limit Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
-     * @returns unknown Returns requested doctors with their main address
+     * @returns unknown Returns requested doctors with their main address (or whichever is the first if main one does not exist)
      * @throws ApiError
      */
     public static getDoctorSearch(data: GetDoctorSearchData = {}): CancelablePromise<GetDoctorSearchResponse> {
@@ -2585,6 +2573,60 @@ export class SearchService {
             },
             errors: {
                 400: 'Bad request'
+            }
+        });
+    }
+    
+}
+
+export class CdnService {
+    /**
+     * Fetch profile picture of user
+     * @returns string Returns profile picture data
+     * @throws ApiError
+     */
+    public static getUserByUserIdProfilePicture(): CancelablePromise<GetUserByUserIdProfilePictureResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/user/{userId}/profile-picture',
+            errors: {
+                400: 'Bad request'
+            }
+        });
+    }
+    
+    /**
+     * Upload profile picture for user
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns unknown Profile picture successfuly uploaded
+     * @throws ApiError
+     */
+    public static postUserByUserIdProfilePicture(data: PostUserByUserIdProfilePictureData): CancelablePromise<PostUserByUserIdProfilePictureResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/user/{userId}/profile-picture',
+            body: data.requestBody,
+            mediaType: 'application/octet-stream',
+            errors: {
+                400: 'Bad request',
+                401: 'Did not receive session Id, could not authenticate user'
+            }
+        });
+    }
+    
+    /**
+     * Delete profile picture for user
+     * @returns unknown Profile picture successfuly deleted
+     * @throws ApiError
+     */
+    public static deleteUserByUserIdProfilePicture(): CancelablePromise<DeleteUserByUserIdProfilePictureResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/user/{userId}/profile-picture',
+            errors: {
+                400: 'Bad request',
+                401: 'Did not receive session Id, could not authenticate user'
             }
         });
     }

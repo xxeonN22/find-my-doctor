@@ -25,17 +25,32 @@
                   "schema": {
                     "allOf": [
                       {
-                        "type": "object",
-                        "properties": {
-                          "username": {
-                            "type": "string"
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "username": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "username"
+                            ]
                           }
-                        }
+                        ]
                       },
                       {
                         "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "number"
+                          }
+                        },
                         "required": [
-                          "username"
+                          "userId"
                         ]
                       }
                     ]
@@ -1280,21 +1295,35 @@
                       {
                         "allOf": [
                           {
-                            "type": "object",
-                            "properties": {
-                              "name": {
-                                "type": "string"
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "surname": {
+                                    "type": "string"
+                                  }
+                                }
                               },
-                              "surname": {
-                                "type": "string"
+                              {
+                                "type": "object",
+                                "required": [
+                                  "name",
+                                  "surname"
+                                ]
                               }
-                            }
+                            ]
                           }
                         ]
                       },
                       {
                         "type": "object",
                         "properties": {
+                          "userId": {
+                            "type": "number"
+                          },
                           "login": {
                             "type": "object",
                             "properties": {
@@ -1308,7 +1337,7 @@
                           }
                         },
                         "required": [
-                          "login"
+                          "userId"
                         ]
                       }
                     ]
@@ -2906,6 +2935,47 @@
                                 "doctor": {
                                   "type": "object",
                                   "properties": {
+                                    "user": {
+                                      "type": "object",
+                                      "properties": {
+                                        "address": {
+                                          "allOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "state": {
+                                                  "type": "string"
+                                                },
+                                                "city": {
+                                                  "type": "string"
+                                                },
+                                                "street": {
+                                                  "type": "string"
+                                                },
+                                                "zip": {
+                                                  "type": "string"
+                                                },
+                                                "isMain": {
+                                                  "type": "boolean"
+                                                },
+                                                "info": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "object",
+                                              "required": [
+                                                "state",
+                                                "city",
+                                                "street",
+                                                "zip"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    },
                                     "stats": {
                                       "type": "object",
                                       "properties": {
@@ -3083,6 +3153,47 @@
                           "doctor": {
                             "type": "object",
                             "properties": {
+                              "user": {
+                                "type": "object",
+                                "properties": {
+                                  "address": {
+                                    "allOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "state": {
+                                            "type": "string"
+                                          },
+                                          "city": {
+                                            "type": "string"
+                                          },
+                                          "street": {
+                                            "type": "string"
+                                          },
+                                          "zip": {
+                                            "type": "string"
+                                          },
+                                          "isMain": {
+                                            "type": "boolean"
+                                          },
+                                          "info": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "state",
+                                          "city",
+                                          "street",
+                                          "zip"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
                               "stats": {
                                 "type": "object",
                                 "properties": {
@@ -3867,6 +3978,17 @@
                             ]
                           }
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "userId"
+                        ]
                       }
                     ]
                   }
@@ -3897,25 +4019,15 @@
                     "doctor": {
                       "allOf": [
                         {
-                          "allOf": [
-                            {
-                              "type": "object",
-                              "properties": {
-                                "degreeBefore": {
-                                  "type": "string"
-                                },
-                                "degreeAfter": {
-                                  "type": "string"
-                                }
-                              }
+                          "type": "object",
+                          "properties": {
+                            "degreeBefore": {
+                              "type": "string"
                             },
-                            {
-                              "type": "object",
-                              "required": [
-                                "degreeBefore"
-                              ]
+                            "degreeAfter": {
+                              "type": "string"
                             }
-                          ]
+                          }
                         },
                         {
                           "type": "object",
@@ -4175,7 +4287,6 @@
         },
         "post": {
           "summary": "Creates opening hours for doctor",
-          "description": "**NOTE** If there is a collision in days, the opening hours for those days will be overwritten instead\n",
           "tags": [
             "doctor",
             "doctor-private"
@@ -4216,17 +4327,28 @@
                         ]
                       },
                       {
-                        "type": "object",
-                        "properties": {
-                          "from": {
-                            "type": "string",
-                            "format": "date-time"
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "to": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
                           },
-                          "to": {
-                            "type": "string",
-                            "format": "date-time"
+                          {
+                            "type": "object",
+                            "required": [
+                              "from",
+                              "to"
+                            ]
                           }
-                        }
+                        ]
                       }
                     ]
                   }
@@ -4764,28 +4886,56 @@
                         {
                           "allOf": [
                             {
-                              "type": "object",
-                              "properties": {
-                                "from": {
-                                  "type": "string",
-                                  "format": "date-time"
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  }
                                 },
-                                "to": {
-                                  "type": "string",
-                                  "format": "date-time"
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "date": {
+                                      "type": "string",
+                                      "format": "date"
+                                    }
+                                  },
+                                  "required": [
+                                    "date"
+                                  ]
                                 }
-                              }
+                              ]
                             },
                             {
-                              "type": "object",
-                              "properties": {
-                                "date": {
-                                  "type": "string",
-                                  "format": "date"
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ]
                                 }
-                              },
-                              "required": [
-                                "date"
                               ]
                             }
                           ]
@@ -4887,28 +5037,56 @@
                         {
                           "allOf": [
                             {
-                              "type": "object",
-                              "properties": {
-                                "from": {
-                                  "type": "string",
-                                  "format": "date-time"
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  }
                                 },
-                                "to": {
-                                  "type": "string",
-                                  "format": "date-time"
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "date": {
+                                      "type": "string",
+                                      "format": "date"
+                                    }
+                                  },
+                                  "required": [
+                                    "date"
+                                  ]
                                 }
-                              }
+                              ]
                             },
                             {
-                              "type": "object",
-                              "properties": {
-                                "date": {
-                                  "type": "string",
-                                  "format": "date"
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ]
                                 }
-                              },
-                              "required": [
-                                "date"
                               ]
                             }
                           ]
@@ -5030,7 +5208,7 @@
             {
               "in": "query",
               "name": "service",
-              "description": "Fetch only appointments that have this service id",
+              "description": "Fetch only appointments that have this service name",
               "schema": {
                 "type": "number"
               }
@@ -6301,17 +6479,28 @@
                           ]
                         },
                         {
-                          "type": "object",
-                          "properties": {
-                            "from": {
-                              "type": "string",
-                              "format": "date-time"
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                }
+                              }
                             },
-                            "to": {
-                              "type": "string",
-                              "format": "date-time"
+                            {
+                              "type": "object",
+                              "required": [
+                                "from",
+                                "to"
+                              ]
                             }
-                          }
+                          ]
                         }
                       ]
                     }
@@ -6380,26 +6569,69 @@
                             {
                               "type": "object",
                               "properties": {
-                                "from": {
-                                  "type": "string",
-                                  "format": "date-time"
-                                },
-                                "to": {
-                                  "type": "string",
-                                  "format": "date-time"
-                                }
-                              }
-                            },
-                            {
-                              "type": "object",
-                              "properties": {
-                                "date": {
-                                  "type": "string",
-                                  "format": "date"
+                                "id": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
-                                "date"
+                                "id"
+                              ]
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "allOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        "to": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "date": {
+                                          "type": "string",
+                                          "format": "date"
+                                        }
+                                      },
+                                      "required": [
+                                        "date"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "allOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        "to": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "object",
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ]
+                                    }
+                                  ]
+                                }
                               ]
                             }
                           ]
@@ -6472,28 +6704,8 @@
                   "schema": {
                     "type": "array",
                     "items": {
-                      "allOf": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "startTime": {
-                              "type": "string",
-                              "format": "date-time"
-                            },
-                            "endTime": {
-                              "type": "string",
-                              "format": "date-time"
-                            }
-                          }
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "startTime",
-                            "endTime"
-                          ]
-                        }
-                      ]
+                      "type": "string",
+                      "format": "date-time"
                     }
                   }
                 }
@@ -6969,26 +7181,6 @@
             },
             {
               "in": "query",
-              "name": "date",
-              "description": "Either returns only elements on this date or can be paired with `before` or `after`",
-              "schema": {
-                "type": "string"
-              }
-            },
-            {
-              "in": "query",
-              "name": "divide",
-              "description": "Returns only elements `before` or `after` set date, usage without date does not alter results",
-              "schema": {
-                "type": "string",
-                "enum": [
-                  "before",
-                  "after"
-                ]
-              }
-            },
-            {
-              "in": "query",
               "name": "page",
               "description": "Which page should be fetched, first page is used if out of range or not supplied",
               "schema": {
@@ -7248,7 +7440,7 @@
           ],
           "responses": {
             "200": {
-              "description": "Returns requested doctors with their main address",
+              "description": "Returns requested doctors with their main address (or whichever is the first if main one does not exist)",
               "content": {
                 "application/json": {
                   "schema": {
@@ -7369,7 +7561,10 @@
                                     "rating": {
                                       "type": "number"
                                     }
-                                  }
+                                  },
+                                  "required": [
+                                    "rating"
+                                  ]
                                 },
                                 "like": {
                                   "type": "boolean"
@@ -7418,6 +7613,75 @@
             },
             "400": {
               "description": "Bad request"
+            }
+          }
+        }
+      },
+      "/user/{userId}/profile-picture": {
+        "get": {
+          "summary": "Fetch profile picture of user",
+          "tags": [
+            "cdn"
+          ],
+          "responses": {
+            "200": {
+              "description": "Returns profile picture data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "string",
+                    "format": "url"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request"
+            }
+          }
+        },
+        "post": {
+          "summary": "Upload profile picture for user",
+          "tags": [
+            "cdn"
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Profile picture successfuly uploaded"
+            },
+            "400": {
+              "description": "Bad request"
+            },
+            "401": {
+              "description": "Did not receive session Id, could not authenticate user"
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete profile picture for user",
+          "tags": [
+            "cdn"
+          ],
+          "responses": {
+            "200": {
+              "description": "Profile picture successfuly deleted"
+            },
+            "400": {
+              "description": "Bad request"
+            },
+            "401": {
+              "description": "Did not receive session Id, could not authenticate user"
             }
           }
         }
