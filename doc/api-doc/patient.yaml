@@ -600,6 +600,12 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
   likes/doctorId:
+    parameters:
+    - in: path
+      name: doctorId
+      required: true
+      schema:
+        type: integer
     post:
       summary: Adds doctor to liked
       tags:
@@ -658,7 +664,7 @@ paths:
   likes/id:
     parameters:
     - in: path
-      name: id
+      name: doctorId
       required: true
       schema:
         type: integer
