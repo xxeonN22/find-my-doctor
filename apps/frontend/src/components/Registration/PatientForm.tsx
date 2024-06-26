@@ -5,11 +5,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import isEmail from "validator/lib/isEmail";
 import isMobilePhone from "validator/lib/isMobilePhone";
 
+import { CaretLeftIcon } from "@radix-ui/react-icons";
 import { Card } from "@/components/ui/card";
-import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
-import InputPassword from "@/components/Input/InputPassword";
+import DataInputField from "@/components/DataInputField/DataInputField";
+import PasswordInput from "@/components/PasswordInput/PasswordInput";
+import { useToast } from "@/components/ui/use-toast";
 
 const formSchema = z
   .object({
@@ -43,12 +45,16 @@ const formSchema = z
     path: ["passwordConfirm"],
   });
 
+type FormData = z.infer<typeof formSchema>;
+
 interface PatientFormProps {
   setSelectedRole: Dispatch<SetStateAction<boolean>>;
 }
 
 function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
-  const form = useForm<z.infer<typeof formSchema>>({
+  const { toast } = useToast();
+
+  const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
@@ -63,9 +69,7 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
     },
   });
 
-  const inputStyleClass = "w-[365px] sm:w-60 border-gray-300";
-
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  const onSubmit = (values: FormData) => {
     const BErequestBody = {
       login: { username: values.username, password: values.password },
       user: { name: values.name, surname: values.surname },
@@ -74,141 +78,49 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
         { kind: "EMAIL", contact: values.email, description: values.emailDescription },
       ],
     };
+    // eslint-disable-next-line no-console
+    toast({
+      title: "Registrácia prebehla úspešne",
+    });
     return BErequestBody;
   };
 
   return (
     <Card className="max-w-2xl min-w-min p-10 flex flex-col items-center gap-5 ml-auto mr-auto mt-10 mb-10 border-gray-300">
       <h1 className="text-xl font-semibold">Registrácia pacienta</h1>
-      <h2 className="font-semibold text-gray-300">Osobné údaje</h2>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <div className="sm:grid sm:grid-cols-2 gap-5 row-gap-2 justify-items-center">
-            <FormField
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Meno</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="surname"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Priezvisko</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="emailDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>poznámka k emailu</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="contact"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Kontakt</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="contactDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Poznámka ku kontaktu</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="username"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Prihlasovacie meno</FormLabel>
-                  <FormControl>
-                    <Input className={inputStyleClass} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Heslo</FormLabel>
-                  <FormControl>
-                    <div className="flex items-center">
-                      <InputPassword className={inputStyleClass} field={field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              name="passwordConfirm"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Potvrdenie hesla</FormLabel>
-                  <FormControl>
-                    <div className="flex items-center">
-                      <InputPassword className={inputStyleClass} field={field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-          <h3 className="w-[390px] sm:w-[500px] text-center">
-            Vytvorenim uctu davate zaroven suhlas so vseobecnymi obchodnymi podmienkami.
-          </h3>
-          <div className="flex w-2xl gap-10 sm:gap-48">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col gap-5 sm:grid sm:grid-cols-2 w-full mt-10"
+        >
+          <DataInputField form={form} name="name" label="Meno" placeholder="Prihlasovacie meno..." />
+          <DataInputField form={form} name="surname" label="Priezvisko" placeholder="Prihlasovacie meno..." />
+          <DataInputField form={form} name="contact" label="Telefonne číslo" placeholder="Prihlasovacie meno..." />
+          <DataInputField
+            form={form}
+            name="contactDescription"
+            label="Popis kontaktu"
+            placeholder="Prihlasovacie meno..."
+          />
+          <DataInputField form={form} name="email" label="Email" placeholder="Prihlasovacie meno..." />
+          <DataInputField
+            form={form}
+            name="emailDescription"
+            label="Popis emailu"
+            placeholder="Prihlasovacie meno..."
+          />
+          <DataInputField form={form} name="username" label="Prihlasovacie meno" placeholder="Prihlasovacie meno..." />
+          <PasswordInput<FormData> form={form} name="password" label="Heslo" placeholder="Heslo..." />
+          <PasswordInput<FormData>
+            form={form}
+            name="passwordConfirm"
+            label="Zopakujte heslo"
+            placeholder="Zopakujte heslo..."
+          />
+          <p className="col-span-2 text-center text-sm my-4">
+            Vytvorením účtu dávate zároveň súhlas so všeobecnými obchodnými podmienkami.
+          </p>
+          <div className="col-span-2 flex justify-between">
             <Button
               className="w-40"
               onClick={(e) => {
@@ -216,9 +128,9 @@ function PatientForm({ setSelectedRole }: PatientFormProps): React.JSX.Element {
                 setSelectedRole(false);
               }}
             >
+              <CaretLeftIcon />
               Späť na výber
             </Button>
-
             <Button className="w-40" type="submit">
               Dokončiť registráciu
             </Button>
