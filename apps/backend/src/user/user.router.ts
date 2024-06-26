@@ -1,9 +1,19 @@
 import { Router } from "express";
+import multer from "multer";
+import { profilePictureController } from "./profilePicture/controllers/profilePicture.controller";
 import { userLoginController } from "./login/controllers/login.controller";
 import { userAddressController } from "./address/controllers/address.controller";
 import { userContactController } from "./contact/controllers/contact.controller";
 
 export const UserRouter = Router();
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
+
+UserRouter.post("/user/:userId/profile-picture", upload.single("file"), profilePictureController.uploadProfilePicture);
+UserRouter.post("/user/:userId/profile-picture", profilePictureController.uploadProfilePicture);
+UserRouter.get("/user/:userId/profile-picture", profilePictureController.getProfilePictureUrl);
+UserRouter.delete("/user/:userId/profile-picture", profilePictureController.deleteProfilePicture);
 
 UserRouter.get("/:user/login", userLoginController.userRead);
 UserRouter.post("/:user/login", userLoginController.userLogin);
