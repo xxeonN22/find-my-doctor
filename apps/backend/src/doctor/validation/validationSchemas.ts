@@ -220,6 +220,7 @@ export const readTimeslotsRequestSchema = z.object({
   }),
   query: z.object({
     date: z.coerce.date(),
+    serviceId: z.coerce.number(),
   }),
 });
 
