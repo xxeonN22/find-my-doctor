@@ -28,7 +28,6 @@ import { buildAppointmentsDelete } from "@/doctor/utils/utils";
 import { doctorServicesRepository } from "@/doctor/services/repositories";
 import { doctorHoursRepository } from "@/doctor/hours/repositories";
 import { ReadFilter } from "@/doctor/hours/repositories/types/data";
-import { TimeslotResponse } from "./types/data";
 
 const readAppointments = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -88,13 +87,8 @@ const readAppointments = async (req: Request, res: Response) => {
   });
 };
 
-const splitIntervalByDuration = (
-  startTime: Date,
-  endTime: Date,
-  date: Date,
-  durationMinutes: number,
-): TimeslotResponse[] => {
-  const intervals: TimeslotResponse[] = [];
+const splitIntervalByDuration = (startTime: Date, endTime: Date, date: Date, durationMinutes: number): Date[] => {
+  const intervals: Date[] = [];
   const startDate = new Date(date);
   startDate.setHours(startTime.getUTCHours() + 2, startTime.getMinutes(), 0, 0);
 
@@ -105,12 +99,7 @@ const splitIntervalByDuration = (
 
   while (currentStartTime < endDate) {
     const currentEndTime = new Date(currentStartTime.getTime() + durationMinutes * 60000);
-    if (currentEndTime > endDate) {
-      intervals.push({ startTime: currentStartTime, endTime: endDate });
-      break;
-    } else {
-      intervals.push({ startTime: currentStartTime, endTime: currentEndTime });
-    }
+    intervals.push(currentStartTime);
     currentStartTime = currentEndTime;
   }
   return intervals;
