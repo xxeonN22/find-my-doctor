@@ -8,6 +8,7 @@ import {
   checkPagination,
   deleteProps,
   handleRepositoryErrors,
+  keepProps,
   parseRequest,
 } from "@/utils/utils";
 import { doctorRatingsRepository } from "../repositories";
@@ -18,6 +19,19 @@ import {
 } from "@/doctor/validation/validationSchemas";
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
+import { RatingResult } from "../repositories/types/data";
+import { RatingsResponse } from "./types/data";
+
+const buildResult = (ratings: RatingResult[]): RatingsResponse =>
+  ratings.map((rating) => {
+    const ratingClone = structuredClone(rating);
+    deleteProps(ratingClone, ["doctorId", "patientId"]);
+    keepProps(ratingClone.patient, ["user"]);
+    keepProps(ratingClone.patient.user, ["name", "surname"]);
+    ratingClone.text = ratingClone.text ?? "";
+
+    return ratingClone;
+  });
 
 const readRatings = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -58,12 +72,10 @@ const readRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  ratings.value.forEach((rating) => {
-    deleteProps(rating, ["doctorId", "patientId"]);
-  });
+  const result = buildResult(ratings.value);
 
   res.status(200).send({
-    ratings: ratings.value,
+    ratings: result,
     pagination: resultPagination,
   });
 };
@@ -95,12 +107,10 @@ const readRatingsByDoctorId = async (req: Request, res: Response) => {
     return;
   }
 
-  ratings.value.forEach((rating) => {
-    deleteProps(rating, ["doctorId", "patientId"]);
-  });
+  const result = buildResult(ratings.value);
 
   res.status(200).send({
-    ratings: ratings.value,
+    ratings: result,
     pagination: resultPagination,
   });
 };

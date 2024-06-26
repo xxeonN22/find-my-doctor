@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { DoctorService } from "@prisma/client";
 import {
   CredentialsError,
   NotFoundError,
@@ -20,6 +21,15 @@ import {
 } from "@/doctor/validation/validationSchemas";
 import { buildSortByServices } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
+import { ServiceResponse } from "./types/data";
+
+const buildResult = (services: DoctorService[]): ServiceResponse =>
+  services.map((service) => {
+    const serviceClone = structuredClone(service);
+    deleteProps(serviceClone, ["doctorId", "deletedAt"]);
+    serviceClone.description = service.description ?? "";
+    return serviceClone;
+  });
 
 const createServices = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -50,11 +60,9 @@ const createServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
-  res.status(201).send(services.value);
+  res.status(201).send(result);
 };
 
 const readServices = async (req: Request, res: Response) => {
@@ -96,12 +104,10 @@ const readServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
   res.status(200).send({
-    services: services.value,
+    services: result,
     pagination: resultPagination,
   });
 };
@@ -133,12 +139,10 @@ const readServicesPublic = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
   res.status(200).send({
-    services: services.value,
+    services: result,
     pagination: resultPagination,
   });
 };
@@ -180,11 +184,9 @@ const updateServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
-  res.status(200).send(services.value);
+  res.status(200).send(result);
 };
 
 const deleteService = async (req: Request, res: Response) => {
