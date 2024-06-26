@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { UserType } from "@prisma/client";
+import { Day, UserType } from "@prisma/client";
 import {
   CredentialsError,
   NotFoundError,
@@ -22,10 +22,13 @@ import {
   readTimeslotsRequestSchema,
   updateAppointmentsRequestSchema,
 } from "@/doctor/validation/validationSchemas";
-import { AppointmentFilter, TimeslotFilter } from "../repositories/types/data";
+import { AppointmentFilter } from "../repositories/types/data";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
-import { SortOrder } from "@/types/enum";
 import { buildAppointmentsDelete } from "@/doctor/utils/utils";
+import { doctorServicesRepository } from "@/doctor/services/repositories";
+import { doctorHoursRepository } from "@/doctor/hours/repositories";
+import { ReadFilter } from "@/doctor/hours/repositories/types/data";
+import { TimeslotResponse } from "./types/data";
 
 const readAppointments = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -85,6 +88,44 @@ const readAppointments = async (req: Request, res: Response) => {
   });
 };
 
+const splitIntervalByDuration = (
+  startTime: Date,
+  endTime: Date,
+  date: Date,
+  durationMinutes: number,
+): TimeslotResponse[] => {
+  const intervals: TimeslotResponse[] = [];
+  const startDate = new Date(date);
+  startDate.setHours(startTime.getHours(), startTime.getMinutes(), 0, 0);
+
+  const endDate = new Date(date);
+  endDate.setHours(endTime.getHours(), endTime.getMinutes(), 0, 0);
+
+  let currentStartTime = new Date(startDate);
+
+  while (currentStartTime < endDate) {
+    const currentEndTime = new Date(currentStartTime.getTime() + durationMinutes * 60000);
+    if (currentEndTime > endDate) {
+      intervals.push({ startTime: currentStartTime, endTime: endDate });
+      break;
+    } else {
+      intervals.push({ startTime: currentStartTime, endTime: currentEndTime });
+    }
+    currentStartTime = currentEndTime;
+  }
+  return intervals;
+};
+
+const dayOfWeekMap: { [key: number]: Day } = {
+  0: Day.Nedela,
+  1: Day.Pondelok,
+  2: Day.Utorok,
+  3: Day.Streda,
+  4: Day.Stvrtok,
+  5: Day.Piatok,
+  6: Day.Sobota,
+};
+
 const readTimeslots = async (req: Request, res: Response) => {
   const request = await parseRequest(readTimeslotsRequestSchema, req, res);
   if (request === null) {
@@ -99,32 +140,33 @@ const readTimeslots = async (req: Request, res: Response) => {
     return;
   }
 
-  const filter: TimeslotFilter = {
-    doctorId,
-    ...buildTimeFilter(request.query),
-    deletedAt: null,
-  };
-
-  const readPagination = buildReadPagination({});
-
-  const params = {
-    sort: {
-      orderBy: {
-        startTime: SortOrder.asc,
-      },
-    },
-    pagination: calculatePagination(readPagination),
-  };
-
-  const timeslots = await doctorAppointmentsRepository.readMany(filter, params);
-  if (timeslots.isErr) {
-    handleRepositoryErrors(timeslots.error, res);
+  const service = await doctorServicesRepository.read(request.query.serviceId);
+  if (service.isErr) {
+    handleRepositoryErrors(service.error, res);
     return;
   }
 
-  timeslots.value.forEach((timeslot) => {
-    keepProps(timeslot, ["starTime", "endTime"]);
-  });
+  const hoursFilter: ReadFilter = {
+    doctorId,
+  };
+  const openingHours = await doctorHoursRepository.readMany(hoursFilter);
+  if (openingHours.isErr) {
+    handleRepositoryErrors(openingHours.error, res);
+    return;
+  }
+  const weekday = dayOfWeekMap[request.query.date.getDay()];
+  const hours = openingHours.value.filter((h) => h.day === weekday);
+
+  if (hours.length === 0 || hours.at(0)?.from === undefined || hours.at(0)?.to! === undefined) {
+    res.status(404).send("no openning hours for given doctor");
+  }
+
+  const timeslots = splitIntervalByDuration(
+    hours.at(0)?.from!,
+    hours.at(0)?.to!,
+    request.query.date,
+    service.value.duration,
+  );
 
   res.status(200).send(timeslots);
 };
