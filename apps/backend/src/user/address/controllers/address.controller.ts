@@ -13,11 +13,11 @@ import {
 import { AddressCreate, AddressFilter } from "../repositories/types/data";
 import {
   createAddressRequestSchema,
-  deleteRequestSchema,
   readAddressRequestSchema,
   updateAddressRequestSchema,
 } from "@/user/validation/validationSchemas";
 import { SortOrder } from "@/types/enum";
+import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
 const createAddresses = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -125,19 +125,19 @@ const updateAddresses = async (req: Request, res: Response) => {
   res.status(200).send(addresses.value);
 };
 
-const deleteAddresses = async (req: Request, res: Response) => {
+const deleteAddress = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
 
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const hours = await userAddressRepository.removeMany(request.body, user.id);
+  const hours = await userAddressRepository.remove(request.params.id, user.id);
   if (hours.isErr) {
     handleRepositoryErrors(hours.error, res);
     return;
@@ -150,5 +150,5 @@ export const userAddressController = {
   createAddresses,
   readAddresses,
   updateAddresses,
-  deleteAddresses,
+  deleteAddress,
 };

@@ -23,7 +23,6 @@ export const createAppointmentRequestSchema = z.object({
       surname: z.string().min(1).max(255),
     }),
     startTime: z.coerce.date(),
-    endTime: z.coerce.date(),
     met: z.coerce.boolean().optional(),
     notes: z.string().min(3).max(255).optional(),
   }),

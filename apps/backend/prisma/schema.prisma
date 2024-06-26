@@ -41,7 +41,7 @@ model Contact {
 
     kind        ContactKind
     contact     String
-    description String?
+    description String?      @default("")
 
     userId Int
     user   User @relation(fields: [userId], references: [id])
@@ -66,7 +66,7 @@ model Address {
     street String
     zip    String
     isMain Boolean @default(false)
-    info   String?
+    info   String?  @default("")
 
     userId Int
     user   User @relation(fields: [userId], references: [id])
@@ -91,6 +91,8 @@ model LikedDoctor {
     patientId Int
     patient   Patient @relation(fields: [patientId], references: [id])
 
+    createdAt DateTime @default(now())
+
     @@unique([doctorId, patientId])
 }
 
@@ -98,7 +100,7 @@ model Doctor {
     id Int @id @default(autoincrement())
 
     degreeBefore String
-    degreeAfter  String?
+    degreeAfter  String? @default("")
 
     focus String
 
@@ -119,7 +121,7 @@ model DoctorService {
 
     serviceName String
     duration    Int
-    description String?
+    description String?        @default("")
     appointment Appointment[]
 
     createdAt DateTime  @default(now())
@@ -145,7 +147,7 @@ model Rating {
     id Int @id @default(autoincrement())
 
     rating Int
-    text   String?
+    text   String? @default("")
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -177,8 +179,6 @@ model OpeningHours {
 
     doctorId Int
     doctor   Doctor @relation(fields: [doctorId], references: [id])
-
-    @@unique([day, doctorId])
 }
 
 model OpeningHoursException {
@@ -199,7 +199,7 @@ model Appointment {
     endTime   DateTime
 
     met   Boolean
-    notes String?
+    notes String?  @default("")
 
     createdAt DateTime  @default(now())
     updatedAt DateTime  @updatedAt

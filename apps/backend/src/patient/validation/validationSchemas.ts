@@ -34,7 +34,7 @@ export const updatePatientRequestSchema = z.object({
     }),
     user: z
       .object({
-        name: z.string().min(1).max(255),
+        name: z.string().min(1).max(255).optional(),
         surname: z.string().min(1).max(255).optional(),
       })
       .optional(),
@@ -69,7 +69,6 @@ export const createAppointmentRequestSchema = z.object({
     doctorId: z.coerce.number().int().nonnegative(),
     serviceId: z.coerce.number().int().nonnegative(),
     startTime: z.coerce.date(),
-    endTime: z.coerce.date(),
     met: z.coerce.boolean().optional(),
     notes: z.string().min(3).max(255).optional(),
   }),
@@ -101,5 +100,22 @@ export const updateRatingRequestSchema = z.object({
   body: z.object({
     rating: z.coerce.number().int().nonnegative().max(5),
     text: z.string().min(5).max(65536).optional(),
+  }),
+});
+
+export const readLikedRequestSchema = z.object({
+  query: z.object({
+    ...sortOrderSchema,
+    sort: z.nativeEnum(SortByRating).optional(),
+    name: z.string().min(1).max(255).optional(),
+    surname: z.string().min(1).max(255).optional(),
+    focus: z.string().min(1).max(255).optional(),
+    ...paginationSchema,
+  }),
+});
+
+export const likedRequestSchema = z.object({
+  params: z.object({
+    doctorId: z.coerce.number().int().nonnegative(),
   }),
 });

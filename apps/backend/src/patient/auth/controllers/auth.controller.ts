@@ -15,6 +15,7 @@ import {
   registerPatientRequestSchema,
   updatePatientRequestSchema,
 } from "@/patient/validation/validationSchemas";
+import { ReadPatientResponse } from "./types/data";
 
 const registerPatient = async (req: Request, res: Response) => {
   const request = await parseRequest(registerPatientRequestSchema, req, res);
@@ -65,10 +66,18 @@ const readPatient = async (req: Request, res: Response) => {
     return;
   }
 
-  const result = {
+  const result: ReadPatientResponse = {
     name: patient.value.user.name,
     surname: patient.value.user.surname,
+    userId: patient.value.userId,
   };
+
+  if (patient.value.user.login) {
+    result.login = {
+      username: patient.value.user.login.username,
+    };
+  }
+
   res.status(200).send(result);
 };
 

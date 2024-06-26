@@ -5,7 +5,10 @@ import { PrismaPagination } from "@/utils/utils";
 
 export type HoursExcCreate = Omit<OpeningHoursException, "doctorId" | "id">;
 
-export type HoursExcId = HoursExcCreate & Id;
+export type HoursExcId = HoursExcCreate &
+  Id & {
+    doctorId: number;
+  };
 
 export type HoursExcUpdateMany = HoursExcId[];
 
@@ -18,7 +21,7 @@ export type HoursExcFilter =
   | {
       doctorId: number;
       date?: {
-        gt?: Date;
+        gte?: Date;
       };
     }
   | FilterByIds;

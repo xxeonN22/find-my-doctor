@@ -1,6 +1,6 @@
 import { createMany } from "./create";
 import { count, readMany } from "./read";
-import { removeMany } from "./remove";
+import { remove, removeMany } from "./remove";
 import { updateMany } from "./update";
 
 export const userContactRepository = {
@@ -9,4 +9,5 @@ export const userContactRepository = {
   count,
   updateMany,
   removeMany,
+  remove,
 };

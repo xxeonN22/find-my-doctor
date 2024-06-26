@@ -3,8 +3,16 @@ import { type ZodSchema, type ZodTypeDef } from "zod";
 import { fromZodError } from "zod-validation-error";
 import bcrypt from "bcrypt";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-import { UserType } from "@prisma/client";
-import { Pagination, ReadPaginated, CountCallback, Optional, PaginationParams } from "@/types/generic";
+import { Address, UserType } from "@prisma/client";
+import {
+  Pagination,
+  ReadPaginated,
+  CountCallback,
+  Optional,
+  PaginationParams,
+  FullnameSearch,
+  FullnameOptional,
+} from "@/types/generic";
 import { HashedPassword, PrismaSortByAppointment, SortByAppointmentParams, TimeFilterParams } from "@/types/data";
 import { userLoginRepository } from "@/user/login/repositories";
 import { DivideByDate, SortByAppointments, SortOrder } from "@/types/enum";
@@ -23,11 +31,13 @@ export class BadRequestError extends Error {}
 export const handleRepositoryErrors = (e: Error, res: Response): void => {
   if (e instanceof PrismaClientKnownRequestError) {
     switch (e.code) {
+      case "P2025":
       case "P2001":
         res.status(404).send();
         return;
       case "P2002":
       case "P2003":
+      case "P2004":
         res.status(409).send();
         return;
       default:
@@ -230,14 +240,14 @@ export const buildTimeFilter = (data: TimeFilterParams): StartTimeFilter => {
     if (data.divide === DivideByDate.BEFORE) {
       return {
         startTime: {
-          lt: data.date,
+          lte: data.date,
         },
       };
     }
 
     return {
       startTime: {
-        gt: data.date,
+        gte: data.date,
       },
     };
   }
@@ -245,8 +255,8 @@ export const buildTimeFilter = (data: TimeFilterParams): StartTimeFilter => {
   const timeDay = getStartEndOfDay(data.date);
   return {
     startTime: {
-      gt: timeDay.start,
-      lt: timeDay.end,
+      gte: timeDay.start,
+      lte: timeDay.end,
     },
   };
 };
@@ -282,6 +292,11 @@ export const buildSortByAppointment = (data: SortByAppointmentParams, userType: 
   };
 };
 
+export const buildFullnameSearch = (params: FullnameOptional): FullnameSearch => ({
+  name: params.name ? { contains: params.name, mode: "insensitive" } : undefined,
+  surname: params.surname ? { contains: params.surname, mode: "insensitive" } : undefined,
+});
+
 export const deleteProps = <T extends Object>(data: T, propsToDelete: string[]) => {
   Object.keys(data).forEach((prop) => {
     if (propsToDelete.includes(prop)) {
@@ -298,4 +313,13 @@ export const keepProps = <T extends Object>(data: T, propsToKeep: string[]) => {
       delete (data as { [key: string]: any })[prop];
     }
   });
+};
+
+export const getMainAddressOrFirst = (addresses: Address[]): Optional<Address> => {
+  if (addresses.length === 0) {
+    return undefined;
+  }
+
+  const mainAddress = addresses.find((address) => address.isMain === true);
+  return mainAddress ?? addresses[0];
 };

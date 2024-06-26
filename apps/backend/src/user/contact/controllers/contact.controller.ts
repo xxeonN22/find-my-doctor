@@ -11,13 +11,13 @@ import {
   parseRequest,
 } from "@/utils/utils";
 import {
-  deleteRequestSchema,
   createContactRequestSchema,
   readContactRequestSchema,
   updateContactRequestSchema,
 } from "@/user/validation/validationSchemas";
 import { ContactCreate } from "../repositories/types/data";
 import { SortOrder } from "@/types/enum";
+import { paramIdRequestSchema } from "@/doctor/validation/validationSchemas";
 
 const createContacts = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -122,19 +122,19 @@ const updateContacts = async (req: Request, res: Response) => {
   res.status(200).send(contacts.value);
 };
 
-const deleteContacts = async (req: Request, res: Response) => {
+const deleteContact = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
   if (!user) {
     handleRepositoryErrors(new CredentialsError("Could not authenticate user"), res);
     return;
   }
 
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const result = await userContactRepository.removeMany(request.body, user.id);
+  const result = await userContactRepository.remove(request.params.id, user.id);
   if (result.isErr) {
     handleRepositoryErrors(result.error, res);
     return;
@@ -147,5 +147,5 @@ export const userContactController = {
   createContacts,
   readContacts,
   updateContacts,
-  deleteContacts,
+  deleteContact,
 };

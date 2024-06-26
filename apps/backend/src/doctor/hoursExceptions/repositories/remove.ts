@@ -1,14 +1,13 @@
 import { Result } from "@badrap/result";
-import { GenericDeleteRequest, GenericResult } from "@/types/generic";
+import { GenericResult } from "@/types/generic";
 import prisma from "@/client";
 
-export const removeMany = async (data: GenericDeleteRequest): GenericResult => {
+export const remove = async (id: number, doctorId: number): GenericResult => {
   try {
     await prisma.openingHours.deleteMany({
       where: {
-        id: {
-          in: data.ids,
-        },
+        id,
+        doctorId,
       },
     });
 

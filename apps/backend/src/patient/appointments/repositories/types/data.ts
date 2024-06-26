@@ -36,7 +36,7 @@ export type AppointmentFilter = {
   patientId: number;
   startTime?: {
     gte?: Date;
-    lt?: Date;
+    lte?: Date;
   };
   deletedAt: null;
 } & FilterByIds &

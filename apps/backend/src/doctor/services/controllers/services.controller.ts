@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { DoctorService } from "@prisma/client";
 import {
   CredentialsError,
   NotFoundError,
@@ -13,13 +14,22 @@ import {
 import { doctorServicesRepository } from "../repositories";
 import {
   createServicesRequestSchema,
-  deleteRequestSchema,
+  paramIdRequestSchema,
   readServicesPubRequestSchema,
   readServicesRequestSchema,
   updateServicesRequestSchema,
 } from "@/doctor/validation/validationSchemas";
 import { buildSortByServices } from "@/doctor/utils/utils";
 import { doctorAuthRepository } from "@/doctor/auth/repositories";
+import { ServiceResponse } from "./types/data";
+
+const buildResult = (services: DoctorService[]): ServiceResponse =>
+  services.map((service) => {
+    const serviceClone = structuredClone(service);
+    deleteProps(serviceClone, ["doctorId", "deletedAt"]);
+    serviceClone.description = service.description ?? "";
+    return serviceClone;
+  });
 
 const createServices = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -50,11 +60,9 @@ const createServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
-  res.status(201).send(services.value);
+  res.status(201).send(result);
 };
 
 const readServices = async (req: Request, res: Response) => {
@@ -96,12 +104,10 @@ const readServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
   res.status(200).send({
-    services: services.value,
+    services: result,
     pagination: resultPagination,
   });
 };
@@ -133,12 +139,10 @@ const readServicesPublic = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
   res.status(200).send({
-    services: services.value,
+    services: result,
     pagination: resultPagination,
   });
 };
@@ -180,25 +184,30 @@ const updateServices = async (req: Request, res: Response) => {
     return;
   }
 
-  services.value.forEach((service) => {
-    deleteProps(service, ["doctorId"]);
-  });
+  const result = buildResult(services.value);
 
-  res.status(200).send(services.value);
+  res.status(200).send(result);
 };
 
-const deleteAppointments = async (req: Request, res: Response) => {
-  if (!(await authenticateUser(req, undefined))) {
-    handleRepositoryErrors(new CredentialsError(), res);
+const deleteService = async (req: Request, res: Response) => {
+  const user = await authenticateUser(req, undefined);
+  if (user === undefined) {
+    handleRepositoryErrors(new CredentialsError("Could not authenticate doctor"), res);
     return;
   }
 
-  const request = await parseRequest(deleteRequestSchema, req, res);
+  const userDoctor = await doctorAuthRepository.readDoctor(user.id);
+  if (userDoctor.isErr || userDoctor.value.doctor === null) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
+  const request = await parseRequest(paramIdRequestSchema, req, res);
   if (request === null) {
     return;
   }
 
-  const appointments = await doctorServicesRepository.removeMany(request.body);
+  const appointments = await doctorServicesRepository.softRemove(request.params.id, userDoctor.value.doctor.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;
@@ -212,5 +221,5 @@ export const doctorServicesController = {
   readServices,
   readServicesPublic,
   updateServices,
-  deleteAppointments,
+  deleteService,
 };
