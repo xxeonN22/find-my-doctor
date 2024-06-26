@@ -23,6 +23,19 @@ import {
 import { buildSortByRating } from "@/doctor/utils/utils";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 import { GenericDoctorNameFilter } from "@/types/generic";
+import { RatingRead } from "../repositories/types/data";
+import { RatingsResponse } from "./types/data";
+
+const buildResult = (rating: RatingRead): RatingsResponse => {
+  const ratingClone = structuredClone(rating);
+
+  deleteProps(ratingClone, ["doctorId", "patientId"]);
+  deleteProps(ratingClone.doctor, ["userId"]);
+  keepProps(ratingClone.doctor.user, ["name", "surname"]);
+  ratingClone.doctor.degreeAfter ||= "";
+
+  return ratingClone;
+};
 
 const createRating = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -48,11 +61,9 @@ const createRating = async (req: Request, res: Response) => {
     return;
   }
 
-  deleteProps(rating.value, ["doctorId", "patientId"]);
-  deleteProps(rating.value.doctor, ["userId"]);
-  keepProps(rating.value.doctor.user, ["name", "surname"]);
+  const result = buildResult(rating.value);
 
-  res.status(201).send(rating.value);
+  res.status(201).send(result);
 };
 
 const readRatings = async (req: Request, res: Response) => {
@@ -103,14 +114,10 @@ const readRatings = async (req: Request, res: Response) => {
     return;
   }
 
-  ratings.value.forEach((rating) => {
-    deleteProps(rating, ["doctorId", "patientId"]);
-    deleteProps(rating.doctor, ["userId"]);
-    keepProps(rating.doctor.user, ["name", "surname"]);
-  });
+  const result = ratings.value.map((rating) => buildResult(rating));
 
   res.status(200).send({
-    ratings: ratings.value,
+    ratings: result,
     pagination: resultPagination,
   });
 };
@@ -139,11 +146,9 @@ const readRating = async (req: Request, res: Response) => {
     return;
   }
 
-  deleteProps(rating.value, ["doctorId", "patientId"]);
-  deleteProps(rating.value.doctor, ["userId"]);
-  keepProps(rating.value.doctor.user, ["name", "surname"]);
+  const result = buildResult(rating.value);
 
-  res.status(200).send(rating.value);
+  res.status(200).send(result);
 };
 
 const updateRating = async (req: Request, res: Response) => {

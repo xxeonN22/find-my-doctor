@@ -80,7 +80,7 @@ const readDoctorById = async (req: Request, res: Response) => {
   if (doctor.value.stats) {
     keepProps(doctor.value.stats, ["rating"]);
   }
-  doctor.value.degreeAfter = doctor.value.degreeAfter ?? "";
+  doctor.value.degreeAfter ||= "";
 
   res.status(200).send(doctor.value);
 };
@@ -103,7 +103,7 @@ const readDoctor = async (req: Request, res: Response) => {
   if (doctor.value.stats) {
     keepProps(doctor.value.stats, ["rating"]);
   }
-  doctor.value.degreeAfter = doctor.value.degreeAfter ?? "";
+  doctor.value.degreeAfter ||= "";
 
   const result = {
     ...doctor.value,
@@ -140,7 +140,7 @@ const updateDoctor = async (req: Request, res: Response) => {
 
   deleteProps(doctor.value, ["userId"]);
   keepProps(doctor.value.user, ["name", "surname"]);
-  doctor.value.degreeAfter = doctor.value.degreeAfter ?? "";
+  doctor.value.degreeAfter ||= "";
 
   res.status(200).send(doctor.value);
 };

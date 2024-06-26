@@ -1,8 +1,9 @@
 import type { Request, Response } from "express";
-import { deleteProps, handleRepositoryErrors, keepProps, parseRequest } from "@/utils/utils";
+import { NotFoundError, deleteProps, handleRepositoryErrors, keepProps, parseRequest } from "@/utils/utils";
 import { IdRequestSchema, createAppointmentRequestSchema } from "@/guest/validation/validationSchemas";
 import { AppointmentCreate } from "../repositories/types/data";
 import { guestAppointmentsRepository } from "../repositories";
+import { calculateAppointmentEndTime } from "@/patient/utils/utils";
 
 const createAppointment = async (req: Request, res: Response) => {
   const request = await parseRequest(createAppointmentRequestSchema, req, res);
@@ -10,9 +11,16 @@ const createAppointment = async (req: Request, res: Response) => {
     return;
   }
 
+  const endTime = await calculateAppointmentEndTime(request.body.serviceId, request.body.startTime);
+  if (endTime === undefined) {
+    handleRepositoryErrors(new NotFoundError(), res);
+    return;
+  }
+
   const data: AppointmentCreate = {
     appointment: {
       ...request.body,
+      endTime,
       met: request.body.met ?? false,
     },
     contacts: request.body.contacts.map((contact) => ({

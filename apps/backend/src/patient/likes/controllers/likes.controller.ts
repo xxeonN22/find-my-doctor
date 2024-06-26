@@ -15,10 +15,42 @@ import {
 } from "@/utils/utils";
 import { patientLikedRepository } from "../repositories";
 import { likedRequestSchema, readLikedRequestSchema } from "@/patient/validation/validationSchemas";
-import { LikesFilter } from "../repositories/types/data";
+import { LikesFilter, LikesResult } from "../repositories/types/data";
 import { patientAuthRepository } from "@/patient/auth/repositories";
 import { LikesResponse } from "./types/data";
 import { buildSortByRating } from "@/patient/utils/utils";
+
+const buildResult = (like: LikesResult): LikesResponse => {
+  const likeClone = structuredClone(like);
+
+  const address = getMainAddressOrFirst(like.doctor.user.address);
+
+  deleteProps(likeClone.doctor, ["userId"]);
+  keepProps(likeClone.doctor.user, ["name", "surname"]);
+  if (likeClone.doctor.stats) {
+    keepProps(likeClone.doctor.stats, ["rating"]);
+  }
+  if (address) {
+    deleteProps(address, ["userId", "id"]);
+    address.info = address.info ?? "";
+  }
+
+  return {
+    id: likeClone.id,
+    createdAt: likeClone.createdAt,
+    doctor: {
+      ...likeClone.doctor,
+      degreeAfter: likeClone.doctor.degreeAfter ?? "",
+      user: {
+        ...likeClone.doctor.user,
+        address,
+      },
+      stats: likeClone.doctor.stats ?? {
+        rating: 0,
+      },
+    },
+  };
+};
 
 const createLiked = async (req: Request, res: Response) => {
   const user = await authenticateUser(req, undefined);
@@ -44,33 +76,9 @@ const createLiked = async (req: Request, res: Response) => {
     return;
   }
 
-  const address = getMainAddressOrFirst(liked.value.doctor.user.address);
+  const result = buildResult(liked.value);
 
-  deleteProps(liked.value.doctor, ["userId"]);
-  keepProps(liked.value.doctor.user, ["name", "surname"]);
-  if (liked.value.doctor.stats) {
-    keepProps(liked.value.doctor.stats, ["rating"]);
-  }
-  if (address) {
-    deleteProps(address, ["userId", "id"]);
-  }
-
-  const response: LikesResponse = {
-    id: liked.value.id,
-    createdAt: liked.value.createdAt,
-    doctor: {
-      ...liked.value.doctor,
-      user: {
-        ...liked.value.doctor.user,
-        address,
-      },
-      stats: liked.value.doctor.stats ?? {
-        rating: 0,
-      },
-    },
-  };
-
-  res.status(201).send(response);
+  res.status(201).send(result);
 };
 
 const readLiked = async (req: Request, res: Response) => {
@@ -122,37 +130,10 @@ const readLiked = async (req: Request, res: Response) => {
     return;
   }
 
-  const response: LikesResponse[] = [];
-  likedMany.value.forEach((liked) => {
-    const address = getMainAddressOrFirst(liked.doctor.user.address);
-
-    deleteProps(liked.doctor, ["userId"]);
-    keepProps(liked.doctor.user, ["name", "surname"]);
-    if (liked.doctor.stats) {
-      keepProps(liked.doctor.stats, ["rating"]);
-    }
-    if (address) {
-      deleteProps(address, ["userId", "id"]);
-    }
-
-    response.push({
-      id: liked.id,
-      createdAt: liked.createdAt,
-      doctor: {
-        ...liked.doctor,
-        user: {
-          ...liked.doctor.user,
-          address,
-        },
-        stats: liked.doctor.stats ?? {
-          rating: 0,
-        },
-      },
-    });
-  });
+  const result = likedMany.value.map((liked) => buildResult(liked));
 
   res.status(200).send({
-    likes: response,
+    likes: result,
     pagination: resultPagination,
   });
 };

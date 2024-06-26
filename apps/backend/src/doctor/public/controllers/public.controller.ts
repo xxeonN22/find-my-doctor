@@ -14,6 +14,7 @@ import {
   parseRequest,
   buildFullnameSearch,
   authenticateUser,
+  getMainAddressOrFirst,
 } from "@/utils/utils";
 import { SearchFilter } from "../repositories/types/data";
 import { doctorPublicRepository } from "../repositories";
@@ -95,11 +96,17 @@ const searchDoctors = async (req: Request, res: Response) => {
       like = liked.isOk;
     }
 
+    const address = getMainAddressOrFirst(doctor.user.address);
+    if (address) {
+      deleteProps(address, ["userId", "id"]);
+    }
+
     doctorsResponse.push({
       ...doc,
+      degreeAfter: doc.degreeAfter ?? "",
       user: {
         ...user,
-        address: doctor.user.address.length > 0 ? doctor.user.address[0] : undefined,
+        address,
       },
       stats: doc.stats ?? {
         rating: 0,

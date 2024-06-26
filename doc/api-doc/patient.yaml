@@ -30,7 +30,7 @@ components:
 
     PatientGetResponse:
       allOf:
-        - $ref: 'general.yaml#/components/schemas/PersonalDetails'
+        - $ref: 'general.yaml#/components/schemas/PersonalDetailsRequired'
         - type: object
           properties:
             login:
@@ -40,8 +40,6 @@ components:
                   type: string
               required:
               - username
-          required:
-          - login
 
     PatientUpdateResponse:
       allOf:
