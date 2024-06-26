@@ -572,6 +572,12 @@ paths:
         "404":
           description: Contacts with some of the Ids not found
   contacts/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     delete:
       summary: Deletes contact with `id` for logged in `user`
       tags:
@@ -708,6 +714,12 @@ paths:
         "404":
           description: Addresses with some of the Ids not found
   addresses/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     delete:
       summary: Deletes address with `id` for logged in `user`
       tags:

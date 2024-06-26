@@ -663,6 +663,12 @@ paths:
         "404":
           description: Exceptions with some of the Ids not found
   auth/hours/exceptions/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     delete:
       summary: Deletes opening hours exception
       tags:
@@ -891,6 +897,12 @@ paths:
         "404":
           description: Services with some of the Ids found
   auth/services/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     delete:
       summary: Deletes service with `id`
       tags:

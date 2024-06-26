@@ -357,6 +357,12 @@ paths:
         "404":
           description: Appointments with some of the Ids not found
   appointments/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches appointment by id
       tags:
@@ -480,6 +486,12 @@ paths:
         "404":
           description: Ratings with some of the Ids not found
   ratings/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches rating by id
       tags:
@@ -644,6 +656,12 @@ paths:
         "401":
           description: Did not receive session Id, could not authenticate user
   likes/id:
+    parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
     post:
       summary: Adds doctor to liked
       tags:

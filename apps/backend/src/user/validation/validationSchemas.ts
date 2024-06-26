@@ -1,15 +1,12 @@
 import { z } from "zod";
 import { idArrSchema, idSchema, paginationSchema, sortOrderSchema } from "@/utils/validation.utils";
-import { ContactKind, UserType } from "@/types/enum";
+import { ContactKind } from "@/types/enum";
 
 export const deleteRequestSchema = z.object({
   body: idArrSchema,
 });
 
 export const readAddressRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   query: z.object({
     main: z.coerce.boolean().optional(),
     ...sortOrderSchema,
@@ -18,9 +15,6 @@ export const readAddressRequestSchema = z.object({
 });
 
 export const createAddressRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.array(
     z.object({
       state: z.string().min(1).max(255),
@@ -34,9 +28,6 @@ export const createAddressRequestSchema = z.object({
 });
 
 export const updateAddressRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.array(
     z.object({
       ...idSchema,
@@ -51,9 +42,6 @@ export const updateAddressRequestSchema = z.object({
 });
 
 export const readContactRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   query: z.object({
     ...sortOrderSchema,
     ...paginationSchema,
@@ -61,9 +49,6 @@ export const readContactRequestSchema = z.object({
 });
 
 export const createContactRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.array(
     z.object({
       kind: z.nativeEnum(ContactKind),
@@ -74,9 +59,6 @@ export const createContactRequestSchema = z.object({
 });
 
 export const updateContactRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.array(
     z.object({
       ...idSchema,
@@ -88,9 +70,6 @@ export const updateContactRequestSchema = z.object({
 });
 
 export const loginRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.object({
     password: z.string().min(5).max(255),
     username: z.string().min(3).max(255),
@@ -98,9 +77,6 @@ export const loginRequestSchema = z.object({
 });
 
 export const updateLoginRequestSchema = z.object({
-  params: z.object({
-    user: z.nativeEnum(UserType),
-  }),
   body: z.object({
     password: z.string().min(5).max(255),
     newPassword: z.string().min(5).max(255).optional(),

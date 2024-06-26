@@ -5,29 +5,28 @@ info:
   description: |
     **NOTE**: This version does not support images yet!
 
-    **NOTE**: Since all of the users have their contacts and addresses, paths `/{user}/(addresses|contacts)` serve as an abstraction and is not directly bound to explicit user type.
     The `user` argument here is redundant and could be anything. But it is there to unify the API for `patient` and `doctor`, so there is not an outlaw with different path
 
 servers:
   - url: http://localhost:30001/
 
 paths:
-  /{user}/login:
+  /login:
     $ref: 'general.yaml#/paths/login'
 
-  /{user}/contacts:
+  /contacts:
     $ref: 'general.yaml#/paths/contacts'
-  /{user}/contacts/{id}:
+  /contacts/{id}:
     $ref: 'general.yaml#/paths/contacts~1id'
   # ? not used on FE
-  # /{user}/contacts/delete:
+  # /contacts/delete:
   #   $ref: 'general.yaml#/paths/contacts~1delete'
-  /{user}/addresses:
+  /addresses:
     $ref: 'general.yaml#/paths/addresses'
-  /{user}/addresses/{id}:
+  /addresses/{id}:
     $ref: 'general.yaml#/paths/addresses~1id'
   # ? not used on FE
-  # /{user}/addresses/delete:
+  # /addresses/delete:
   #   $ref: 'general.yaml#/paths/addresses~1delete'
 
   ##### PATIENT
