@@ -2,6 +2,7 @@ apps/frontend/src/components/ui/
 apps/frontend/tailwind.config.js
 apps/frontend/postcss.config.js
 apps/frontend/vite.config.ts
+apps/frontend/src/api/
 
 apps/backend/seed/seed.ts
 apps/backend/seed/types.ts

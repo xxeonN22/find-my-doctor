@@ -7,7 +7,8 @@
     "build": "vite build",
     "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
     "format:write": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "lint": "eslint  ."
+    "lint": "eslint  .",
+    "codegen": "openapi-rq -i ../../doc/api-doc/swagger.json -o ./src/api/generated -c axios"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.6.0",
@@ -44,6 +45,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@7nohe/openapi-react-query-codegen": "^1.4.1",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
     "@types/node": "^20.14.2",
