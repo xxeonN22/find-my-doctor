@@ -96,10 +96,10 @@ const splitIntervalByDuration = (
 ): TimeslotResponse[] => {
   const intervals: TimeslotResponse[] = [];
   const startDate = new Date(date);
-  startDate.setHours(startTime.getHours(), startTime.getMinutes(), 0, 0);
+  startDate.setHours(startTime.getUTCHours() + 2, startTime.getMinutes(), 0, 0);
 
   const endDate = new Date(date);
-  endDate.setHours(endTime.getHours(), endTime.getMinutes(), 0, 0);
+  endDate.setHours(endTime.getUTCHours() + 2, endTime.getMinutes(), 0, 0);
 
   let currentStartTime = new Date(startDate);
 
