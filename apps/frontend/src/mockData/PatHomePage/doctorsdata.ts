@@ -1,154 +1,85 @@
-import { Doctor } from "@/types/PatHomePage/Doctor";
+export type ServerDoctor = {
+  id: number;
+  degreeBefore: string;
+  degreeAfter: string;
+  focus: string;
+  user: {
+    name: string;
+    surname: string;
+    address: {
+      state: string;
+      city: string;
+      street: string;
+      zip: string;
+      isMain: boolean;
+      info: string;
+    };
+  };
+  like: boolean;
+  stats: {
+    rating: number;
+  };
+};
 
-export const doctors: Doctor[] = [
+export type ServerDoctorsData = {
+  doctors: ServerDoctor[];
+  pagination: {
+    page: number;
+    total: number;
+  };
+};
+
+export const mockDoctors: ServerDoctor[] = [
   {
     id: 1,
-    titleBefore: "MUDr.",
-    firstName: "Michal",
-    lastName: "Kopor",
+    degreeBefore: "MUDr.",
+    degreeAfter: "",
     focus: "Kardiolog",
-    rating: 5,
-    location: "Bratislava",
-    isLiked: false,
+    user: {
+      name: "Michal",
+      surname: "Kopor",
+      address: {
+        state: "Slovakia",
+        city: "Bratislava",
+        street: "Main Street 1",
+        zip: "12345",
+        isMain: true,
+        info: "Near the park",
+      },
+    },
+    like: true,
+    stats: {
+      rating: 5,
+    },
   },
   {
     id: 2,
-    titleBefore: "MUDr.",
-    firstName: "Patrik",
-    lastName: "Mrkva",
-    focus: "Pediater",
-    rating: 4.78,
-    location: "Kosice",
-    isLiked: true,
-  },
-  {
-    id: 3,
-    titleBefore: "MUDr.",
-    firstName: "Andrej",
-    lastName: "Uhorka",
-    focus: "Kardiolog",
-    rating: 4.6,
-    location: "Presov",
-    isLiked: false,
-  },
-  {
-    id: 4,
-    titleBefore: "MUDr.",
-    firstName: "Kristian",
-    lastName: "Paprika",
-    focus: "Pediater",
-    rating: 4.65,
-    location: "Presov",
-    isLiked: false,
-  },
-  {
-    id: 5,
-    titleBefore: "MUDr.",
-    firstName: "Peter",
-    lastName: "Paradajka",
-    focus: "Kardiolog",
-    rating: 4.2,
-    location: "Zilina",
-    isLiked: true,
-  },
-  {
-    id: 6,
-    titleBefore: "MUDr.",
-    firstName: "Tomas",
-    lastName: "Brokolica",
-    focus: "Pediater",
-    rating: 4.4,
-    location: "Bratislava",
-    isLiked: false,
-  },
-  {
-    id: 7,
-    titleBefore: "MUDr.",
-    firstName: "Samuel",
-    lastName: "Kalerab",
-    focus: "Kardiolog",
-    rating: 4.8,
-    location: "Zilina",
-    isLiked: false,
-  },
-  {
-    id: 8,
-    titleBefore: "MUDr.",
-    firstName: "Filip",
-    lastName: "Zeler",
-    focus: "Pediater",
-    rating: 3.6,
-    location: "Zilina",
-    isLiked: false,
-  },
-  {
-    id: 9,
-    titleBefore: "MUDr.",
-    firstName: "Branislav",
-    lastName: "Cibula",
-    focus: "Kardiolog",
-    rating: 4.1,
-    location: "Presov",
-    isLiked: true,
-  },
-  {
-    id: 10,
-    titleBefore: "MUDr.",
-    firstName: "Marcela",
-    lastName: "Broskynova",
-    focus: "Pediater",
-    rating: 4.24,
-    location: "Kosice",
-    isLiked: false,
-  },
-  {
-    id: 11,
-    titleBefore: "MUDr.",
-    firstName: "Lenka",
-    lastName: "Pomarancova",
-    focus: "Kardiolog",
-    rating: 4.85,
-    location: "Kosice",
-    isLiked: false,
-  },
-  {
-    id: 12,
-    titleBefore: "MUDr.",
-    firstName: "Andrea",
-    lastName: "Cviklova",
-    focus: "Pediater",
-    rating: 4.45,
-    location: "Kosice",
-    isLiked: false,
-  },
-  {
-    id: 13,
-    titleBefore: "MUDr.",
-    firstName: "Martina",
-    lastName: "Bananova",
-    focus: "Kardiolog",
-    rating: 3,
-    location: "Poprad",
-    isLiked: true,
-  },
-  {
-    id: 14,
-    titleBefore: "MUDr.",
-    firstName: "Terezia",
-    lastName: "Mandarinkova",
-    focus: "Pediater",
-    rating: 3.9,
-    location: "Bratislava",
-    isLiked: false,
-  },
-  {
-    id: 15,
-    titleBefore: "MUDr.",
-    firstName: "Stefan",
-    lastName: "Petrzlen",
-    focus: "Kardiolog",
-    rating: 4.77,
-    location: "Kosice",
-    isLiked: false,
+    degreeBefore: "MD",
+    degreeAfter: "",
+    focus: "Dermatologist",
+    user: {
+      name: "Anna",
+      surname: "Novak",
+      address: {
+        state: "Slovakia",
+        city: "Košice",
+        street: "Second Street 2",
+        zip: "67890",
+        isMain: true,
+        info: "Next to the hospital",
+      },
+    },
+    like: true,
+    stats: {
+      rating: 4,
+    },
   },
 ];
+
+export const mockServerDoctorsData: ServerDoctorsData = {
+  doctors: mockDoctors,
+  pagination: {
+    page: 1,
+    total: 2,
+  },
+};

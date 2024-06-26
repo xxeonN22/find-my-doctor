@@ -1,4 +1,4 @@
-import { Appointment } from "@/types/DocHomePage/Appointment";
+import { Appointment } from "@/models/DocHomePage/Appointment";
 
 export const appointments: Appointment[] = [
   {
