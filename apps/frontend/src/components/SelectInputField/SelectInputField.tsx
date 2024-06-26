@@ -14,6 +14,7 @@ interface SelectInputFieldProps<T extends FieldValues> {
   placeholder: string;
   form: UseFormReturn<T>;
   options: Option[];
+  className?: string;
 }
 
 const SelectInputField = <T extends FieldValues>({
@@ -22,12 +23,13 @@ const SelectInputField = <T extends FieldValues>({
   placeholder,
   form,
   options,
+  className,
 }: SelectInputFieldProps<T>) => (
   <FormField
     control={form.control}
     name={name}
     render={({ field }) => (
-      <FormItem>
+      <FormItem className={className}>
         <FormLabel>{label}</FormLabel>
         <Select onValueChange={field.onChange} defaultValue={field.value}>
           <FormControl>
