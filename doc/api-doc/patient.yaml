@@ -551,6 +551,12 @@ paths:
     #       description: Rating with this Id not found
 
   likes:
+    parameters:
+    - in: path
+      name: doctorId
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetches patient's liked doctors with optional filters and ordering
       tags:
