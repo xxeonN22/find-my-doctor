@@ -441,8 +441,15 @@ paths:
                   properties:
                     userId:
                       type: number
+                    userType:
+                      type: string
+                      enum: [
+                        DOCTOR,
+                        PATIENT
+                      ]
                   required:
                   - userId
+                  - userType
         "400":
           description: Bad request
         "401":
