@@ -759,6 +759,12 @@ paths:
           description: Addresses with some of the Ids not found
   
   profile-picture:
+    parameters:
+    - in: path
+      name: userId
+      required: true
+      schema:
+        type: integer
     get:
       summary: Fetch profile picture of user
       tags:
