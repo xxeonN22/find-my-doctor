@@ -1,12 +1,12 @@
 import React from "react";
 import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/providers/theme-provider";
 import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { useTheme } from "@/components/Theme/theme-provider";
 import DropDown from "@/components/DropDown/DropDown";
 
 const ICON_SIZE = 6;
 
-export function ThemeToggle() {
+export const ThemeToggle: React.FC = () => {
   const { theme, setTheme } = useTheme();
 
   return (
@@ -25,4 +25,4 @@ export function ThemeToggle() {
       </DropdownMenuContent>
     </DropDown>
   );
-}
+};
