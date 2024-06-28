@@ -37,7 +37,7 @@ const patientIcons = [
   {
     id: 2,
     icon: <TimerIcon className={`h-${ICON_SIZE} w-${ICON_SIZE}`} />,
-    path: "/reservations",
+    path: "/appointments",
   },
   {
     id: 3,
