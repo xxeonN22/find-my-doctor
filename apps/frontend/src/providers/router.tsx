@@ -2,8 +2,8 @@ import React, { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/Layout/Layout";
 import HomePage from "@/pages/HomePage";
+import AuthenticationLayout from "@/components/Layout/AuthenticationLayout";
 
-const AuthenticationLayout = lazy(() => import("@/components/Layout/AuthenticationLayout"));
 const RegisterPage = lazy(() => import("@/pages/RegisterPage"));
 const LoginPage = lazy(() => import("@/pages/LoginPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
