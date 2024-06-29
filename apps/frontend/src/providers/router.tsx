@@ -11,6 +11,8 @@ const PatientFavoriteDoctorsPage = lazy(() => import("@/pages/PatientFavoriteDoc
 const PatientAppointmentsPage = lazy(() => import("@/pages/PatientAppointmentsPage"));
 const UserProfilePage = lazy(() => import("@/pages/UserProfilePage"));
 const DoctorPublicProfilePage = lazy(() => import("@/pages/DoctorPublicProfilePage"));
+const RegisterPatient = lazy(() => import("@/components/RegisterPage/RegisterPatient"));
+const RegisterDoctor = lazy(() => import("@/components/RegisterPage/RegisterDoctor"));
 
 const router = createBrowserRouter([
   {
@@ -79,22 +81,22 @@ const router = createBrowserRouter([
           </Suspense>
         ),
       },
-      // {
-      //   path: "/register/patient",
-      //   element: (
-      //     <Suspense fallback={<div>Loading...</div>}>
-      //       <RegisterPatient/>
-      //     </Suspense>
-      //   ),
-      // },
-      // {
-      //   path: "/register/doctor",
-      //   element: (
-      //     <Suspense fallback={<div>Loading...</div>}>
-      //       <RegisterDoctor/>
-      //     </Suspense>
-      //   ),
-      // },
+      {
+        path: "/register/patient",
+        element: (
+          <Suspense fallback={<div>Loading...</div>}>
+            <RegisterPatient />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/register/doctor",
+        element: (
+          <Suspense fallback={<div>Loading...</div>}>
+            <RegisterDoctor />
+          </Suspense>
+        ),
+      },
     ],
   },
 ]);

@@ -60,9 +60,9 @@ export const PostRegisterDoctorSchema = z
     focus: specializationSchema,
     username: userNameSchema,
     password: passwordSchema,
-    passwordConfirm: passwordSchema,
+    repeatPassword: passwordSchema,
   })
-  .refine((data) => data.password === data.passwordConfirm, {
+  .refine((data) => data.password === data.repeatPassword, {
     message: "Heslá sa nezhodujú",
     path: ["repeatPassword"],
   });
