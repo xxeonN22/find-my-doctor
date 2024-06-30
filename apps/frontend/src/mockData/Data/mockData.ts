@@ -1,5 +1,5 @@
 import { GetCities, GetSpecializations } from "@/models/Data/data";
 
-export const mockSpecializations: GetSpecializations = ["Kardiolog", "Pediater", "Urolog", "Stomatolog"];
+export const mockSpecializations: GetSpecializations = ["Kardiológ", "Pediater", "Urológ", "Stomatológ"];
 
-export const mockCities: GetCities = ["Presov", "Kosice", "Bratislava", "Poprad"];
+export const mockCities: GetCities = ["Prešov", "Košice", "Bratislava", "Poprad"];

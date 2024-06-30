@@ -11,8 +11,8 @@ export type Password = {
 };
 
 export type Pagination = {
-  page: number;
-  total: number;
+  page?: number;
+  total?: number;
 };
 
 export type Service = {
@@ -34,10 +34,10 @@ export type Contact = {
 export type ContactWithId = BaseModelId & Contact;
 
 export type Address = {
-  state: string;
-  city: string;
-  street: string;
-  zip: string;
+  state?: string;
+  city?: string;
+  street?: string;
+  zip?: string;
   isMain?: boolean;
   info?: string;
 };
@@ -45,13 +45,13 @@ export type Address = {
 export type AddressWithId = BaseModelId & Address;
 
 export type FirstNameLastName = {
-  name: string;
-  surname: string;
+  name?: string;
+  surname?: string;
 };
 
 export type DoctorSpecificDetails = {
-  degreeBefore: string;
-  degreeAfter?: string;
+  degreeBefore?: string | undefined;
+  degreeAfter?: string | undefined;
   focus: string;
 };
 

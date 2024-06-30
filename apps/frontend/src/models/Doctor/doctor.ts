@@ -32,15 +32,17 @@ export type GetPublicDoctorData = DoctorSpecificDetailsWithId & {
 
 export type GetDoctorTimeslots = string[];
 
+export type Doctor = DoctorSpecificDetailsWithId & {
+  user: FirstNameLastName & {
+    address?: Address;
+  };
+  stats: {
+    rating: number;
+  };
+  like: boolean;
+};
+
 export type GetDoctorsSearch = {
-  doctors: (DoctorSpecificDetailsWithId & {
-    user: FirstNameLastName & {
-      address: Address;
-    };
-    stats: {
-      rating: number;
-    };
-    like: boolean;
-  })[];
+  doctors: Doctor[];
   pagination: Pagination;
 };
