@@ -8,25 +8,15 @@ import { CancelablePromise } from "./CancelablePromise";
 import type { OnCancel } from "./CancelablePromise";
 import type { OpenAPIConfig } from "./OpenAPI";
 
-export const isString = (value: unknown): value is string => {
-  return typeof value === "string";
-};
+export const isString = (value: unknown): value is string => typeof value === "string";
 
-export const isStringWithValue = (value: unknown): value is string => {
-  return isString(value) && value !== "";
-};
+export const isStringWithValue = (value: unknown): value is string => isString(value) && value !== "";
 
-export const isBlob = (value: any): value is Blob => {
-  return value instanceof Blob;
-};
+export const isBlob = (value: any): value is Blob => value instanceof Blob;
 
-export const isFormData = (value: unknown): value is FormData => {
-  return value instanceof FormData;
-};
+export const isFormData = (value: unknown): value is FormData => value instanceof FormData;
 
-export const isSuccess = (status: number): boolean => {
-  return status >= 200 && status < 300;
-};
+export const isSuccess = (status: number): boolean => status >= 200 && status < 300;
 
 export const base64 = (str: string): string => {
   try {
@@ -143,12 +133,12 @@ export const getHeaders = async (
     );
 
   if (isStringWithValue(token)) {
-    headers["Authorization"] = `Bearer ${token}`;
+    headers.Authorization = `Bearer ${token}`;
   }
 
   if (isStringWithValue(username) && isStringWithValue(password)) {
     const credentials = base64(`${username}:${password}`);
-    headers["Authorization"] = `Basic ${credentials}`;
+    headers.Authorization = `Basic ${credentials}`;
   }
 
   if (options.body !== undefined) {
@@ -195,7 +185,7 @@ export const sendRequest = async <T>(
     method: options.method,
     signal: controller.signal,
     url,
-    withCredentials: config.WITH_CREDENTIALS || options.credentials === "include",
+    withCredentials: true,
   };
 
   onCancel(() => controller.abort());
@@ -313,8 +303,8 @@ export const request = <T>(
   config: OpenAPIConfig,
   options: ApiRequestOptions,
   axiosClient: AxiosInstance = axios,
-): CancelablePromise<T> => {
-  return new CancelablePromise(async (resolve, reject, onCancel) => {
+): CancelablePromise<T> =>
+  new CancelablePromise(async (resolve, reject, onCancel) => {
     try {
       const url = getUrl(config, options);
       const formData = getFormData(options);
@@ -347,4 +337,3 @@ export const request = <T>(
       reject(error);
     }
   });
-};

@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import router from "@/providers/router";
 import "@/index.css";
 import ToastLayout from "@/components/Layout/ToastLayout";
+import { AuthProvider } from "@/providers/auth-provider";
 
 export const queryClient = new QueryClient();
 
@@ -14,9 +15,11 @@ createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="system" storageKey="theme">
-        <ToastLayout>
-          <RouterProvider router={router} />
-        </ToastLayout>
+        <AuthProvider>
+          <ToastLayout>
+            <RouterProvider router={router} />
+          </ToastLayout>
+        </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>
   </React.StrictMode>,

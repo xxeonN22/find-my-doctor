@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { CaretRightIcon } from "@radix-ui/react-icons";
 import CardContainer from "@/components/CardContainer/CardContainer.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -7,9 +7,16 @@ import ChooseUserType from "@/components/RegisterPage/ChooseUserType";
 
 const RegisterPage: React.FC = () => {
   const [userType, setUserType] = useState<"PATIENT" | "DOCTOR" | null>(null);
+  const navigate = useNavigate();
 
   const handleCardClick = (type: "PATIENT" | "DOCTOR" | null) => {
     setUserType(type);
+  };
+
+  const handleClick = () => {
+    if (userType) {
+      navigate(`/register/${userType}`);
+    }
   };
 
   return (
@@ -20,14 +27,10 @@ const RegisterPage: React.FC = () => {
         <ChooseUserType userType={userType} handleCardClick={handleCardClick} label="Pacient" />
         <ChooseUserType userType={userType} handleCardClick={handleCardClick} label="Doktor" />
       </div>
-      {userType !== null && (
-        <Link to={`/register/${userType}`} className="ml-auto">
-          <Button>
-            Pokračovať
-            <CaretRightIcon />
-          </Button>
-        </Link>
-      )}
+      <Button onClick={handleClick} disabled={userType === null} className="ml-auto">
+        Pokračovať
+        <CaretRightIcon />
+      </Button>
     </CardContainer>
   );
 };

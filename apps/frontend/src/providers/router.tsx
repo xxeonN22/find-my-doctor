@@ -1,8 +1,9 @@
 import React, { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/Layout/Layout";
-import HomePage from "@/pages/HomePage";
 import AuthenticationLayout from "@/components/Layout/AuthenticationLayout";
+import PrivateRoute from "@/components/PrivateRoute/PrivateRoute";
+import HomePage from "@/pages/HomePage";
 
 const RegisterPage = lazy(() => import("@/pages/RegisterPage"));
 const LoginPage = lazy(() => import("@/pages/LoginPage"));
@@ -35,7 +36,9 @@ const router = createBrowserRouter([
         path: "/account",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <UserProfilePage />
+            <PrivateRoute pageToNavigate="/">
+              <UserProfilePage />
+            </PrivateRoute>
           </Suspense>
         ),
       },
@@ -43,7 +46,9 @@ const router = createBrowserRouter([
         path: "/appointments",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <PatientAppointmentsPage />
+            <PrivateRoute userType="PATIENT" pageToNavigate="/">
+              <PatientAppointmentsPage />
+            </PrivateRoute>
           </Suspense>
         ),
       },
@@ -51,7 +56,9 @@ const router = createBrowserRouter([
         path: "/favorite-doctors",
         element: (
           <Suspense fallback={<div>Loading...</div>}>
-            <PatientFavoriteDoctorsPage />
+            <PrivateRoute userType="PATIENT" pageToNavigate="/">
+              <PatientFavoriteDoctorsPage />
+            </PrivateRoute>
           </Suspense>
         ),
       },
