@@ -68,7 +68,10 @@ export const userLogin = async (req: Request, res: Response) => {
   req.session.userId = login.value.userId;
   req.session.userType = user.value.userType;
 
-  res.status(201).send();
+  res.status(201).json({
+    userId: login.value.userId,
+    userType: user.value.userType,
+  });
 };
 
 export const userLoginUpdate = async (req: Request, res: Response) => {

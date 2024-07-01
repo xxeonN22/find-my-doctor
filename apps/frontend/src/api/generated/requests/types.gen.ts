@@ -1784,7 +1784,7 @@ export type GetUserByUserIdProfilePictureData = {
 export type GetUserByUserIdProfilePictureResponse = string;
 
 export type PostUserByUserIdProfilePictureData = {
-  file?: unknown;
+  requestBody: Blob | File;
   userId: number;
 };
 

@@ -1,11 +1,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useNavigate } from "react-router-dom";
 import { PostRegisterPatientSchema } from "@/validationSchemas/Auth/auth";
 import { useToast } from "@/components/ui/use-toast";
+import { useAuthServicePostPatientRegister } from "@/api/generated/queries/queries";
 
 const useRegisterPatient = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   type FormData = z.infer<typeof PostRegisterPatientSchema>;
 
@@ -22,6 +25,20 @@ const useRegisterPatient = () => {
     },
   });
 
+  const { mutate } = useAuthServicePostPatientRegister({
+    onSuccess: () => {
+      toast({
+        description: "Registrácia prebehla úspešne. Pokračujte prihlásením",
+      });
+      navigate("/login");
+    },
+    onError: (error: Error) => {
+      toast({
+        description: `Error: ${error.message}`,
+      });
+    },
+  });
+
   const onSubmit = (data: FormData) => {
     const serverData = {
       login: {
@@ -34,21 +51,17 @@ const useRegisterPatient = () => {
       },
       contacts: [
         {
-          kind: "PHONE",
+          kind: "PHONE" as const,
           contact: data.telephoneNumber,
         },
         {
-          kind: "EMAIL",
+          kind: "EMAIL" as const,
           contact: data.email,
         },
       ],
     };
 
-    // eslint-disable-next-line no-console
-    console.log(serverData);
-    toast({
-      description: "Registrácia prebehla úspešne. Pokračujte prihlásením",
-    });
+    mutate({ requestBody: serverData });
   };
 
   return { form, onSubmit };

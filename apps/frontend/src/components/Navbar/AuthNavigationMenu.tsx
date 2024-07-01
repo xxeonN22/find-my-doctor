@@ -3,25 +3,26 @@ import { Link } from "react-router-dom";
 import { EnterIcon, ExitIcon } from "@radix-ui/react-icons";
 import DropDown from "@/components/DropDown/DropDown";
 import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/providers/auth-provider";
 
 const AuthNavigationMenu: React.FC = () => {
-  const isLoggedIn = false;
+  const { logout, user } = useAuth();
 
   return (
-    <DropDown trigger={isLoggedIn ? <ExitIcon className="h-6 w-6" /> : <EnterIcon className="h-6 w-6" />}>
+    <DropDown trigger={user ? <ExitIcon className="h-6 w-6" /> : <EnterIcon className="h-6 w-6" />}>
       <DropdownMenuContent>
-        {!isLoggedIn ? (
+        {!user ? (
           <>
             <Link to="/login">
-              <DropdownMenuItem>Log in</DropdownMenuItem>
+              <DropdownMenuItem>Prihlásiť sa</DropdownMenuItem>
             </Link>
             <Link to="/register">
-              <DropdownMenuItem>Register</DropdownMenuItem>
+              <DropdownMenuItem>Registrovať sa</DropdownMenuItem>
             </Link>
           </>
         ) : (
           <Link to="/login">
-            <DropdownMenuItem>Log out</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => logout()}>Odhlásiť sa</DropdownMenuItem>
           </Link>
         )}
       </DropdownMenuContent>

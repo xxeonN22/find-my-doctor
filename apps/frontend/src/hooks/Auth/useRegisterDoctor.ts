@@ -1,12 +1,15 @@
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
 import { PostRegisterDoctorSchema } from "@/validationSchemas/Auth/auth";
+import { useAuthServicePostDoctorRegister } from "@/api/generated/queries/queries";
 
 const useRegisterDoctor = () => {
   const doctorSpecializations: string[] = ["Kardiológ", "Pediater"];
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   type FormData = z.infer<typeof PostRegisterDoctorSchema>;
 
@@ -27,6 +30,20 @@ const useRegisterDoctor = () => {
       username: "",
       password: "",
       repeatPassword: "",
+    },
+  });
+
+  const { mutate, isError, isSuccess } = useAuthServicePostDoctorRegister({
+    onSuccess: () => {
+      toast({
+        description: "Registrácia prebehla úspešne. Pokračujte prihlásením",
+      });
+      navigate("/login");
+    },
+    onError: (error: Error) => {
+      toast({
+        description: `Registrácia zlyhala: ${error.message}`,
+      });
     },
   });
 
@@ -54,24 +71,20 @@ const useRegisterDoctor = () => {
       },
       contacts: [
         {
-          kind: "PHONE",
+          kind: "PHONE" as const,
           contact: data.telephoneNumber,
         },
         {
-          kind: "EMAIL",
+          kind: "EMAIL" as const,
           contact: data.email,
         },
       ],
     };
 
-    // eslint-disable-next-line no-console
-    console.log(serverData);
-    toast({
-      description: "Registrácia prebehla úspešne. Pokračujte prihlásením",
-    });
+    mutate({ requestBody: serverData });
   };
 
-  return { doctorSpecializations, form, onSubmit };
+  return { doctorSpecializations, form, onSubmit, isError, isSuccess };
 };
 
 export default useRegisterDoctor;

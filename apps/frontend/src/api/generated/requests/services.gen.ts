@@ -129,7 +129,6 @@ export class AuthService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/login",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Provided login credentials did not match any registered user",
@@ -150,7 +149,6 @@ export class AuthService {
       url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Provided login credentials did not match any registered user",
@@ -171,7 +169,6 @@ export class AuthService {
       url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -192,7 +189,6 @@ export class AuthService {
       url: "/patient/register",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -213,7 +209,6 @@ export class AuthService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -236,7 +231,6 @@ export class PatientService {
       url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -262,7 +256,6 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -283,7 +276,6 @@ export class PatientService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -304,7 +296,6 @@ export class PatientService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -327,7 +318,6 @@ export class PatientService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -356,7 +346,6 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -377,7 +366,6 @@ export class PatientService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -398,7 +386,6 @@ export class PatientService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -421,7 +408,6 @@ export class PatientService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -443,7 +429,6 @@ export class PatientService {
       url: "/patient/register",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -460,7 +445,6 @@ export class PatientService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/patient",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -481,7 +465,6 @@ export class PatientService {
       url: "/patient",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -502,7 +485,6 @@ export class PatientService {
       url: "/patient/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -540,7 +522,6 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -563,7 +544,6 @@ export class PatientService {
       url: "/patient/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -587,7 +567,6 @@ export class PatientService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -612,7 +591,6 @@ export class PatientService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -645,7 +623,6 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -669,7 +646,6 @@ export class PatientService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -704,7 +680,6 @@ export class PatientService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -728,7 +703,6 @@ export class PatientService {
       path: {
         doctorId: data.doctorId,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -753,7 +727,6 @@ export class PatientService {
       path: {
         doctorId: data.doctorId,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -777,7 +750,6 @@ export class PatientService {
       url: "/guest/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -799,7 +771,6 @@ export class DoctorService {
       url: "/login",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Wrong password",
@@ -825,7 +796,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -846,7 +816,6 @@ export class DoctorService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -867,7 +836,6 @@ export class DoctorService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -890,7 +858,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -919,7 +886,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -940,7 +906,6 @@ export class DoctorService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -961,7 +926,6 @@ export class DoctorService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -984,7 +948,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1006,7 +969,6 @@ export class DoctorService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -1023,7 +985,6 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1044,7 +1005,6 @@ export class DoctorService {
       url: "/doctor",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1065,7 +1025,6 @@ export class DoctorService {
       url: "/doctor/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1082,7 +1041,6 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/hours",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1103,7 +1061,6 @@ export class DoctorService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1124,7 +1081,6 @@ export class DoctorService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1147,7 +1103,6 @@ export class DoctorService {
       url: "/doctor/hours/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1177,7 +1132,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1202,7 +1156,6 @@ export class DoctorService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1225,7 +1178,6 @@ export class DoctorService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1250,7 +1202,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1287,7 +1238,6 @@ export class DoctorService {
         limit: data.limit,
         service: data.service,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1310,7 +1260,6 @@ export class DoctorService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1334,7 +1283,6 @@ export class DoctorService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1362,7 +1310,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1383,7 +1330,6 @@ export class DoctorService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1404,7 +1350,6 @@ export class DoctorService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1429,7 +1374,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1458,7 +1402,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1480,7 +1423,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1502,7 +1444,6 @@ export class DoctorService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1534,7 +1475,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1562,7 +1502,6 @@ export class DoctorService {
       query: {
         date: data.date,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1596,7 +1535,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1630,7 +1568,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1660,7 +1597,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1692,7 +1628,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -1734,7 +1669,6 @@ export class DoctorService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1750,7 +1684,6 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1766,7 +1699,6 @@ export class DoctorService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -1793,7 +1725,6 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1814,7 +1745,6 @@ export class DoctorPrivateService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1835,7 +1765,6 @@ export class DoctorPrivateService {
       url: "/contacts",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1858,7 +1787,6 @@ export class DoctorPrivateService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1887,7 +1815,6 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1908,7 +1835,6 @@ export class DoctorPrivateService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1929,7 +1855,6 @@ export class DoctorPrivateService {
       url: "/addresses",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1952,7 +1877,6 @@ export class DoctorPrivateService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -1974,7 +1898,6 @@ export class DoctorPrivateService {
       url: "/doctor/register",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         409: "Username already registered for different user",
@@ -1991,7 +1914,6 @@ export class DoctorPrivateService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2012,7 +1934,6 @@ export class DoctorPrivateService {
       url: "/doctor",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2033,7 +1954,6 @@ export class DoctorPrivateService {
       url: "/doctor/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2050,7 +1970,6 @@ export class DoctorPrivateService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/doctor/hours",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2071,7 +1990,6 @@ export class DoctorPrivateService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2092,7 +2010,6 @@ export class DoctorPrivateService {
       url: "/doctor/hours",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2115,7 +2032,6 @@ export class DoctorPrivateService {
       url: "/doctor/hours/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2145,7 +2061,6 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2170,7 +2085,6 @@ export class DoctorPrivateService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2193,7 +2107,6 @@ export class DoctorPrivateService {
       url: "/doctor/hours/exceptions",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2218,7 +2131,6 @@ export class DoctorPrivateService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2255,7 +2167,6 @@ export class DoctorPrivateService {
         limit: data.limit,
         service: data.service,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2278,7 +2189,6 @@ export class DoctorPrivateService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2302,7 +2212,6 @@ export class DoctorPrivateService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2330,7 +2239,6 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2351,7 +2259,6 @@ export class DoctorPrivateService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2372,7 +2279,6 @@ export class DoctorPrivateService {
       url: "/doctor/services",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2397,7 +2303,6 @@ export class DoctorPrivateService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2426,7 +2331,6 @@ export class DoctorPrivateService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2466,7 +2370,6 @@ export class AppointmentService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2489,7 +2392,6 @@ export class AppointmentService {
       url: "/patient/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2513,7 +2415,6 @@ export class AppointmentService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2538,7 +2439,6 @@ export class AppointmentService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2562,7 +2462,6 @@ export class AppointmentService {
       url: "/guest/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -2597,7 +2496,6 @@ export class AppointmentService {
         limit: data.limit,
         service: data.service,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2620,7 +2518,6 @@ export class AppointmentService {
       url: "/doctor/appointments",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2644,7 +2541,6 @@ export class AppointmentService {
       url: "/doctor/appointments/delete",
       body: data.requestBody,
       mediaType: "application/json",
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2678,7 +2574,6 @@ export class RatingService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2702,7 +2597,6 @@ export class RatingService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2731,7 +2625,6 @@ export class RatingService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -2755,7 +2648,6 @@ export class DoctorPublicService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2777,7 +2669,6 @@ export class DoctorPublicService {
       path: {
         id: data.id,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2809,7 +2700,6 @@ export class DoctorPublicService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2837,7 +2727,6 @@ export class DoctorPublicService {
       query: {
         date: data.date,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2871,7 +2760,6 @@ export class DoctorPublicService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2905,7 +2793,6 @@ export class DoctorPublicService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2935,7 +2822,6 @@ export class DoctorPublicService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2967,7 +2853,6 @@ export class DoctorPublicService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Doctor with id `id` does not exist",
@@ -2984,7 +2869,6 @@ export class DoctorPublicService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -3000,7 +2884,6 @@ export class DoctorPublicService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -3043,7 +2926,6 @@ export class SearchService {
         page: data.page,
         limit: data.limit,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -3068,7 +2950,6 @@ export class CdnService {
       path: {
         userId: data.userId,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -3092,10 +2973,8 @@ export class CdnService {
       path: {
         userId: data.userId,
       },
-      formData: {
-        file: data.file,
-      },
-      credentials: "include",
+      body: data.requestBody,
+      mediaType: "application/octet-stream",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -3119,7 +2998,6 @@ export class CdnService {
       path: {
         userId: data.userId,
       },
-      credentials: "include",
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",
@@ -3140,7 +3018,6 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/enum/{name}/{locale}",
-      credentials: "include",
       errors: {
         400: "Bad request",
         404: "Empty array if the enum was not found or some encountered some other error. Returns Slovak translation if the specified `locale` was not found",
@@ -3157,7 +3034,6 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/focus",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },
@@ -3173,7 +3049,6 @@ export class DataService {
     return __request(OpenAPI, {
       method: "GET",
       url: "/data/city",
-      credentials: "include",
       errors: {
         400: "Bad request",
       },

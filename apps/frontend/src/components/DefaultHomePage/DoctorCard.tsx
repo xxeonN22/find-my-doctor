@@ -4,12 +4,14 @@ import { StarFilledIcon, HeartIcon, HeartFilledIcon, DrawingPinFilledIcon } from
 import CardContainer from "@/components/CardContainer/CardContainer";
 import { useToast } from "@/components/ui/use-toast";
 import { Doctor } from "@/models/Doctor/doctor";
+import { useAuth } from "@/providers/auth-provider";
 
 interface DoctorCardProps {
   doctor: Doctor;
 }
 
 const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
+  const { isLoggedIn } = useAuth();
   const { toast } = useToast();
 
   const handleHeartClick = (event: React.MouseEvent) => {
@@ -42,11 +44,12 @@ const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
             )}
           </div>
         </div>
-        {doctor.like ? (
-          <HeartFilledIcon onClick={handleHeartClick} className="text-primary self-start" />
-        ) : (
-          <HeartIcon onClick={handleHeartClick} className="text-primary self-start" />
-        )}
+        {isLoggedIn &&
+          (doctor.like ? (
+            <HeartFilledIcon onClick={handleHeartClick} className="text-primary self-start" />
+          ) : (
+            <HeartIcon onClick={handleHeartClick} className="text-primary self-start" />
+          ))}
       </CardContainer>
     </Link>
   );

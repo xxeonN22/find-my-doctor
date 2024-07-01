@@ -4,6 +4,7 @@ import { Outlet } from "react-router-dom";
 import TopNavbar from "@/components/Navbar/TopNavbar";
 import BottomNavbar from "@/components/Navbar/BottomNavbarMobile";
 import Sidebar from "@/components/Navbar/DesktopSidebar";
+import { useAuth } from "@/providers/auth-provider";
 
 const ICON_SIZE = 6;
 
@@ -52,13 +53,12 @@ const patientIcons = [
 ];
 
 const Layout: React.FC = () => {
-  const isLoggedIn = true;
-  const typeOfUser = "PATIENT";
+  const { user } = useAuth();
 
   let iconsToShow;
-  if (!isLoggedIn) {
+  if (!user) {
     iconsToShow = publicIcons;
-  } else if (typeOfUser === "PATIENT") {
+  } else if (user.userType === "PATIENT") {
     iconsToShow = patientIcons;
   } else {
     iconsToShow = doctorIcons;
