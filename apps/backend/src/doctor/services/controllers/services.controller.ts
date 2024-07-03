@@ -207,7 +207,7 @@ const deleteService = async (req: Request, res: Response) => {
     return;
   }
 
-  const appointments = await doctorServicesRepository.softRemove(request.params.id, userDoctor.value.doctor.id);
+  const appointments = await doctorServicesRepository.remove(request.params.id, userDoctor.value.doctor.id);
   if (appointments.isErr) {
     handleRepositoryErrors(appointments.error, res);
     return;

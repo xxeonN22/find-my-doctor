@@ -86,3 +86,9 @@ export const ContactSchema = z.object({
 export const NewContactSchema = z.object({
   contacts: z.array(ContactSchema),
 });
+
+export const ProfilePhotoSchema = z.object({
+  profilePhoto: z.any().refine((file) => file instanceof FileList && file.length > 0, {
+    message: "Profilová fotka je povinná",
+  }),
+});

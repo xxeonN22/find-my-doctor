@@ -9,9 +9,21 @@ interface InputFieldProps<T extends FieldValues> {
   placeholder: string;
   form: UseFormReturn<T>;
   type?: string;
+  step?: number;
+  min?: number;
+  max?: number;
 }
 
-const InputField = <T extends FieldValues>({ name, label, placeholder, form, type }: InputFieldProps<T>) => (
+const InputField = <T extends FieldValues>({
+  name,
+  label,
+  placeholder,
+  form,
+  type,
+  step,
+  min,
+  max,
+}: InputFieldProps<T>) => (
   <FormField
     key={name}
     control={form.control}
@@ -20,7 +32,7 @@ const InputField = <T extends FieldValues>({ name, label, placeholder, form, typ
       <FormItem>
         <FormLabel htmlFor={name}>{label}</FormLabel>
         <FormControl>
-          <Input id={name} type={type} placeholder={placeholder} {...field} />
+          <Input id={name} type={type} placeholder={placeholder} {...field} step={step} min={min} max={max} />
         </FormControl>
         <FormMessage />
       </FormItem>

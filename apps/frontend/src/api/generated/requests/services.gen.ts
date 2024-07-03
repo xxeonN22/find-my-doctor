@@ -2973,8 +2973,9 @@ export class CdnService {
       path: {
         userId: data.userId,
       },
-      body: data.requestBody,
-      mediaType: "application/octet-stream",
+      formData: {
+        file: data.file,
+      },
       errors: {
         400: "Bad request",
         401: "Did not receive session Id, could not authenticate user",

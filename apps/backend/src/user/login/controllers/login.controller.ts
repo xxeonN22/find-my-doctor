@@ -71,6 +71,11 @@ export const userLogin = async (req: Request, res: Response) => {
   res.status(201).json({
     userId: login.value.userId,
     userType: user.value.userType,
+    userCredentials: {
+      firstName: user.value.name,
+      lastName: user.value.surname,
+    },
+    userName: login.value.username,
   });
 };
 

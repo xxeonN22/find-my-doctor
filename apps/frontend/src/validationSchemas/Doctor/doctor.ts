@@ -28,8 +28,8 @@ export const UpdateDoctorLoginDetails = z
   .object({
     newUsername: userNameSchema,
     password: passwordSchema,
-    newPassword: passwordSchema,
-    confirmPassword: passwordSchema,
+    newPassword: z.union([passwordSchema, z.string().optional()]).optional(),
+    confirmPassword: z.union([passwordSchema, z.string().optional()]).optional(),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Heslá sa nezhodujú",
@@ -87,7 +87,7 @@ export const SurgeryHoursSchema = z.object({
 
 const newSurgeryHours = z
   .object({
-    day: z.enum(["PONDELOK", "UTOROK", "STREDA", "STVRTOK", "PIATOK", "SOBOTA", "NEDELA", ""]),
+    day: z.enum(["Pondelok", "Utorok", "Streda", "Stvrtok", "Piatok", "Sobota", "Nedela"]),
     from: timeSchema,
     to: timeSchema,
   })
@@ -118,3 +118,9 @@ export const SurgeryHoursTabExceptionsSchema = z
     message: "Koniec neprítomnosti musí byť neskôr ako začiatok neprítomnosti",
     path: ["to"],
   });
+
+export const TodayUnavailabilitySchema = z.object({
+  date: z.date(),
+  from: z.string(),
+  to: z.string(),
+});
