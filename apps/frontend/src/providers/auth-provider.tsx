@@ -3,6 +3,11 @@ import React, { createContext, useState, useContext, ReactNode, useMemo, useEffe
 interface User {
   userId: number;
   userType: string;
+  userCredentials: {
+    firstName: string;
+    lastName: string;
+  };
+  userName: string;
 }
 
 interface AuthContextProps {

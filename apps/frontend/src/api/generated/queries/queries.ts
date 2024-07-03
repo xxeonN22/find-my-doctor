@@ -3148,7 +3148,7 @@ export const useCdnServicePostUserByUserIdProfilePicture = <
       TData,
       TError,
       {
-        requestBody: Blob | File;
+        file: unknown;
         userId: number;
       },
       TContext
@@ -3160,13 +3160,13 @@ export const useCdnServicePostUserByUserIdProfilePicture = <
     TData,
     TError,
     {
-      requestBody: Blob | File;
+      file: unknown;
       userId: number;
     },
     TContext
   >({
-    mutationFn: ({ requestBody, userId }) =>
-      CdnService.postUserByUserIdProfilePicture({ requestBody, userId }) as unknown as Promise<TData>,
+    mutationFn: ({ file, userId }) =>
+      CdnService.postUserByUserIdProfilePicture({ file, userId }) as unknown as Promise<TData>,
     ...options,
   });
 /**
@@ -4198,26 +4198,9 @@ export const useDoctorServiceDeleteDoctorHoursExceptionsById = <
   TError = unknown,
   TContext = unknown,
 >(
-  options?: Omit<
-    UseMutationOptions<
-      TData,
-      TError,
-      {
-        id: number;
-      },
-      TContext
-    >,
-    "mutationFn"
-  >,
+  options?: Omit<UseMutationOptions<TData, TError, { id: number }, TContext>, "mutationFn">,
 ) =>
-  useMutation<
-    TData,
-    TError,
-    {
-      id: number;
-    },
-    TContext
-  >({
+  useMutation<TData, TError, { id: number }, TContext>({
     mutationFn: ({ id }) => DoctorService.deleteDoctorHoursExceptionsById({ id }) as unknown as Promise<TData>,
     ...options,
   });

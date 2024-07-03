@@ -16,18 +16,18 @@ export type Pagination = {
 };
 
 export type Service = {
-  serviceName: string;
-  duration: number;
-  description: string;
-  createdAt: string;
-  updatedAt: string;
+  serviceName?: string;
+  duration?: number;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type ServiceWithId = BaseModelId & Service;
 
 export type Contact = {
-  kind: "PHONE" | "EMAIL";
-  contact: string;
+  kind?: "PHONE" | "EMAIL";
+  contact?: string;
   description?: string;
 };
 

@@ -44,6 +44,7 @@ export const softRemove = async (id: number, doctorId: number): GenericResult =>
         doctorId,
       },
       data: {
+        serviceName: undefined,
         deletedAt: new Date(),
       },
     });
