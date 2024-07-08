@@ -400,12 +400,14 @@ export const UseDoctorServiceGetDoctorByIdTimeslotsKeyFn = (
   {
     date,
     id,
+    serviceId,
   }: {
     date: string;
     id: number;
+    serviceId: number;
   },
   queryKey?: Array<unknown>,
-) => [useDoctorServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id }])];
+) => [useDoctorServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id, serviceId }])];
 export type DoctorServiceGetDoctorByIdServicesDefaultResponse = Awaited<
   ReturnType<typeof DoctorService.getDoctorByIdServices>
 >;
@@ -468,7 +470,7 @@ export const UseDoctorServiceGetDoctorByIdContactsKeyFn = (
     limit,
     page,
   }: {
-    id: number;
+    id?: number;
     limit?: number;
     page?: number;
   },
@@ -922,12 +924,14 @@ export const UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn = (
   {
     date,
     id,
+    serviceId,
   }: {
     date: string;
     id: number;
+    serviceId: number;
   },
   queryKey?: Array<unknown>,
-) => [useDoctorPublicServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id }])];
+) => [useDoctorPublicServiceGetDoctorByIdTimeslotsKey, ...(queryKey ?? [{ date, id, serviceId }])];
 export type DoctorPublicServiceGetDoctorByIdServicesDefaultResponse = Awaited<
   ReturnType<typeof DoctorPublicService.getDoctorByIdServices>
 >;

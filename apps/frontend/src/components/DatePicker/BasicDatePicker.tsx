@@ -14,6 +14,7 @@ interface BasicDatePickerProps {
   locale?: Locale;
   date: Date | undefined;
   setDate: (date: Date | undefined) => void;
+  id?: string;
 }
 
 export const BasicDatePicker: React.FC<BasicDatePickerProps> = ({
@@ -22,6 +23,7 @@ export const BasicDatePicker: React.FC<BasicDatePickerProps> = ({
   locale = sk,
   date,
   setDate,
+  id,
 }) => {
   const disableDates = (day: Date) => {
     if (disableBeforeDate) {
@@ -32,7 +34,7 @@ export const BasicDatePicker: React.FC<BasicDatePickerProps> = ({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild id={id}>
         <Button variant="outline" className={cn("justify-between font-normal", !date && "", className)}>
           {date ? format(date, "PPP", { locale }) : <span>Vyberte dátum</span>}
           <CalendarIcon className="h-6 w-6 text-primary" />

@@ -143,11 +143,27 @@ const readTimeslots = async (req: Request, res: Response) => {
     handleRepositoryErrors(openingHours.error, res);
     return;
   }
+
   const weekday = dayOfWeekMap[request.query.date.getDay()];
   const hours = openingHours.value.filter((h) => h.day === weekday);
 
   if (hours.length === 0 || hours.at(0)?.from === undefined || hours.at(0)?.to! === undefined) {
-    res.status(404).send("no openning hours for given doctor");
+    res.status(200).send([]);
+    return;
+  }
+
+  const appointmentsFilter: AppointmentFilter = {
+    doctorId,
+    ...buildTimeFilter({ date: request.query.date }),
+    deletedAt: null,
+  };
+
+  const params = {};
+
+  const appointments = await doctorAppointmentsRepository.readMany(appointmentsFilter, params);
+  if (appointments.isErr) {
+    handleRepositoryErrors(appointments.error, res);
+    return;
   }
 
   const timeslots = splitIntervalByDuration(
@@ -157,7 +173,18 @@ const readTimeslots = async (req: Request, res: Response) => {
     service.value.duration,
   );
 
-  res.status(200).send(timeslots);
+  const availableTimeslots = timeslots.filter((slot) => {
+    const slotEnd = new Date(slot.getTime() + service.value.duration * 60000);
+    return !appointments.value.some((appointment) => {
+      const appointmentStart = new Date(appointment.startTime);
+      const appointmentEnd = new Date(appointmentStart.getTime() + service.value.duration * 60000);
+      return (
+        (slot >= appointmentStart && slot < appointmentEnd) || (slotEnd > appointmentStart && slotEnd <= appointmentEnd)
+      );
+    });
+  });
+
+  res.status(200).send(availableTimeslots);
 };
 
 const updateAppointments = async (req: Request, res: Response) => {

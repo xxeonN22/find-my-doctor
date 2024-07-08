@@ -6,7 +6,7 @@ type ExpandableSectionProps = {
   className?: string;
   value: string;
   triggerClassName?: string;
-  triggerValue?: string;
+  triggerValue?: string | React.ReactNode;
   children: React.ReactNode;
 };
 

@@ -7,11 +7,13 @@ import { calculateAppointmentEndTime } from "@/patient/utils/utils";
 
 const createAppointment = async (req: Request, res: Response) => {
   const request = await parseRequest(createAppointmentRequestSchema, req, res);
+
   if (request === null) {
     return;
   }
 
   const endTime = await calculateAppointmentEndTime(request.body.serviceId, request.body.startTime);
+
   if (endTime === undefined) {
     handleRepositoryErrors(new NotFoundError(), res);
     return;
@@ -19,9 +21,12 @@ const createAppointment = async (req: Request, res: Response) => {
 
   const data: AppointmentCreate = {
     appointment: {
-      ...request.body,
+      doctorId: request.body.doctorId,
+      serviceId: request.body.serviceId,
+      startTime: request.body.startTime,
       endTime,
       met: request.body.met ?? false,
+      notes: request.body.notes,
     },
     contacts: request.body.contacts.map((contact) => ({
       ...contact,
@@ -31,6 +36,7 @@ const createAppointment = async (req: Request, res: Response) => {
   };
 
   const appointment = await guestAppointmentsRepository.create(data);
+
   if (appointment.isErr) {
     handleRepositoryErrors(appointment.error, res);
     return;

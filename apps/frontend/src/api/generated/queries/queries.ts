@@ -638,8 +638,9 @@ export const useDoctorServiceGetDoctorByIdHoursExceptions = <
  * Fetches currently occupied timeslots of doctor with id `id` on given date
  * @param data The data for the request.
  * @param data.date Returns only elements that have startTime on this date
+ * @param data.serviceId
  * @param data.id
- * @returns string Returns requested timeslots
+ * @returns unknown Returns requested timeslots
  * @throws ApiError
  */
 export const useDoctorServiceGetDoctorByIdTimeslots = <
@@ -649,17 +650,19 @@ export const useDoctorServiceGetDoctorByIdTimeslots = <
 >(
   {
     date,
+    serviceId,
     id,
   }: {
     date: string;
+    serviceId: number;
     id: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
-    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date, id }) as TData,
+    queryKey: Common.UseDoctorServiceGetDoctorByIdTimeslotsKeyFn({ date, serviceId, id }, queryKey),
+    queryFn: () => DoctorService.getDoctorByIdTimeslots({ date, serviceId, id }) as TData,
     ...options,
   });
 /**
@@ -755,7 +758,7 @@ export const useDoctorServiceGetDoctorByIdContacts = <
     limit,
     page,
   }: {
-    id: number;
+    id?: number;
     limit?: number;
     page?: number;
   },
@@ -1482,16 +1485,18 @@ export const useDoctorPublicServiceGetDoctorByIdTimeslots = <
   {
     date,
     id,
+    serviceId,
   }: {
     date: string;
     id: number;
+    serviceId: number;
   },
   queryKey?: TQueryKey,
   options?: Omit<UseQueryOptions<TData, TError>, "queryKey" | "queryFn">,
 ) =>
   useQuery<TData, TError>({
-    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date, id }, queryKey),
-    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date, id }) as TData,
+    queryKey: Common.UseDoctorPublicServiceGetDoctorByIdTimeslotsKeyFn({ date, id, serviceId }, queryKey),
+    queryFn: () => DoctorPublicService.getDoctorByIdTimeslots({ date, id, serviceId }) as TData,
     ...options,
   });
 /**

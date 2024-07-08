@@ -75,8 +75,7 @@ const readDoctorById = async (req: Request, res: Response) => {
     return;
   }
 
-  deleteProps(doctor.value, ["userId"]);
-  keepProps(doctor.value.user, ["name", "surname"]);
+  keepProps(doctor.value.user, ["name", "surname", "id"]);
   if (doctor.value.stats) {
     keepProps(doctor.value.stats, ["rating"]);
   }

@@ -10,9 +10,18 @@ import { DataRouter } from "./data/data.router";
 export const createServer = (): Express => {
   const app = express();
 
+  const allowedOrigins = ["http://localhost:3001", "http://192.168.0.195:9000"];
+
   app.use(
     cors({
-      origin: "http://localhost:3001",
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        const msg = "The CORS policy for this site does not allow access from the specified Origin.";
+        return callback(new Error(msg), false);
+      },
       credentials: true,
     }),
   );
