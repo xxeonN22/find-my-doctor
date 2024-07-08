@@ -26,12 +26,15 @@ const InputDateField = <T extends FieldValues>({
     name={name}
     render={({ field }) => (
       <FormItem className="w-full">
-        <FormLabel className={labelClassName}>{label}</FormLabel>
+        <FormLabel htmlFor={name} className={labelClassName}>
+          {label}
+        </FormLabel>
         <BasicDatePicker
           date={field.value}
           setDate={field.onChange}
           className={className}
           disableBeforeDate={disableBeforeDate}
+          id={name}
         />
         <FormMessage />
       </FormItem>

@@ -42,7 +42,7 @@ export type TimeslotFilter = {
 export type Filter = AppointmentFilter | TimeslotFilter;
 
 export type AppointmentReadParams = {
-  sort: {
+  sort?: {
     orderBy?: PrismaSortByAppointment | SortByStartTime;
   };
   pagination?: PrismaPagination;

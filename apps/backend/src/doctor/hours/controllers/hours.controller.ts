@@ -55,7 +55,7 @@ const readHoursByDoctorId = async (req: Request, res: Response) => {
   }
 
   hours.value.forEach((hour) => {
-    deleteProps(hour, ["id", "doctorId"]);
+    deleteProps(hour, ["doctorId"]);
   });
 
   res.status(200).send(hours.value);

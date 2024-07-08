@@ -1,9 +1,12 @@
 import React from "react";
 import MainContainer from "@/components/Layout/MainContainer";
+import Greeting from "@/components/PatientProfilePage/Greeting";
+import TabsSection from "@/components/PatientProfilePage/TabsSection";
 
 const PatientProfilePage: React.FC = () => (
-  <MainContainer>
-    <h1>Patient Profile Page</h1>
+  <MainContainer className="flex flex-col items-center">
+    <Greeting />
+    <TabsSection />
   </MainContainer>
 );
 

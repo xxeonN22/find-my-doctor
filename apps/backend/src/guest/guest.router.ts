@@ -3,4 +3,4 @@ import { guestAppointmentsController } from "./appointments/controllers/appointm
 
 export const GuestRouter = Router();
 
-GuestRouter.post("/appointments/:id", guestAppointmentsController.createAppointment);
+GuestRouter.post("/appointments/", guestAppointmentsController.createAppointment);

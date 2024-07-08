@@ -1455,6 +1455,8 @@ export type GetDoctorByIdHoursData = {
 
 export type GetDoctorByIdHoursResponse = Array<
   {
+    id: number;
+  } & {
     day?: "Pondelok" | "Utorok" | "Streda" | "Stvrtok" | "Piatok" | "Sobota" | "Nedela";
   } & {
     [key: string]: unknown;
@@ -1512,6 +1514,7 @@ export type GetDoctorByIdTimeslotsData = {
    */
   date: string;
   id: number;
+  serviceId: number;
 };
 
 export type GetDoctorByIdTimeslotsResponse = Array<string>;
@@ -1601,7 +1604,7 @@ export type GetDoctorByIdAddressesResponse = {
 };
 
 export type GetDoctorByIdContactsData = {
-  id: number;
+  id?: number;
   /**
    * Limit of max amount of elements on page, can be anywhere between 1 and 25. Default value is `10`
    */

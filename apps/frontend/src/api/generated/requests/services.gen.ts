@@ -1501,6 +1501,7 @@ export class DoctorService {
       },
       query: {
         date: data.date,
+        serviceId: data.serviceId,
       },
       errors: {
         400: "Bad request",
